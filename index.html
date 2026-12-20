@@ -573,6 +573,70 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .cat-opt-pic { width: 58px; height: 58px; }
 .cat-opt-pic svg { width: 100%; height: 100%; display: block; }
 .cat-opt-name { font-size: 12px; font-weight: 800; }
+
+/* ---------- 오답복습 · 누적 오답 관리 ---------- */
+.mode-tile.mode-review { background: var(--amber-bg); }
+.mode-tile.mode-review .glyph { color: var(--amber); }
+.mode-tile.mode-review .mode-sub { color: var(--amber); }
+.mode-tile.mode-review .mode-name { color: var(--amber); }
+.mode-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 620px) { .mode-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.mode-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 620px) { .mode-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mode-grid.cols-3 .mode-tile, .mode-grid.cols-2 .mode-tile { padding: 12px 10px; }
+.mode-grid.cols-3 .mode-name { font-size: 14.5px; }
+.mode-grid.cols-3 .mode-sub { font-size: 11.5px; }
+.wrong-summary { padding: 14px 16px; }
+.wrong-stat-row { display: flex; gap: 8px; }
+.wrong-stat { flex: 1; min-width: 0; background: var(--fill); border-radius: 14px; padding: 10px 12px; }
+.wrong-stat-num { font-family: Jua, Pretendard, sans-serif; font-size: 24px; line-height: 1.1; }
+.wrong-stat-num.red { color: var(--red); }
+.wrong-stat-num.amber { color: var(--amber); }
+.wrong-stat-label { font-size: 12px; color: var(--quiet); font-weight: 600; line-height: 1.35; }
+.wrong-summary .row-actions { margin-top: 10px; }
+.wrong-summary .btn { flex: 1 1 130px; }
+.block-wrong-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.set-stat-line { margin: 0 0 12px; }
+.wrong-note-line { margin: 0 0 12px; font-size: 13px; line-height: 1.55; }
+.solved-tag { flex-shrink: 0; }
+.tag-gap { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+
+/* ---------- 고양이 꾸미기 아이템 · 옷장 ---------- */
+.hero-cat.hero-cat-btn { height: auto; margin-bottom: -2px; appearance: none; border: none; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; overflow: visible; }
+.hero-cat-btn svg { width: 96px; height: 96px; display: block; }
+.hero-cat-btn:active { transform: scale(.97); }
+.hero-cat-badge { display: inline-flex; align-items: center; min-height: 20px; padding: 0 8px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+@media (max-width: 380px) { .hero-cat-btn svg { width: 82px; height: 82px; } }
+.reward-card { margin: 4px 0 16px; padding: 14px; border-radius: 18px; background: var(--amber-bg); color: var(--amber); text-align: left; }
+.reward-kicker { font-size: 12px; font-weight: 800; }
+.reward-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.reward-pic { width: 64px; height: 64px; flex-shrink: 0; border-radius: 16px; background: var(--card); display: flex; align-items: center; justify-content: center; }
+.reward-pic svg { width: 52px; height: 52px; display: block; }
+.reward-text { min-width: 0; }
+.reward-name { font-family: Jua, Pretendard, sans-serif; font-size: 19px; line-height: 1.25; color: var(--amber); }
+.reward-slot { font-size: 12px; font-weight: 700; color: var(--amber); }
+.reward-all { font-family: Jua, Pretendard, sans-serif; font-size: 18px; line-height: 1.3; }
+.reward-card .row-actions { margin-top: 12px; }
+.reward-card .row-actions .btn { flex: 1 1 130px; }
+.dress-entry { background: var(--amber-bg); color: var(--amber); font-weight: 800; }
+.dress-preview { display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: var(--hero-text); border-radius: 20px; padding: 10px 14px; margin: 6px 0 8px; }
+.dress-preview-cat { width: 92px; height: 92px; flex-shrink: 0; }
+.dress-preview-cat svg { width: 100%; height: 100%; display: block; }
+.dress-preview-text { min-width: 0; }
+.dress-preview-title { font-size: 18px; }
+.dress-note { margin: 6px 0 4px; padding: 10px 12px; border-radius: 14px; background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 700; line-height: 1.5; }
+.dress-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.dress-item { appearance: none; cursor: pointer; font-family: inherit; position: relative; border: 2px solid var(--line); background: var(--card); color: var(--text); border-radius: 16px; padding: 8px 4px 7px; min-height: 86px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; }
+.dress-item.selected { border-color: var(--accent); background: var(--accent-bg); }
+.dress-item:active { transform: scale(.97); }
+.dress-item.locked { color: var(--quiet); }
+.dress-thumb-wrap { position: relative; width: 44px; height: 44px; display: block; flex-shrink: 0; }
+.dress-thumb { width: 100%; height: 100%; display: block; }
+.dress-thumb.silhouette { filter: grayscale(1) brightness(.55); opacity: .5; }
+.dress-lock { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Jua, Pretendard, sans-serif; font-size: 20px; color: var(--quiet); }
+.dress-name { font-size: 11.5px; font-weight: 800; line-height: 1.25; text-align: center; word-break: keep-all; }
+.dress-item.selected .dress-name { color: var(--accent); }
+.dress-on { font-size: 10.5px; font-weight: 800; color: var(--accent); }
 </style>
 </head>
 <body>
@@ -991,7 +1055,13 @@ const BLOCKS = (function () {
   for (let start = 1; start <= 50; start += BLOCK_SIZE) out.push({ start: start, end: Math.min(start + BLOCK_SIZE - 1, 50) });
   return out;
 })();
-function isWrongStudyId(setId) { return typeof setId === "string" && (setId.indexOf("swrong_") === 0 || setId.indexOf("bwrong_") === 0); }
+function isWrongStudyId(setId) {
+  return typeof setId === "string" && (setId.indexOf("swrong_") === 0 || setId.indexOf("bwrong_") === 0 || setId.indexOf("everwrong_") === 0);
+}
+/* 기능 플래그: 리콜(4지선다)과 스피킹(따라 말하기)은 지금 화면에서 숨기고, 나중에 다시 켤 수 있게 코드는 그대로 둔다.
+   리콜 자리에는 한 번이라도 틀린 단어만 모아 복습하는 '오답복습'이 들어간다. */
+const ENABLE_QUIZ = false;
+const ENABLE_SPEAKING = false;
 
 /* ---------- 색깔 테마 · 고양이 친구 ---------- */
 const THEMES = [
@@ -1023,9 +1093,227 @@ function catSymbol(key, kind) {
 }
 function catSvgFor(kind, key, cls) {
   const vb = kind === "face" ? "0 0 64 64" : "0 0 140 140";
-  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="' + vb + '" aria-hidden="true"><use href="#' + catSymbol(key, kind) + '"></use></svg>';
+  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="' + vb + '" aria-hidden="true"><use href="#' + catSymbol(key, kind) + '"></use>' + catItemsLayer(kind) + '</svg>';
 }
 function catSvg(kind, cls) { return catSvgFor(kind, currentCat, cls); }
+
+/* ---------- 고양이 꾸미기 아이템 (학습을 한 번 마치면 하나씩 열린다) ----------
+   아이템 그림(art)은 0~100 정사각형 좌표로 그리고, 고양이 몸(140x140) 위에 place(cx, cy, w, rot)로 얹는다.
+   얼굴(64x64) 그림에는 머리 중심을 옮기는 변환(translate(32 34) scale(0.55) translate(-70 -58))을 앞에 붙여
+   같은 좌표계 그대로 머리·얼굴 아이템을 얹는다(목·소품은 몸 전체 그림에만). */
+const DRESS_KEY_ITEMS = "cc_cat_items";
+const DRESS_KEY_EQUIP = "cc_cat_equip";
+const DRESS_SLOTS = [
+  { key: "head", name: "머리", sub: "모자와 머리 장식" },
+  { key: "neck", name: "목", sub: "목걸이와 스카프" },
+  { key: "face", name: "얼굴", sub: "안경과 볼터치" },
+  { key: "prop", name: "소품", sub: "곁에 두는 친구" }
+];
+const DRESS_ITEMS = [
+  { id: "cap", slot: "head", name: "노란 모자", cx: 70, cy: 26, w: 58, rot: 0,
+    art: '<path d="M14 70 C14 36 32 18 52 18 C74 18 90 38 90 70 Z" fill="#F6C544" stroke="#D99A1E" stroke-width="3" stroke-linejoin="round"/><path d="M50 70 C70 64 88 66 98 74 C99 79 95 83 89 82 L52 82 Z" fill="#F6C544" stroke="#D99A1E" stroke-width="3" stroke-linejoin="round"/><path d="M30 52 C38 42 52 36 68 38" fill="none" stroke="#FFE79A" stroke-width="5" stroke-linecap="round"/><circle cx="52" cy="18" r="5" fill="#E98A5B" stroke="#D99A1E" stroke-width="2.5"/>' },
+  { id: "ribbon", slot: "head", name: "분홍 리본", cx: 44, cy: 30, w: 34, rot: -18,
+    art: '<path d="M46 50 C30 28 8 30 10 50 C12 70 32 70 46 56 Z" fill="#F27CA4" stroke="#C94F79" stroke-width="3" stroke-linejoin="round"/><path d="M54 50 C70 28 92 30 90 50 C88 70 68 70 54 56 Z" fill="#F27CA4" stroke="#C94F79" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="52" r="10" fill="#F9A6C0" stroke="#C94F79" stroke-width="3"/><path d="M20 42 C26 40 32 42 38 46 M80 42 C74 40 68 42 62 46" fill="none" stroke="#C94F79" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>' },
+  { id: "crown", slot: "head", name: "황금 왕관", cx: 70, cy: 21, w: 44, rot: 0,
+    art: '<path d="M10 82 L16 30 L36 52 L50 14 L64 52 L84 30 L90 82 Z" fill="#FFCF4A" stroke="#D99A1E" stroke-width="3.5" stroke-linejoin="round"/><rect x="12" y="78" width="76" height="12" rx="5" fill="#F5B92E" stroke="#D99A1E" stroke-width="3"/><circle cx="50" cy="14" r="6" fill="#FF7B8A" stroke="#D99A1E" stroke-width="2.5"/><circle cx="16" cy="30" r="5" fill="#7FD1FF" stroke="#D99A1E" stroke-width="2.5"/><circle cx="84" cy="30" r="5" fill="#7FD1FF" stroke="#D99A1E" stroke-width="2.5"/><circle cx="50" cy="62" r="5" fill="#FF7B8A" stroke="#D99A1E" stroke-width="2"/>' },
+  { id: "beret", slot: "head", name: "빨간 베레모", cx: 88, cy: 27, w: 42, rot: 14,
+    art: '<ellipse cx="48" cy="56" rx="42" ry="26" fill="#E0556F" stroke="#B93B54" stroke-width="3.5"/><path d="M10 64 C24 80 72 84 86 64 C76 76 22 78 10 64 Z" fill="#C74560" opacity=".55"/><path d="M48 30 C50 22 54 16 58 12" fill="none" stroke="#B93B54" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="52" r="5" fill="#FFD0D8" opacity=".7"/>' },
+  { id: "flower", slot: "head", name: "데이지 꽃핀", cx: 98, cy: 37, w: 26, rot: 12,
+    art: '<g fill="#FFF6E0" stroke="#E6B85C" stroke-width="2.5"><ellipse cx="50" cy="22" rx="12" ry="15"/><ellipse cx="77" cy="42" rx="15" ry="12"/><ellipse cx="66" cy="73" rx="12" ry="15"/><ellipse cx="34" cy="73" rx="12" ry="15"/><ellipse cx="23" cy="42" rx="15" ry="12"/></g><circle cx="50" cy="52" r="14" fill="#FFD34D" stroke="#E0A52E" stroke-width="2.5"/><circle cx="45" cy="47" r="3" fill="#FFF1B8"/>' },
+  { id: "wizard", slot: "head", name: "마법사 모자", cx: 70, cy: 28, w: 60, rot: 0,
+    art: '<path d="M50 6 C56 26 66 50 78 74 L22 74 C34 50 44 26 50 6 Z" fill="#7B5CD6" stroke="#4E379B" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="50" cy="80" rx="46" ry="12" fill="#6A4BC4" stroke="#4E379B" stroke-width="3.5"/><path d="M52 16 C56 30 62 46 68 60" fill="none" stroke="#9D84EA" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M50 32 l4.5 9 10 1.5 -7.2 7 1.7 10 -9-4.7 -9 4.7 1.7-10 -7.2-7 10-1.5z" fill="#FFD34D" stroke="#E0A52E" stroke-width="1.8" stroke-linejoin="round"/><circle cx="30" cy="68" r="3" fill="#FFE27A"/><circle cx="72" cy="63" r="2.5" fill="#FFE27A"/>' },
+  { id: "bellcollar", slot: "neck", name: "방울 목걸이", cx: 70, cy: 82, w: 52, rot: 0,
+    art: '<path d="M8 42 C24 58 76 58 92 42 L92 56 C76 72 24 72 8 56 Z" fill="#E0485A" stroke="#B32A3C" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="68" r="13" fill="#FFD34D" stroke="#D99A1E" stroke-width="3"/><path d="M40 65 H60 M50 55 V62" fill="none" stroke="#D99A1E" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="73" r="3" fill="#B37B10"/>' },
+  { id: "bowtie", slot: "neck", name: "빨간 나비넥타이", cx: 70, cy: 82, w: 44, rot: 0,
+    art: '<path d="M44 50 C32 34 10 26 6 44 C3 58 10 72 22 74 C32 75 40 64 44 56 Z" fill="#E0485A" stroke="#B32A3C" stroke-width="3" stroke-linejoin="round"/><path d="M56 50 C68 34 90 26 94 44 C97 58 90 72 78 74 C68 75 60 64 56 56 Z" fill="#E0485A" stroke="#B32A3C" stroke-width="3" stroke-linejoin="round"/><rect x="40" y="40" width="20" height="22" rx="7" fill="#F06A7B" stroke="#B32A3C" stroke-width="3"/><path d="M20 44 C28 42 34 46 38 50 M80 44 C72 42 66 46 62 50" fill="none" stroke="#B32A3C" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>' },
+  { id: "scarf", slot: "neck", name: "초록 스카프", cx: 70, cy: 82, w: 54, rot: 0,
+    art: '<path d="M6 32 C24 46 76 46 94 32 L94 50 C76 64 24 64 6 50 Z" fill="#4E9E6B" stroke="#2F7148" stroke-width="3" stroke-linejoin="round"/><path d="M10 44 C28 58 72 58 90 44" fill="none" stroke="#F4E3B2" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M66 56 L86 56 L88 94 C82 98 72 98 66 94 Z" fill="#4E9E6B" stroke="#2F7148" stroke-width="3" stroke-linejoin="round"/><path d="M67 76 L87 76 M67 86 L87 86" fill="none" stroke="#F4E3B2" stroke-width="3.5" opacity=".85"/><path d="M70 96 v6 M76 97 v6 M82 96 v6" fill="none" stroke="#2F7148" stroke-width="2.5" stroke-linecap="round"/>' },
+  { id: "sunglasses", slot: "face", name: "선글라스", cx: 70, cy: 57, w: 60, rot: 0,
+    art: '<rect x="6" y="34" width="34" height="28" rx="12" fill="#2E2A3A" stroke="#111017" stroke-width="3"/><rect x="60" y="34" width="34" height="28" rx="12" fill="#2E2A3A" stroke="#111017" stroke-width="3"/><path d="M40 44 C45 40 55 40 60 44" fill="none" stroke="#111017" stroke-width="4" stroke-linecap="round"/><path d="M6 42 L2 38 M94 42 L98 38" stroke="#111017" stroke-width="4" stroke-linecap="round"/><path d="M14 42 C18 39 24 39 28 41" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/><path d="M68 42 C72 39 78 39 82 41" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".5"/>' },
+  { id: "glasses", slot: "face", name: "둥근 안경", cx: 70, cy: 57, w: 60, rot: 0,
+    art: '<g fill="none" stroke="#D99A1E" stroke-width="4"><circle cx="23" cy="50" r="16"/><circle cx="77" cy="50" r="16"/><path d="M39 48 C44 44 56 44 61 48"/><path d="M7 46 L2 42 M93 46 L98 42"/></g><circle cx="23" cy="50" r="16" fill="#FFFFFF" opacity=".2"/><circle cx="77" cy="50" r="16" fill="#FFFFFF" opacity=".2"/>' },
+  { id: "blush", slot: "face", name: "발그레 볼터치", cx: 70, cy: 70, w: 72, rot: 0,
+    art: '<ellipse cx="16" cy="50" rx="13" ry="8" fill="#FF8FA3" opacity=".62"/><ellipse cx="84" cy="50" rx="13" ry="8" fill="#FF8FA3" opacity=".62"/><path d="M8 48 l3 4 M15 47 l3 4 M22 48 l3 4 M76 48 l3 4 M83 47 l3 4 M90 48 l3 4" fill="none" stroke="#E8617A" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>' },
+  { id: "fish", slot: "prop", name: "생선 인형", cx: 29, cy: 110, w: 44, rot: -14,
+    art: '<ellipse cx="42" cy="52" rx="34" ry="24" fill="#7FC8F0" stroke="#3E8FBF" stroke-width="3.5"/><path d="M70 52 L94 32 L88 52 L94 72 Z" fill="#7FC8F0" stroke="#3E8FBF" stroke-width="3.5" stroke-linejoin="round"/><circle cx="26" cy="46" r="4.5" fill="#243A55"/><circle cx="27.5" cy="44.5" r="1.6" fill="#FFFFFF"/><path d="M20 66 C30 62 42 62 52 66" fill="none" stroke="#3E8FBF" stroke-width="3" stroke-linecap="round"/><path d="M44 34 C48 38 52 42 54 48 M48 72 C52 68 54 64 56 60" fill="none" stroke="#3E8FBF" stroke-width="2.5" stroke-linecap="round" opacity=".5"/><path d="M36 28 C40 22 46 22 48 28" fill="none" stroke="#3E8FBF" stroke-width="3" stroke-linecap="round"/>' },
+  { id: "yarn", slot: "prop", name: "털실 공", cx: 106, cy: 120, w: 38, rot: 0,
+    art: '<circle cx="50" cy="50" r="38" fill="#F28FB0" stroke="#C25B7E" stroke-width="3.5"/><path d="M14 40 C30 30 54 34 70 52 M12 58 C32 46 58 50 82 66 M24 78 C36 58 56 40 72 26 M38 86 C48 60 62 44 76 36 M86 34 C88 44 86 56 78 68" fill="none" stroke="#C25B7E" stroke-width="3" stroke-linecap="round" opacity=".75"/><path d="M84 72 C94 78 98 88 92 96" fill="none" stroke="#C25B7E" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="36" cy="34" rx="8" ry="5" fill="#FFD0DF" opacity=".7" transform="rotate(-24 36 34)"/>' },
+  { id: "clover", slot: "prop", name: "네잎클로버", cx: 104, cy: 86, w: 28, rot: 10,
+    art: '<path d="M50 92 C48 74 48 62 50 50" fill="none" stroke="#2F8F52" stroke-width="4" stroke-linecap="round"/><g fill="#5BC97A" stroke="#2F8F52" stroke-width="3" stroke-linejoin="round"><path d="M50 50 C36 44 26 30 36 20 C46 12 54 24 50 50 Z"/><path d="M50 50 C56 32 70 22 80 32 C88 42 72 50 50 50 Z"/><path d="M50 50 C66 52 82 62 74 74 C66 84 54 70 50 50 Z"/><path d="M50 50 C36 62 22 72 16 62 C10 50 30 46 50 50 Z"/></g><circle cx="50" cy="50" r="4" fill="#2F8F52"/><path d="M50 78 C58 74 66 76 70 82" fill="none" stroke="#2F8F52" stroke-width="3" stroke-linecap="round"/>' },
+  { id: "wand", slot: "prop", name: "별 요술봉", cx: 32, cy: 82, w: 46, rot: -24,
+    art: '<rect x="32" y="48" width="62" height="8" rx="4" fill="#F7E3B5" stroke="#C9A45C" stroke-width="2.5" transform="rotate(-8 63 52)"/><path d="M24 26 L30 41 L46 42 L34 52 L38 68 L24 59 L10 68 L14 52 L2 42 L18 41 Z" fill="#FFD34D" stroke="#E0A52E" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="48" r="4" fill="#FFF3B8" opacity=".9"/><path d="M62 22 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2z M86 70 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#FFE27A"/>' }
+];
+function dressItemById(id) {
+  for (const it of DRESS_ITEMS) if (it.id === id) return it;
+  return null;
+}
+function dressSlotName(slot) {
+  const s = DRESS_SLOTS.find(function (x) { return x.key === slot; });
+  return s ? s.name : slot;
+}
+function getOwnedItems() {
+  let arr = [];
+  try { const p = JSON.parse(Store.getItem(DRESS_KEY_ITEMS) || "[]"); if (Array.isArray(p)) arr = p; } catch (e) { arr = []; }
+  const out = [], seen = {};
+  for (const x of arr) {
+    if (typeof x !== "string" || seen[x] || !dressItemById(x)) continue;
+    seen[x] = 1; out.push(x);
+  }
+  return out;
+}
+function saveOwnedItems(list) {
+  const out = [], seen = {};
+  for (const x of (list || [])) {
+    if (typeof x !== "string" || seen[x] || !dressItemById(x)) continue;
+    seen[x] = 1; out.push(x);
+  }
+  if (!out.length) { try { Store.removeItem(DRESS_KEY_ITEMS); } catch (e) {} return; }
+  Store.setItem(DRESS_KEY_ITEMS, JSON.stringify(out));
+}
+function getEquipped() {
+  let p = null;
+  try { p = JSON.parse(Store.getItem(DRESS_KEY_EQUIP) || "{}"); } catch (e) { p = null; }
+  const out = {};
+  if (!p || typeof p !== "object" || Array.isArray(p)) return out;
+  const owned = getOwnedItems();
+  for (const slot of DRESS_SLOTS) {
+    const id = p[slot.key];
+    const it = typeof id === "string" ? dressItemById(id) : null;
+    if (it && it.slot === slot.key && owned.indexOf(id) !== -1) out[slot.key] = id;
+  }
+  return out;
+}
+function saveEquipped(eq) {
+  const out = {};
+  const owned = getOwnedItems();
+  for (const slot of DRESS_SLOTS) {
+    const id = eq ? eq[slot.key] : null;
+    const it = typeof id === "string" ? dressItemById(id) : null;
+    if (it && it.slot === slot.key && owned.indexOf(id) !== -1) out[slot.key] = id;
+  }
+  if (!Object.keys(out).length) { try { Store.removeItem(DRESS_KEY_EQUIP); } catch (e) {} return; }
+  Store.setItem(DRESS_KEY_EQUIP, JSON.stringify(out));
+}
+function ownedItemCount() { return getOwnedItems().length; }
+function isItemOwned(id) { return getOwnedItems().indexOf(id) !== -1; }
+/* 학습 세션을 끝내면 아직 못 모은 아이템 중 하나를 선물한다. 다 모았으면 null. */
+function awardDressUpItem() {
+  const owned = getOwnedItems();
+  const pool = DRESS_ITEMS.filter(function (it) { return owned.indexOf(it.id) === -1; });
+  if (!pool.length) return null;
+  const got = pool[Math.floor(Math.random() * pool.length)];
+  owned.push(got.id);
+  saveOwnedItems(owned);
+  return got;
+}
+function equipItem(id) {
+  const it = dressItemById(id);
+  if (!it || !isItemOwned(id)) return false;
+  const eq = getEquipped();
+  eq[it.slot] = id;
+  saveEquipped(eq);
+  return true;
+}
+function unequipSlot(slot) {
+  const eq = getEquipped();
+  if (!eq[slot]) return false;
+  delete eq[slot];
+  saveEquipped(eq);
+  return true;
+}
+function toggleEquipItem(id) {
+  const it = dressItemById(id);
+  if (!it || !isItemOwned(id)) return false;
+  const eq = getEquipped();
+  if (eq[it.slot] === id) return unequipSlot(it.slot);
+  return equipItem(id);
+}
+function itemBodyTransform(it) {
+  return "translate(" + it.cx + " " + it.cy + ") rotate(" + (it.rot || 0) + ") scale(" + (it.w / 100).toFixed(3) + ") translate(-50 -50)";
+}
+const FACE_ITEM_MAP = "translate(32 34) scale(0.55) translate(-70 -58)";
+function catItemsLayer(kind) {
+  const eq = getEquipped();
+  const order = kind === "face" ? ["face", "head"] : ["neck", "face", "head", "prop"];
+  let out = "";
+  for (const slot of order) {
+    const id = eq[slot];
+    if (!id) continue;
+    const it = dressItemById(id);
+    if (!it) continue;
+    const g = '<g class="cat-item cat-item-' + slot + '" data-item="' + esc(it.id) + '"><g transform="' + itemBodyTransform(it) + '">' + it.art + '</g></g>';
+    out += kind === "face" ? '<g transform="' + FACE_ITEM_MAP + '">' + g + '</g>' : g;
+  }
+  return out;
+}
+function dressThumbSvg(it, cls) {
+  return '<svg class="dress-thumb ' + (cls || "") + '" viewBox="0 0 100 100" aria-hidden="true">' + it.art + '</svg>';
+}
+function openDressUpSheet() {
+  const owned = getOwnedItems();
+  const eq = getEquipped();
+  const total = DRESS_ITEMS.length;
+  const slotsHtml = DRESS_SLOTS.map(function (slot) {
+    const items = DRESS_ITEMS.filter(function (it) { return it.slot === slot.key; });
+    const eqId = eq[slot.key] || "";
+    const eqItem = eqId ? dressItemById(eqId) : null;
+    return '<div class="sheet-sub">' + esc(slot.name) + ' <span class="quiet small">· ' + esc(eqItem ? eqItem.name : "비어 있음") + '</span></div>' +
+      '<div class="dress-grid">' +
+      items.map(function (it) {
+        const ownedIt = owned.indexOf(it.id) !== -1;
+        const on = eqId === it.id;
+        if (!ownedIt) {
+          return '<button type="button" class="dress-item locked" onclick="dressNote(\'' + it.id + '\')" aria-label="아직 못 모은 ' + esc(slot.name) + ' 아이템">' +
+            '<span class="dress-thumb-wrap">' + dressThumbSvg(it, "silhouette") + '<span class="dress-lock" aria-hidden="true">?</span></span>' +
+            '<span class="dress-name">???</span></button>';
+        }
+        return '<button type="button" class="dress-item' + (on ? " selected" : "") + '" aria-pressed="' + on + '" onclick="dressItemTap(\'' + it.id + '\')">' +
+          '<span class="dress-thumb-wrap">' + dressThumbSvg(it, "") + '</span>' +
+          '<span class="dress-name">' + esc(it.name) + '</span>' +
+          (on ? '<span class="dress-on">착용 중</span>' : "") + '</button>';
+      }).join("") + '</div>';
+  }).join("");
+  showModal(
+    '<div class="sheet-head"><h3>고양이 꾸미기</h3>' +
+      '<button class="icon-btn plain" onclick="closeModal()" aria-label="닫기">' + icon("x") + '</button></div>' +
+    '<div class="dress-preview">' +
+      '<div class="dress-preview-cat" aria-hidden="true">' + catSvg("body") + '</div>' +
+      '<div class="dress-preview-text"><div class="dress-preview-title display">' + esc(catName(currentCat)) + '</div>' +
+        '<div class="quiet small">모은 아이템 ' + owned.length + ' / ' + total + '</div>' +
+        '<div class="quiet small">학습을 한 번 마치면 새 아이템이 하나씩 열려요!</div></div>' +
+    '</div>' +
+    (state.dressNote ? '<div class="dress-note" role="status">' + esc(state.dressNote) + '</div>' : "") +
+    slotsHtml +
+    '<button class="btn btn-key btn-block" style="margin-top:16px" onclick="closeModal()">완료</button>'
+  );
+  state.sheet = "dressup";
+}
+function dressNote(id) {
+  const it = dressItemById(id);
+  const slot = it ? dressSlotName(it.slot) : "";
+  state.dressNote = "아직 못 모은 " + slot + " 아이템이에요. 학습을 한 번 마칠 때마다 아이템이 하나씩 열려요! 냥";
+  const sheet = document.querySelector ? document.querySelector(".sheet") : null;
+  const st = sheet ? sheet.scrollTop : 0;
+  openDressUpSheet();
+  const ns = document.querySelector ? document.querySelector(".sheet") : null;
+  if (ns) ns.scrollTop = st;
+}
+function dressItemTap(id) {
+  const it = dressItemById(id);
+  if (!it || !isItemOwned(id)) return;
+  toggleEquipItem(id);
+  state.dressNote = "";
+  const sheet = document.querySelector ? document.querySelector(".sheet") : null;
+  const st = sheet ? sheet.scrollTop : 0;
+  render();
+  openDressUpSheet();
+  const ns = document.querySelector ? document.querySelector(".sheet") : null;
+  if (ns) ns.scrollTop = st;
+}
+function equipReward(id) {
+  toggleEquipItem(id);
+  render();
+}
 function setRootAttr(name, val) {
   try {
     const el = document.documentElement;
@@ -1054,14 +1342,15 @@ function setThemeColor(key) {
   Store.setItem(THEME_KEY, currentTheme);
   applyTheme();
   render();
-  if (isSheetOpen()) openThemeSheet();
+  if (state.sheet === "theme") openThemeSheet();
 }
 function setCatKey(key) {
   currentCat = normalizeCat(key);
   Store.setItem(CAT_KEY, currentCat);
   applyTheme();
   render();
-  if (isSheetOpen()) openThemeSheet();
+  if (state.sheet === "theme") openThemeSheet();
+  else if (state.sheet === "dressup") openDressUpSheet();
 }
 
 /* ---------- 단어장 데이터 ---------- */
@@ -1099,11 +1388,79 @@ function setWordProg(setId, wordId, val) {
 function getWrongCount(setId, wordId) {
   return parseInt(Store.getItem("cc_wrong_" + setId + "_" + wordId) || "0", 10) || 0;
 }
+/* ---------- 오답 누적 관리 (cc_wrong_history) ----------
+   cc_wrong_<세트>_<단어> = 아직 해결 못 한 미해결 오답 횟수(해결하면 지워진다).
+   cc_wrong_history = { "<세트>|<단어>": { everWrong: 1, totalWrong: n, lastWrongAt: ms } } — 한 번이라도 틀린 누적 기록.
+   예전 cc_wrong_* 값만 있고 히스토리가 없어도, 미해결 오답이 있으면 누적으로 함께 세어 준다(뒤로 호환).
+   cc_ 접두사라 JSON 백업·복원에 자동으로 포함된다. */
+const WRONG_HISTORY_KEY = "cc_wrong_history";
+let wrongHistoryCache = null;
+function wrongHistoryKey(sid, wid) { return String(sid) + "|" + String(wid); }
+function resetWrongHistoryCache() { wrongHistoryCache = null; }
+function loadWrongHistory() {
+  if (wrongHistoryCache) return wrongHistoryCache;
+  const out = {};
+  try {
+    const raw = Store.getItem(WRONG_HISTORY_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && typeof p === "object" && !Array.isArray(p)) {
+        for (const k of Object.keys(p)) {
+          const e = p[k];
+          if (!e || typeof e !== "object") continue;
+          const total = Math.max(0, Math.floor(Number(e.totalWrong) || 0));
+          const ever = e.everWrong === true || e.everWrong === 1 || total > 0;
+          if (!ever && !total) continue;
+          out[k] = { everWrong: 1, totalWrong: Math.max(1, total), lastWrongAt: Number(e.lastWrongAt) || 0 };
+        }
+      }
+    }
+  } catch (e) {}
+  wrongHistoryCache = out;
+  return out;
+}
+function saveWrongHistory(map) {
+  wrongHistoryCache = map || {};
+  if (!map || !Object.keys(map).length) { try { Store.removeItem(WRONG_HISTORY_KEY); } catch (e) {} return; }
+  Store.setItem(WRONG_HISTORY_KEY, JSON.stringify(map));
+}
+function getWrongHistory(setId, wordId) {
+  const h = loadWrongHistory();
+  const e = h[wrongHistoryKey(setId, wordId)];
+  const active = getWrongCount(setId, wordId);
+  let total = 0, ever = false, last = 0;
+  if (e) { total = Math.max(0, Math.floor(Number(e.totalWrong) || 0)); last = Number(e.lastWrongAt) || 0; ever = true; }
+  if (active > 0) { ever = true; if (active > total) total = active; }
+  return { everWrong: ever, totalWrong: total, lastWrongAt: last, activeCount: active, unresolved: active > 0 };
+}
+function getCumulativeWrongCount(setId, wordId) { return getWrongHistory(setId, wordId).totalWrong; }
+function isEverWrong(setId, wordId) { return getWrongHistory(setId, wordId).everWrong; }
 function addWrong(setId, wordId) {
   const cur = getWrongCount(setId, wordId);
   Store.setItem("cc_wrong_" + setId + "_" + wordId, String(cur + 1));
+  const h = loadWrongHistory();
+  const key = wrongHistoryKey(setId, wordId);
+  const prev = h[key];
+  const prevTotal = prev ? Math.max(0, Math.floor(Number(prev.totalWrong) || 0), cur) : cur;
+  h[key] = { everWrong: 1, totalWrong: prevTotal + 1, lastWrongAt: Date.now() };
+  saveWrongHistory(h);
 }
+/* 오답 해결: 미해결 오답(cc_wrong_*)만 지우고 누적 기록(cc_wrong_history)은 남긴다. */
 function clearWrong(setId, wordId) { Store.removeItem("cc_wrong_" + setId + "_" + wordId); }
+/* 누적 기록까지 완전히 지운다(미해결 오답 + 히스토리 항목). */
+function clearWrongRecord(setId, wordId) {
+  Store.removeItem("cc_wrong_" + setId + "_" + wordId);
+  const h = loadWrongHistory();
+  const key = wrongHistoryKey(setId, wordId);
+  if (h[key]) { delete h[key]; saveWrongHistory(h); }
+}
+function wrongBadgesHtml(setId, wordId) {
+  const hist = getWrongHistory(setId, wordId);
+  let out = "";
+  if (hist.everWrong && hist.totalWrong > 0) out += '<span class="tag tag-amber" title="한 번이라도 틀린 횟수">누적 ' + hist.totalWrong + '회</span>';
+  if (hist.activeCount > 0) out += '<span class="tag tag-red">미해결' + (hist.activeCount > 1 ? " ×" + hist.activeCount : "") + '</span>';
+  return out;
+}
 function getWordStar(setId, wordId) { return Store.getItem("cc_star_" + setId + "_" + wordId) === "1"; }
 function toggleWordStar(setId, wordId) {
   Store.setItem("cc_star_" + setId + "_" + wordId, getWordStar(setId, wordId) ? "0" : "1");
@@ -1119,49 +1476,75 @@ function getTodayCount() {
 function bumpTodayCount() {
   Store.setItem("cc_stats_today", JSON.stringify({ date: todayKey(), count: getTodayCount() + 1 }));
 }
+/* 오답 항목 하나: wrongCount = 누적(한 번이라도 틀린 횟수), activeCount = 아직 미해결 횟수 */
+function wrongItemOf(setId, setLabel, w) {
+  const hist = getWrongHistory(setId, w.id);
+  return { setId: setId, setLabel: setLabel, word: w, wrongCount: hist.totalWrong, activeCount: hist.activeCount, unresolved: hist.unresolved, everWrong: hist.everWrong, lastWrongAt: hist.lastWrongAt };
+}
+/* 미해결 오답 목록 (오답노트) — 아직 해결되지 않은 오답만 */
 function getAllWrongItems() {
   const items = [];
   for (let n = 1; n <= 50; n++) {
     const sid = dayId(n);
     const label = "DAY " + pad2(n);
     for (const w of getDayWords(n)) {
-      const wc = getWrongCount(sid, w.id);
-      if (wc > 0) items.push({ setId: sid, setLabel: label, word: w, wrongCount: wc });
+      if (getWrongCount(sid, w.id) > 0) items.push(wrongItemOf(sid, label, w));
     }
   }
   for (const s of getCustomSets()) {
     for (const w of (s.words || [])) {
-      const wc = getWrongCount(s.id, w.id);
-      if (wc > 0) items.push({ setId: s.id, setLabel: s.title, word: w, wrongCount: wc });
+      if (getWrongCount(s.id, w.id) > 0) items.push(wrongItemOf(s.id, s.title, w));
+    }
+  }
+  items.sort(function (a, b) { return b.activeCount - a.activeCount || b.wrongCount - a.wrongCount; });
+  return items;
+}
+/* 한 번이라도 틀린 단어 전체 목록 (오답복습) — 해결한 단어도 누적 기록이 있으면 들어간다 */
+function getAllEverWrongItems() {
+  const items = [];
+  for (let n = 1; n <= 50; n++) {
+    const sid = dayId(n);
+    const label = "DAY " + pad2(n);
+    for (const w of getDayWords(n)) {
+      const hist = getWrongHistory(sid, w.id);
+      if (hist.everWrong) items.push(wrongItemOf(sid, label, w));
+    }
+  }
+  for (const s of getCustomSets()) {
+    for (const w of (s.words || [])) {
+      const hist = getWrongHistory(s.id, w.id);
+      if (hist.everWrong) items.push(wrongItemOf(s.id, s.title, w));
     }
   }
   items.sort(function (a, b) { return b.wrongCount - a.wrongCount; });
   return items;
 }
+/* 4일 구간 누적 오답 — 그 구간에서 한 번이라도 틀린 단어는 모두 포함한다(해결한 단어도 포함). */
 function getBlockWrongItems(a, b) {
   const items = [];
   for (let n = a; n <= b; n++) {
     const sid = dayId(n);
     const label = "DAY " + pad2(n);
     for (const w of getDayWords(n)) {
-      const wc = getWrongCount(sid, w.id);
-      if (wc > 0) items.push({ setId: sid, setLabel: label, word: w, wrongCount: wc });
+      const hist = getWrongHistory(sid, w.id);
+      if (hist.everWrong) items.push(wrongItemOf(sid, label, w));
     }
   }
   items.sort(function (x, y) { return y.wrongCount - x.wrongCount; });
   return items;
 }
 function setStats(setId, words) {
-  let known = 0, wrong = 0, starred = 0;
+  let known = 0, wrong = 0, starred = 0, everWrong = 0;
   for (const w of words) {
     const sid = w._srcSetId || setId;
     if (getWordProg(sid, w.id) === "known") known++;
     if (getWrongCount(sid, w.id) > 0) wrong++;
+    if (getWrongHistory(sid, w.id).everWrong) everWrong++;
     if (getWordStar(sid, w.id)) starred++;
   }
   const total = words.length;
   const pct = total ? Math.round((known / total) * 100) : 0;
-  return { total: total, known: known, wrong: wrong, starred: starred, pct: pct };
+  return { total: total, known: known, wrong: wrong, starred: starred, everWrong: everWrong, pct: pct };
 }
 
 /* ---------- 발음 ---------- */
@@ -1368,26 +1751,58 @@ let state = {
   runCorrect: 0,     // 이번 학습에서 맞힌 수 (cc_resume 저장·복원)
   runWrong: 0,       // 이번 학습에서 틀린 수
   resumeAskMode: null,
-  resumeAskFilter: null
+  resumeAskFilter: null,
+  rewardItem: null,   // 이번 완료 화면에서 받은 꾸미기 아이템 id ("" = 다 모음)
+  rewardToken: null,  // 그 아이템을 받은 완료 화면 토큰
+  dressNote: "",      // 꾸미기 옷장 안내 문구 (잠긴 아이템 눌렀을 때)
+  sheet: ""           // 지금 열린 시트 종류: "" | "theme" | "dressup"
 };
 let pendingBackup = null;
 
+function wrongListItem(it) {
+  return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel, _wc: it.wrongCount, _ac: it.activeCount });
+}
 function resolveSet(setId) {
   if (setId === "wrong_all") {
     const items = getAllWrongItems();
-    return {
-      id: "wrong_all", title: "전체 오답노트", isWrongMode: true,
-      words: items.map(function (it) { return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel, _wc: it.wrongCount }); })
-    };
+    return { id: "wrong_all", title: "전체 오답노트", isWrongMode: true, words: items.map(wrongListItem) };
   }
   if (setId && setId.indexOf("bwrong_") === 0) {
     const p = setId.split("_").map(Number);
     const a = p[1], b = p[2];
+    /* 4일 구간 누적 오답 테스트: 한 번이라도 틀린 단어는 해결했어도 모두 들어간다 */
     const items = getBlockWrongItems(a, b);
     return {
       id: setId, title: "누적 오답 · DAY " + pad2(a) + "–" + pad2(b), isWrongMode: true, isBlockWrong: true, blockStart: a, blockEnd: b,
-      words: items.map(function (it) { return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel, _wc: it.wrongCount }); })
+      words: items.map(wrongListItem)
     };
+  }
+  if (setId && setId.indexOf("everwrong_") === 0) {
+    /* 오답복습: 한 번이라도 틀린 단어만 모은 복습 범위 (해결한 단어도 누적 기록이 있으면 포함) */
+    const baseRaw = setId.slice(10);
+    let base = baseRaw;
+    if (base.indexOf("swrong_") === 0) base = base.slice(7);
+    else if (base.indexOf("everwrong_") === 0) base = base.slice(10);
+    else if (base.indexOf("bwrong_") === 0) base = "block_" + base.slice(7);
+    let words = [], title = "전체 오답복습", origSetId = null;
+    if (base === "all" || !base) {
+      words = getAllEverWrongItems().map(wrongListItem);
+    } else {
+      const orig = resolveSet(base);
+      if (!orig) return null;
+      for (const w of orig.words) {
+        const sid = w._srcSetId || orig.id;
+        const hist = getWrongHistory(sid, w.id);
+        if (hist.everWrong) words.push(Object.assign({}, w, { _srcSetId: sid, _srcLabel: w._srcLabel || null, _wc: hist.totalWrong, _ac: hist.activeCount }));
+      }
+      words.sort(function (x, y) { return y._wc - x._wc; });
+      origSetId = base;
+      if (orig.dayNum) title = "DAY " + pad2(orig.dayNum) + " 오답복습";
+      else if (base.indexOf("block_") === 0) { const bp = base.split("_").map(Number); title = "DAY " + pad2(bp[1]) + "–" + pad2(bp[2]) + " 오답복습"; }
+      else title = orig.title + " 오답복습";
+    }
+    if (!origSetId && base === "all") origSetId = null;
+    return { id: setId, origSetId: origSetId, title: title, isWrongMode: true, isEverWrongReview: true, words: words };
   }
   if (setId && setId.indexOf("swrong_") === 0) {
     const orig = resolveSet(setId.slice(7));
@@ -1395,10 +1810,10 @@ function resolveSet(setId) {
     const words = [];
     for (const w of orig.words) {
       const sid = w._srcSetId || orig.id;
-      const wc = getWrongCount(sid, w.id);
-      if (wc > 0) words.push(Object.assign({}, w, { _srcSetId: sid, _srcLabel: w._srcLabel || null, _wc: wc }));
+      const hist = getWrongHistory(sid, w.id);
+      if (hist.activeCount > 0) words.push(Object.assign({}, w, { _srcSetId: sid, _srcLabel: w._srcLabel || null, _wc: hist.totalWrong, _ac: hist.activeCount }));
     }
-    words.sort(function (x, y) { return y._wc - x._wc; });
+    words.sort(function (x, y) { return y._ac - x._ac || y._wc - x._wc; });
     const short = orig.dayNum ? "DAY " + pad2(orig.dayNum) : orig.title;
     return { id: setId, origSetId: orig.id, title: short + " 오답", isWrongMode: true, isSetWrong: true, words: words };
   }
@@ -1430,6 +1845,47 @@ function resolveSet(setId) {
   return c ? Object.assign({}, c, { isCustom: true, words: c.words || [] }) : null;
 }
 
+/* ---------- 오답복습 · 누적 오답 도우미 ---------- */
+/* 한 번이라도 틀린 단어 수: 세트 화면의 오답복습 타일에 보여 준다. */
+function everWrongCountFor(setId) {
+  if (!setId) return 0;
+  let s = null;
+  try { s = resolveSet(everWrongReviewIdFor(setId)); } catch (e) { return 0; }
+  return s ? s.words.length : 0;
+}
+function everWrongReviewIdFor(setId) {
+  if (!setId || setId === "wrong_all") return "everwrong_all";
+  if (setId.indexOf("everwrong_") === 0) return setId;
+  if (setId.indexOf("swrong_") === 0) return "everwrong_" + setId.slice(7);
+  if (setId.indexOf("bwrong_") === 0) return "everwrong_block_" + setId.slice(7);
+  return "everwrong_" + setId;
+}
+function openEverWrongReview(setId) { openSet(everWrongReviewIdFor(setId)); }
+/* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개 */
+function wrongSummaryLineHtml(activeCount, everCount) {
+  return '<div class="wrong-stat-row">' +
+    '<div class="wrong-stat"><div class="wrong-stat-num red">' + activeCount + '</div><div class="wrong-stat-label">아직 미해결</div></div>' +
+    '<div class="wrong-stat"><div class="wrong-stat-num amber">' + everCount + '</div><div class="wrong-stat-label">한 번이라도 틀린 단어</div></div>' +
+    '</div>';
+}
+function resetWrongScopeHistory() {
+  const s = resolveSet(state.setId);
+  if (!s) return;
+  for (const w of s.words) clearWrongRecord(w._srcSetId || s.id, w.id);
+}
+function resetWrongScopeHistoryConfirm() {
+  const s = resolveSet(state.setId);
+  if (!s) return;
+  showModal(
+    '<h3>누적 오답 기록을 지울까요?</h3>' +
+    '<p class="backup-note">' + esc(s.title) + '의 미해결 오답과 누적 오답 기록(' + s.words.length + '단어)을 모두 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
+    '<div class="row-actions">' +
+      '<button class="btn" onclick="closeModal()">취소</button>' +
+      '<button class="btn btn-red" style="flex:1" onclick="resetWrongScopeHistory();closeModal();render()">지우기</button>' +
+    '</div>'
+  );
+}
+
 /* ---------- 학습 중단 · 이어서 하기 (cc_resume) ----------
    한 문제 진행할 때마다(상태 저장 지점은 각 모드의 채점·다음 버튼) 현재 세션을 cc_resume에 저장한다.
    cc_resume은 { "<세트ID>|<모드>": { setId, setTitle, mode, wordIds, idx, correct, wrong, filter, order, updatedAt } } 꼬리표가 붙은 JSON이고,
@@ -1440,6 +1896,12 @@ const RESUME_MODES = { flash: 1, quiz: 1, spell: 1, speaking: 1, meaning: 1 };
 const RESUME_MODE_LABEL = { flash: "암기 학습", quiz: "리콜 학습", spell: "스펠 학습", speaking: "스피킹 학습", meaning: "뜻 말하기·쓰기" };
 function resumeModeLabel(mode) { return RESUME_MODE_LABEL[mode] || String(mode || ""); }
 function resumeModeForView(v) { return RESUME_MODES[v] ? v : ""; }
+/* 기능 플래그로 숨긴 모드(리콜·스피킹)의 중단 기록은 지우지 않고, 이어서 하기 카드에만 띄우지 않는다. */
+function modeEnabled(mode) {
+  if (mode === "quiz") return ENABLE_QUIZ;
+  if (mode === "speaking") return ENABLE_SPEAKING;
+  return Boolean(RESUME_MODES[mode]);
+}
 function resumeKeyOf(setId, mode) { return String(setId) + "|" + String(mode); }
 function resumeSetLabel(s, setId) {
   if (s && s.dayNum) return "DAY " + pad2(s.dayNum);
@@ -1551,6 +2013,7 @@ function latestResumeInfo(onlySetId) {
   let best = null;
   for (const k of Object.keys(map)) {
     const r = map[k];
+    if (!modeEnabled(r.mode)) continue;
     if (onlySetId && r.setId !== onlySetId) continue;
     if (best && (r.order || 0) < (best.order || 0)) continue;
     if (best && r.order === best.order && (r.updatedAt || 0) <= (best.updatedAt || 0)) continue;
@@ -1560,7 +2023,7 @@ function latestResumeInfo(onlySetId) {
 }
 function resumeInfoByKey(key) {
   const map = validResumeMap();
-  return map[key] ? resumeInfoOf(map[key]) : null;
+  return (map[key] && modeEnabled(map[key].mode)) ? resumeInfoOf(map[key]) : null;
 }
 function clearResumeSession(setId, mode) {
   const map = loadResumeMap();
@@ -1869,6 +2332,7 @@ function renderHome() {
     if (st.total > 0 && st.known === st.total) completedDays++;
   });
   const wrongItems = getAllWrongItems();
+  const everWrongCount = getAllEverWrongItems().length;
   const todayCount = getTodayCount();
   const nextDay = days.find(function (d) { return d.words.length > 0 && dayStats[d.num].pct < 100; }) || days[0];
   const customCount = getCustomSets().length;
@@ -1901,9 +2365,13 @@ function renderHome() {
           <div class="hero-sub">
             <span>외운 단어 ${totalKnown.toLocaleString()} / ${totalWords.toLocaleString()}</span>
             <span>완료 DAY ${completedDays} / 50</span>
+            <span>꾸미기 아이템 ${ownedItemCount()} / ${DRESS_ITEMS.length}</span>
           </div>
         </div>
-        <div class="hero-cat" aria-hidden="true">${catSvg("body")}</div>
+        <button class="hero-cat hero-cat-btn" type="button" onclick="openDressUpSheet()" aria-label="고양이 꾸미기 옷장 열기">
+          ${catSvg("body")}
+          <span class="hero-cat-badge">꾸미기</span>
+        </button>
       </div>
       <button class="hero-btn" onclick="openSet('${nextId}')">${icon("play")} ${esc(nextDay ? nextDay.title + " 이어서 공부하기" : "공부 시작하기")}</button>
     </div>
@@ -1912,8 +2380,8 @@ function renderHome() {
       <span class="wrong-left">
         ${paw("paw-mark")}
         <span class="wrong-text">
-          <span class="wrong-title">오답노트 <span class="tag ${wrongItems.length ? "tag-red" : "tag-green"}">${wrongItems.length}개</span></span>
-          <span class="wrong-sub">${wrongItems.length ? "가장 많이 틀린 단어: " + esc(wrongItems.slice(0, 3).map(function (x) { return x.word.front; }).join(", ")) : "틀린 단어가 없어요. 완벽해요, 냥!"}</span>
+          <span class="wrong-title">오답노트 <span class="tag ${wrongItems.length ? "tag-red" : "tag-green"}">미해결 ${wrongItems.length}개</span>${everWrongCount ? `<span class="tag tag-amber">누적 ${everWrongCount}개</span>` : ""}</span>
+          <span class="wrong-sub">${wrongItems.length ? "가장 많이 틀린 단어: " + esc(wrongItems.slice(0, 3).map(function (x) { return x.word.front; }).join(", ")) : (everWrongCount ? "미해결 오답은 없어요. 한 번 틀린 단어는 오답복습에서 다시 봐요, 냥!" : "틀린 단어가 없어요. 완벽해요, 냥!")}</span>
         </span>
       </span>
       ${icon("chevron-right", "quiet")}
@@ -1954,14 +2422,20 @@ function renderHome() {
                 </button>`;
             }).join("")}
           </div>
-          ${b.hasWords || b.wrongs.length ? `<button class="block-wrong ${b.wrongs.length ? "" : "zero"}" onclick="openSet('bwrong_${b.start}_${b.end}')" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 ${b.wrongs.length}개 관리">
+          ${b.hasWords || b.wrongs.length ? (function () {
+            const bUnres = b.wrongs.filter(function (x) { return x.activeCount > 0; }).length;
+            return `<button class="block-wrong ${b.wrongs.length ? "" : "zero"}" onclick="openSet('bwrong_${b.start}_${b.end}')" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 ${b.wrongs.length}개, 미해결 ${bUnres}개 관리">
             ${paw("paw-mark")}
             <span class="block-wrong-text">
-              <span class="block-wrong-title">누적 오답 ${b.wrongs.length ? `<span class="tag tag-red">${b.wrongs.length}개</span>` : `<span class="tag tag-green">0개</span>`}</span>
+              <span class="block-wrong-title">
+                <span>누적 오답</span>
+                ${b.wrongs.length ? `<span class="tag tag-amber">${b.wrongs.length}개</span><span class="tag tag-red">미해결 ${bUnres}개</span>` : `<span class="tag tag-green">0개</span>`}
+              </span>
               <span class="block-wrong-sub">${b.wrongs.length ? esc(b.wrongs.slice(0, 4).map(function (x) { return x.word.front; }).join(" · ")) + (b.wrongs.length > 4 ? " 외 " + (b.wrongs.length - 4) + "개" : "") : "이 구간에는 오답이 없어요"}</span>
             </span>
             ${icon("chevron-right", "quiet")}
-          </button>` : ""}`;
+          </button>`;
+          })() : ""}`;
       }).join("")}
     ` : renderCustomSetsTab()}
   `;
@@ -2009,15 +2483,37 @@ function renderCustomSetsTab() {
 }
 
 /* ---------- 그리기: 오답노트 ---------- */
-/* “뜻 말하기 (한글)” 학습 모드 타일: 오답 학습과 세트 학습 메뉴에서 한 줄을 꽉 채워 눈에 띄게 보여 준다. */
-function meaningModeTile() {
-  return `<button class="mode-tile mode-wide mode-meaning" onclick="startStudy('meaning')">
+/* “뜻 말하기 (한글)” 학습 모드 타일. compact=true면 4지선다/스펠과 같은 네모 타일로, 아니면 한 줄을 꽉 채운다. */
+function meaningModeTile(compact) {
+  return `<button class="mode-tile ${compact ? "" : "mode-wide "}mode-meaning" onclick="startStudy('meaning')">
     ${icon("mic")}
     <span><span class="mode-name">뜻 말하기·쓰기 (한글)</span><span class="mode-sub">영어 단어를 보고 한글 뜻을 말하거나 직접 써요</span></span>
   </button>`;
 }
+function flashModeTile(name, sub) {
+  return `<button class="mode-tile" onclick="startStudy('flash')">${icon("book")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+}
+function quizModeTile(name, sub) {
+  return `<button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+}
+function spellModeTile(name, sub) {
+  return `<button class="mode-tile" onclick="startStudy('spell')">${icon("pencil")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+}
+function speakingModeTile(name, sub) {
+  return `<button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+}
+/* 오답복습 타일: 한 번이라도 틀린 단어만 모아 복습하는 범위를 연다 (기능 플래그로 숨긴 리콜 자리) */
+function wrongReviewTile(scopeId) {
+  const n = everWrongCountFor(scopeId);
+  const sub = n ? "한 번이라도 틀린 " + n + "개" : "아직 없어요";
+  return `<button class="mode-tile mode-review" onclick="openEverWrongReview('${esc(scopeId)}')">
+    ${icon("repeat")}
+    <span><span class="mode-name">오답복습</span><span class="mode-sub">${sub}</span></span>
+  </button>`;
+}
 function renderWrongView() {
   const items = getAllWrongItems();
+  const everCount = getAllEverWrongItems().length;
   const top = `
     <div class="topbar">
       <div class="topbar-left">
@@ -2026,24 +2522,42 @@ function renderWrongView() {
       </div>
       ${items.length ? `<button class="btn btn-soft" onclick="clearAllWrongConfirm()">전체 비우기</button>` : ""}
     </div>`;
-  if (!items.length) {
+  if (!items.length && !everCount) {
     return top + `
       <div class="done-card">
         <div class="done-cat" aria-hidden="true">${catSvg("happy")}</div>
         <div class="cat-bubble">오답이 하나도 없어요! 냥~</div>
         <div class="done-title">완벽해요!</div>
-        <p class="quiet small" style="margin:6px 0 0;line-height:1.55">퀴즈·스펠·스피킹에서 틀리거나 암기학습에서 “아직 헷갈려요”를 누른 단어가 여기에 자동으로 모여요.</p>
+        <p class="quiet small" style="margin:6px 0 0;line-height:1.55">스펠·뜻 말하기·암기학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
       </div>`;
   }
-  return top + resumePromptHtml(state.setId) + `
+  const smallCount = 3 + (ENABLE_SPEAKING ? 1 : 0);
+  const summary = `
+    <div class="card wrong-summary" id="wrong-summary">
+      <div class="card-title" style="margin:0 0 10px">오답 현황</div>
+      ${wrongSummaryLineHtml(items.length, everCount)}
+      <div class="row-actions">
+        <button class="btn btn-key" onclick="openSet('everwrong_all')">${icon("repeat")} 오답복습 열기</button>
+        <button class="btn btn-red" onclick="clearAllWrongHistoryConfirm()">누적 기록 지우기</button>
+      </div>
+      <p class="quiet small" style="margin:10px 2px 0;line-height:1.55">한 번 틀린 단어는 해결해도 누적 기록에 남아 오답복습과 4일 누적 오답 테스트에 나와요.</p>
+    </div>`;
+  if (!items.length) {
+    return top + resumePromptHtml(state.setId) + summary + `
+      <div class="card">
+        <div class="cat-bubble" style="margin:0 0 6px">미해결 오답은 없어요! 냥~</div>
+        <p class="quiet small" style="margin:0;line-height:1.55">한 번이라도 틀린 단어는 오답복습에서 다시 볼 수 있어요.</p>
+      </div>`;
+  }
+  return top + resumePromptHtml(state.setId) + summary + `
     <div class="card">
-      <div class="card-title">오답 집중 복습</div>
-      <div class="mode-grid">
+      <div class="card-title">오답 집중 복습 · 미해결 ${items.length}단어</div>
+      <div class="mode-grid ${smallCount === 3 ? "cols-3" : ""}">
         ${meaningModeTile()}
-        <button class="mode-tile" onclick="startStudy('flash')">${icon("book")}<span><span class="mode-name">오답 암기</span><span class="mode-sub">카드 뒤집기</span></span></button>
-        <button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">오답 퀴즈</span><span class="mode-sub">4지선다</span></span></button>
-        <button class="mode-tile" onclick="startStudy('spell')">${icon("pencil")}<span><span class="mode-name">오답 스펠</span><span class="mode-sub">철자 입력</span></span></button>
-        <button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">오답 스피킹</span><span class="mode-sub">듣고 따라 말하기</span></span></button>
+        ${flashModeTile("오답 암기", "카드 뒤집기")}
+        ${ENABLE_QUIZ ? quizModeTile("오답 퀴즈", "4지선다") : wrongReviewTile("wrong_all")}
+        ${spellModeTile("오답 스펠", "철자 입력")}
+        ${ENABLE_SPEAKING ? speakingModeTile("오답 스피킹", "듣고 따라 말하기") : ""}
       </div>
     </div>
     <div class="card list-card">
@@ -2053,7 +2567,7 @@ function renderWrongView() {
             <button class="word-main" onclick="speakById('${esc(it.word.id)}')" aria-label="발음 듣기">
               <span class="word-front">
                 <span>${esc(it.word.front)}</span>
-                <span class="tag tag-red">${it.wrongCount}회 오답</span>
+                ${wrongBadgesHtml(it.setId, it.word.id)}
                 <span class="quiet small">${esc(it.setLabel)}</span>
                 <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
               </span>
@@ -2070,50 +2584,70 @@ function renderWrongSetView() {
   const s = resolveSet(state.setId);
   if (!s) { state.view = "home"; return renderHome(); }
   const items = s.words;
-  const back = s.origSetId ? "openSet('" + esc(s.origSetId) + "')" : "goHome()";
+  const backId = (s.isEverWrongReview && !s.origSetId) ? "wrong_all" : s.origSetId;
+  const back = backId ? "openSet('" + esc(backId) + "')" : "goHome()";
+  const unresolved = items.filter(function (w) { return (typeof w._ac === "number" ? w._ac : getWrongCount(w._srcSetId || s.id, w.id)) > 0; }).length;
+  const everCount = (s.isSetWrong && s.origSetId) ? everWrongCountFor(s.origSetId) : items.length;
   const top = `
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="${back}" aria-label="뒤로">${icon("chevron-left")}</button>
         <h1 class="page-title display">${esc(s.title)} (${items.length})</h1>
       </div>
-      ${items.length ? `<button class="btn btn-soft" onclick="clearWrongScopeConfirm()">전체 해결</button>` : ""}
+      ${unresolved ? `<button class="btn btn-soft" onclick="clearWrongScopeConfirm()">전체 해결</button>` : ""}
     </div>`;
   if (!items.length) {
+    const emptyWhat = s.isBlockWrong ? "이 4일 구간에는" : (s.isEverWrongReview ? "이 범위에는" : "이 단어장에는");
     return top + `
       <div class="done-card">
         <div class="done-cat" aria-hidden="true">${catSvg("happy")}</div>
         <div class="cat-bubble">오답이 하나도 없어요! 냥~</div>
         <div class="done-title">완벽해요!</div>
-        <p class="quiet small" style="margin:6px 0 16px;line-height:1.55">${s.isBlockWrong ? "이 4일 구간에는" : "이 단어장에는"} 아직 오답 단어가 없어요. 학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
+        <p class="quiet small" style="margin:6px 0 16px;line-height:1.55">${emptyWhat} 아직 오답 단어가 없어요. 학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
         <button class="btn btn-key" onclick="${back}">돌아가기</button>
       </div>`;
   }
+  /* 오답복습 타일: 이 화면이 이미 누적 오답복습(bwrong·everwrong)이면 넣지 않고, 미해결만 모은 화면(swrong)이면 한 번이라도 틀린 단어 전체 복습으로 이어진다. */
+  const showReviewTile = !s.isEverWrongReview && !s.isBlockWrong;
+  const reviewTile = ENABLE_QUIZ ? quizModeTile("오답 리콜", "4지선다") : (showReviewTile ? wrongReviewTile(state.setId) : "");
+  const smallCount = 2 + (reviewTile ? 1 : 0) + (ENABLE_SPEAKING ? 1 : 0);
+  const gridCls = smallCount === 3 ? "cols-3" : (smallCount === 2 ? "cols-2" : "");
   return top + resumePromptHtml(state.setId) + `
+    <div class="card wrong-summary" id="wrong-summary">
+      <div class="card-title" style="margin:0 0 10px">오답 현황</div>
+      ${wrongSummaryLineHtml(unresolved, everCount)}
+      <div class="row-actions">
+        ${unresolved ? `<button class="btn btn-green" onclick="clearWrongScopeConfirm()">${icon("check")} 미해결 모두 해결</button>` : ""}
+        <button class="btn btn-red" onclick="resetWrongScopeHistoryConfirm()">${icon("trash")} 누적 기록 지우기</button>
+      </div>
+      <p class="quiet small" style="margin:10px 2px 0;line-height:1.55">${(s.isSetWrong && everCount > items.length) ? "해결한 단어까지 모두 보려면 아래 오답복습을 눌러 보세요." : "한 번 틀린 단어는 해결해도 누적 기록에 남아 여기와 4일 누적 오답 테스트에 나와요."}</p>
+    </div>
     <div class="card">
-      <div class="card-title">오답 집중 복습 · ${items.length}단어</div>
-      <div class="mode-grid">
+      <div class="card-title">오답 집중 복습 · ${items.length}단어${unresolved && unresolved !== items.length ? " (미해결 " + unresolved + ")" : ""}</div>
+      <div class="mode-grid ${gridCls}">
         ${meaningModeTile()}
-        <button class="mode-tile" onclick="startStudy('flash')">${icon("book")}<span><span class="mode-name">오답 암기</span><span class="mode-sub">카드 뒤집기</span></span></button>
-        <button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">오답 리콜</span><span class="mode-sub">4지선다</span></span></button>
-        <button class="mode-tile" onclick="startStudy('spell')">${icon("pencil")}<span><span class="mode-name">오답 스펠</span><span class="mode-sub">철자 입력</span></span></button>
-        <button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">오답 스피킹</span><span class="mode-sub">따라 말하기</span></span></button>
+        ${flashModeTile("오답 암기", "카드 뒤집기")}
+        ${reviewTile}
+        ${spellModeTile("오답 스펠", "철자 입력")}
+        ${ENABLE_SPEAKING ? speakingModeTile("오답 스피킹", "따라 말하기") : ""}
       </div>
     </div>
     <div class="card list-card">
       ${items.map(function (w) {
+        const sid = w._srcSetId || s.id;
+        const activeCount = (typeof w._ac === "number") ? w._ac : getWrongCount(sid, w.id);
         return `
           <div class="word-row">
             <button class="word-main" onclick="speakById('${esc(w.id)}')" aria-label="발음 듣기">
               <span class="word-front">
                 <span>${esc(w.front)}</span>
-                <span class="tag tag-red">${w._wc}회 오답</span>
+                ${wrongBadgesHtml(sid, w.id)}
                 ${w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : ""}
                 <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
               </span>
               <span class="word-back">${esc(w.back)}</span>
             </button>
-            <button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(w._srcSetId)}','${esc(w.id)}')">해결</button>
+            ${activeCount > 0 ? `<button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">해결</button>` : `<span class="tag tag-green solved-tag">해결됨</span>`}
           </div>`;
       }).join("")}
     </div>`;
@@ -2121,9 +2655,10 @@ function renderWrongSetView() {
 function clearWrongScopeConfirm() {
   const s = resolveSet(state.setId);
   if (!s) return;
+  const activeN = s.words.filter(function (w) { return getWrongCount(w._srcSetId || s.id, w.id) > 0; }).length;
   showModal(
-    '<h3>이 오답을 모두 해결할까요?</h3>' +
-    '<p class="backup-note">' + esc(s.title) + '의 오답 ' + s.words.length + '단어를 해결 처리해요.</p>' +
+    '<h3>미해결 오답을 모두 해결할까요?</h3>' +
+    '<p class="backup-note">' + esc(s.title) + '의 미해결 오답 ' + activeN + '단어를 해결 처리해요. 한 번이라도 틀린 누적 기록은 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
       '<button class="btn btn-green" style="flex:1" onclick="clearWrongScope();closeModal();render()">모두 해결</button>' +
@@ -2145,6 +2680,7 @@ function renderSetDetail() {
     const sid = w._srcSetId || s.id;
     if (state.filter === "unmastered") return getWordProg(sid, w.id) !== "known";
     if (state.filter === "wrong") return getWrongCount(sid, w.id) > 0;
+    if (state.filter === "everwrong") return getWrongHistory(sid, w.id).everWrong;
     if (state.filter === "starred") return getWordStar(sid, w.id);
     return true;
   });
@@ -2183,16 +2719,17 @@ function renderSetDetail() {
         <span class="card-title" style="margin:0">학습 진도</span>
         <span class="quiet small">${st.known} / ${st.total} 외움 · ${st.pct}%</span>
       </div>
-      <div class="bar-track" style="margin:10px 0 16px"><div class="bar-fill" style="width:${st.pct}%"></div></div>
+      <div class="bar-track" style="margin:10px 0 8px"><div class="bar-fill" style="width:${st.pct}%"></div></div>
+      <div class="set-stat-line quiet small">미해결 오답 ${st.wrong}개 · 한 번이라도 틀린 단어 ${st.everWrong}개</div>
       <div class="mode-grid">
-        <button class="mode-tile" onclick="startStudy('flash')">${icon("book")}<span><span class="mode-name">암기학습</span><span class="mode-sub">카드 뒤집기</span></span></button>
-        <button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">리콜학습</span><span class="mode-sub">4지선다 퀴즈</span></span></button>
-        <button class="mode-tile" onclick="startStudy('spell')">${icon("pencil")}<span><span class="mode-name">스펠학습</span><span class="mode-sub">철자 입력</span></span></button>
-        <button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">스피킹학습</span><span class="mode-sub">듣고 따라 말하기</span></span></button>
-        ${meaningModeTile()}
+        ${flashModeTile("암기학습", "카드 뒤집기")}
+        ${ENABLE_QUIZ ? quizModeTile("리콜학습", "4지선다 퀴즈") : wrongReviewTile(s.id)}
+        ${spellModeTile("스펠학습", "철자 입력")}
+        ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true)}
+        ${ENABLE_SPEAKING ? meaningModeTile() : ""}
         <button class="mode-tile mode-wide mode-wrong" onclick="openSet('swrong_${esc(s.id)}')">
           ${icon("paw")}
-          <span><span class="mode-name">오답 학습</span><span class="mode-sub">${st.wrong ? "이 단어장에서 틀린 단어 " + st.wrong + "개만 모아서 공부해요" : "아직 오답 단어가 없어요"}</span></span>
+          <span><span class="mode-name">오답 학습</span><span class="mode-sub">${st.wrong ? "아직 미해결인 오답 " + st.wrong + "개만 모아서 공부해요" : "아직 미해결 오답 단어가 없어요"}</span></span>
           ${st.wrong ? `<span class="tag tag-red">${st.wrong}개</span>` : `<span class="tag tag-green">0개</span>`}
         </button>
       </div>
@@ -2202,7 +2739,8 @@ function renderSetDetail() {
       <div class="chips">
         ${filterChip("all", "전체 " + st.total)}
         ${filterChip("unmastered", "미암기 " + (st.total - st.known))}
-        ${filterChip("wrong", "오답 " + st.wrong)}
+        ${filterChip("wrong", "미해결 " + st.wrong)}
+        ${filterChip("everwrong", "누적 " + st.everWrong)}
         ${filterChip("starred", "중요 " + st.starred)}
       </div>
     </div>
@@ -2211,7 +2749,6 @@ function renderSetDetail() {
       ${words.length === 0 ? `<div class="quiet small" style="padding:22px 0;text-align:center">해당하는 단어가 없어요</div>` : words.map(function (w) {
         const sid = w._srcSetId || s.id;
         const prog = getWordProg(sid, w.id);
-        const wc = getWrongCount(sid, w.id);
         const starred = getWordStar(sid, w.id);
         return `
           <div class="word-row">
@@ -2219,7 +2756,7 @@ function renderSetDetail() {
             <button class="word-main" onclick="speakById('${esc(w.id)}')" aria-label="발음 듣기">
               <span class="word-front">
                 <span>${esc(w.front)}</span>
-                ${wc > 0 ? `<span class="tag tag-red">${wc}회 오답</span>` : ""}
+                ${wrongBadgesHtml(sid, w.id)}
                 ${w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : ""}
                 <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
               </span>
@@ -3267,6 +3804,40 @@ function flashVoiceHtml(w) {
 }
 
 /* ---------- 그리기: 학습 완료 ---------- */
+/* 완료 화면에 뜨는 이번 세션의 꾸미기 아이템 선물 카드. render()에서 토큰이 바뀔 때 한 번만 수여한다. */
+function rewardCardHtml() {
+  const tok = studyDoneToken();
+  if (!tok || state.rewardToken !== tok) return "";
+  const total = DRESS_ITEMS.length;
+  const owned = ownedItemCount();
+  if (state.rewardItem === "") {
+    return `<div class="reward-card" id="reward-card">
+      <div class="reward-kicker">고양이 꾸미기</div>
+      <div class="reward-all">아이템을 모두 모았어요! 냥!</div>
+      <div class="reward-slot">모은 아이템 ${owned} / ${total}</div>
+      <div class="row-actions">
+        <button class="btn btn-key" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장 열기</button>
+      </div>
+    </div>`;
+  }
+  const it = dressItemById(state.rewardItem);
+  if (!it) return "";
+  const equippedNow = getEquipped()[it.slot] === it.id;
+  return `<div class="reward-card" id="reward-card">
+    <div class="reward-kicker">고양이 아이템 획득!</div>
+    <div class="reward-row">
+      <div class="reward-pic" aria-hidden="true">${dressThumbSvg(it, "")}</div>
+      <div class="reward-text">
+        <div class="reward-name">${esc(it.name)}</div>
+        <div class="reward-slot">${esc(dressSlotName(it.slot))} 아이템 · 모은 아이템 ${owned} / ${total}</div>
+      </div>
+    </div>
+    <div class="row-actions">
+      <button class="btn ${equippedNow ? "btn-green" : "btn-key"}" id="reward-equip-btn" aria-pressed="${equippedNow}" onclick="equipReward('${esc(it.id)}')">${icon("check")} ${equippedNow ? "착용 중" : "바로 꾸미기"}</button>
+      <button class="btn" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장</button>
+    </div>
+  </div>`;
+}
 function renderStudyDone(title, sub, cheer) {
   /* 학습을 끝까지 마쳤으니 이 세션의 중단 기록은 지운다 */
   const doneMode = resumeModeForView(state.view);
@@ -3294,6 +3865,7 @@ function renderStudyDone(title, sub, cheer) {
         <div class="done-stamp-label">냥! 도장 쾅!</div>
         <button type="button" class="btn btn-soft btn-sm" onclick="playMeow(0.8)" aria-label="야옹 다시 듣기">${icon("sound")} 야옹 다시 듣기</button>
       </div>
+      ${rewardCardHtml()}
       <div class="row-actions" style="justify-content:center">
         <button class="btn" onclick="openSet('${esc(sid)}')">돌아가기</button>
         ${canAgain ? `<button class="btn btn-key" onclick="startStudy(state.view)">한 번 더 하기</button>` : ""}
@@ -3467,10 +4039,11 @@ function nextSpell() {
 }
 
 /* ---------- 모달 ---------- */
-function closeModal() { document.getElementById("modal-root").innerHTML = ""; pendingBackup = null; }
+function closeModal() { document.getElementById("modal-root").innerHTML = ""; pendingBackup = null; state.sheet = ""; state.dressNote = ""; }
 function showModal(html) {
   document.getElementById("modal-root").innerHTML =
     '<div class="sheet-backdrop" onclick="if(event.target===this)closeModal()"><div class="sheet">' + html + '</div></div>';
+  state.sheet = "";
 }
 function openThemeSheet() {
   const theme = THEMES.find(function (t) { return t.key === currentTheme; }) || THEMES[0];
@@ -3509,13 +4082,16 @@ function openThemeSheet() {
         '</button>';
       }).join("") +
     '</div>' +
+    '<div class="sheet-sub">고양이 꾸미기</div>' +
+    '<button class="btn btn-block dress-entry" onclick="openDressUpSheet()">' + icon("star") + ' 꾸미기 옷장 · 모은 아이템 ' + ownedItemCount() + ' / ' + DRESS_ITEMS.length + '</button>' +
     '<button class="btn btn-key btn-block" style="margin-top:16px" onclick="closeModal()">완료</button>'
   );
+  state.sheet = "theme";
 }
 function clearAllWrongConfirm() {
   showModal(
-    '<h3>오답노트를 비울까요?</h3>' +
-    '<p class="backup-note">기록된 모든 오답 횟수가 초기화돼요.</p>' +
+    '<h3>미해결 오답을 모두 비울까요?</h3>' +
+    '<p class="backup-note">기록된 미해결 오답을 모두 해결 처리해요. 한 번이라도 틀린 누적 기록은 오답복습·누적 오답 테스트에 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
       '<button class="btn btn-red" style="flex:1" onclick="clearAllWrong();closeModal();render()">비우기</button>' +
@@ -3524,6 +4100,22 @@ function clearAllWrongConfirm() {
 }
 function clearAllWrong() {
   for (const it of getAllWrongItems()) clearWrong(it.setId, it.word.id);
+}
+function clearAllWrongHistoryConfirm() {
+  showModal(
+    '<h3>누적 오답 기록을 모두 지울까요?</h3>' +
+    '<p class="backup-note">모든 미해결 오답과 한 번이라도 틀린 누적 오답 기록을 함께 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
+    '<div class="row-actions">' +
+      '<button class="btn" onclick="closeModal()">취소</button>' +
+      '<button class="btn btn-red" style="flex:1" onclick="resetAllWrongRecords();closeModal();render()">지우기</button>' +
+    '</div>'
+  );
+}
+function resetAllWrongRecords() {
+  const keys = Store.keys().filter(function (k) { return k !== WRONG_HISTORY_KEY && k.indexOf("cc_wrong_") === 0; });
+  for (const k of keys) Store.removeItem(k);
+  try { Store.removeItem(WRONG_HISTORY_KEY); } catch (e) {}
+  resetWrongHistoryCache();
 }
 
 /* ---------- 백업 · 복원 ---------- */
@@ -3541,7 +4133,7 @@ function openBackupSheet() {
   const warn = Store.usable ? "" : '<p class="backup-note" style="color:var(--red)">이 브라우저에서는 자동 저장이 막혀 있어요. 백업 파일로 꼭 남겨 주세요.</p>';
   showModal(
     '<h3>기록 백업 · 복원</h3>' +
-    '<p class="backup-note">학습 진도, 오답노트, 별표, 내 단어장, 색깔·고양이 설정을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
+    '<p class="backup-note">학습 진도, 오답노트, 누적 오답 기록, 별표, 내 단어장, 색깔·고양이 설정, 꾸미기 아이템과 입은 아이템을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
     warn +
     '<div class="sheet-actions">' +
       '<button class="btn btn-key btn-block" onclick="exportBackup()">' + icon("download") + ' JSON 파일로 내보내기</button>' +
@@ -3592,12 +4184,16 @@ function importBackupFile(e) {
       return;
     }
     const wordKeys = Object.keys(cleaned).filter(function (k) { return k.indexOf("cc_prog_") === 0; }).length;
-    const wrongKeys = Object.keys(cleaned).filter(function (k) { return k.indexOf("cc_wrong_") === 0; }).length;
+    const wrongKeys = Object.keys(cleaned).filter(function (k) { return k !== WRONG_HISTORY_KEY && k.indexOf("cc_wrong_") === 0; }).length;
+    let itemCount = 0;
+    try { const arr = JSON.parse(cleaned[DRESS_KEY_ITEMS] || "[]"); if (Array.isArray(arr)) itemCount = arr.length; } catch (e) { itemCount = 0; }
+    const histNote = cleaned[WRONG_HISTORY_KEY] ? " · 누적 오답 기록 포함" : "";
+    const itemNote = itemCount ? " · 꾸미기 아이템 " + itemCount + "개" : "";
     const when = parsed.exportedAt ? String(parsed.exportedAt).slice(0, 10) : "알 수 없음";
     pendingBackup = cleaned;
     showModal(
       '<h3>이 백업으로 복원할까요?</h3>' +
-      '<p class="backup-note">만든 날: ' + esc(when) + '<br>학습 기록 ' + wordKeys + '개 · 오답 ' + wrongKeys + '개<br><br>지금 이 기기에 있는 학습 기록은 백업 내용으로 바뀌어요.</p>' +
+      '<p class="backup-note">만든 날: ' + esc(when) + '<br>학습 기록 ' + wordKeys + '개 · 오답 ' + wrongKeys + '개' + itemNote + histNote + '<br><br>지금 이 기기에 있는 학습 기록은 백업 내용으로 바뀌어요.</p>' +
       '<div class="row-actions">' +
         '<button class="btn" onclick="closeModal()">취소</button>' +
         '<button class="btn btn-key" style="flex:1" onclick="applyBackup()">복원하기</button>' +
@@ -3614,6 +4210,8 @@ function applyBackup() {
   for (const k of Object.keys(cleaned)) Store.setItem(k, cleaned[k]);
   pendingBackup = null;
   closeModal();
+  resetWrongHistoryCache();
+  state.rewardItem = null; state.rewardToken = null; state.dressNote = "";
   loadThemePrefs();
   state.view = "home"; state.setId = null; state.homeTab = "voca";
   render();
@@ -3803,7 +4401,7 @@ function resetSetProg() {
   s.words.forEach(function (w) {
     const sid = w._srcSetId || s.id;
     Store.removeItem("cc_prog_" + sid + "_" + w.id);
-    clearWrong(sid, w.id);
+    clearWrongRecord(sid, w.id);
   });
   clearResumeForSet(s.id);
   closeModal();
@@ -3818,7 +4416,8 @@ function deleteCustomSet(id) {
 
 /* ---------- 전체 렌더 ---------- */
 let doneTokenLast = null;
-/* 학습(암기·리콜·스펠·스피킹·뜻 말하기·오답)이 끝나 완료 화면에 처음 들어갈 때만 한 번 야옹 소리를 낸다. */
+/* 학습(암기·리콜·스펠·스피킹·뜻 말하기·오답)이 끝나 완료 화면에 처음 들어갈 때만 한 번 야옹 소리를 내고,
+   꾸미기 아이템을 하나 선물한다(아직 못 모은 아이템이 남아 있을 때). */
 function studyDoneToken() {
   if (state.view !== "flash" && state.view !== "quiz" && state.view !== "spell" && state.view !== "speaking" && state.view !== "meaning") return "";
   if (!state.deck.length || state.idx < state.deck.length) return "";
@@ -3826,6 +4425,15 @@ function studyDoneToken() {
 }
 function render() {
   const el = document.getElementById("app");
+  /* 완료 화면에 처음 들어갈 때: 야옹 + 꾸미기 아이템 1개 수여 (같은 완료 화면을 다시 그릴 때는 또 주지 않는다) */
+  const tok = studyDoneToken();
+  if (tok && tok !== doneTokenLast) {
+    doneTokenLast = tok;
+    playMeow(0.8);
+    const got = awardDressUpItem();
+    state.rewardItem = got ? got.id : "";
+    state.rewardToken = tok;
+  }
   let html = "";
   if (state.view === "home") html = renderHome();
   else if (state.view === "wrong") html = renderWrongView();
@@ -3842,8 +4450,6 @@ function render() {
     const f = document.getElementById("spell-field");
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} } }
   }
-  const tok = studyDoneToken();
-  if (tok && tok !== doneTokenLast) { doneTokenLast = tok; playMeow(0.8); }
 }
 
 loadThemePrefs();
