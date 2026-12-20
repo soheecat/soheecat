@@ -243,6 +243,34 @@ label.btn { cursor: pointer; }
 .wrong-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; }
 .wrong-sub { font-size: 13px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; margin-top: 2px; }
 
+/* 중단한 학습 '이어서 하기' 카드 (홈 상단) · 세트 화면 프롬프트 */
+.resume-card {
+  display: flex; flex-direction: column; gap: 10px;
+  background: var(--card); border-radius: 22px; padding: 14px 14px 14px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+}
+.resume-info {
+  appearance: none; border: none; background: transparent; cursor: pointer; font-family: inherit; color: inherit;
+  text-align: left; width: 100%; min-width: 0; min-height: 44px; padding: 2px 0;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.resume-info:active { transform: scale(.98); }
+.resume-kicker { font-size: 12px; font-weight: 800; color: var(--accent); }
+.resume-title { font-size: 15px; font-weight: 800; line-height: 1.35; }
+.resume-sub { font-size: 13px; color: var(--quiet); font-weight: 600; }
+.resume-actions { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.resume-btn { flex: 1; min-height: 46px; border-radius: 999px; }
+.resume-dismiss {
+  appearance: none; border: none; cursor: pointer; flex-shrink: 0;
+  min-height: 44px; padding: 0 12px; border-radius: 14px;
+  background: var(--fill); color: var(--quiet); font-family: inherit; font-size: 12px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap;
+}
+.resume-dismiss:active { transform: scale(.97); }
+.resume-dismiss .x-mark { font-size: 16px; line-height: 1; }
+.resume-prompt-q { font-size: 15px; font-weight: 800; margin: 6px 0 12px; }
+.resume-prompt-actions { display: flex; align-items: center; gap: 8px; }
+.resume-prompt-actions .btn { min-height: 46px; }
+
 .tag { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .tag-red { background: var(--red-bg); color: var(--red); }
 .tag-green { background: var(--green-bg); color: var(--green); }
@@ -1336,7 +1364,11 @@ let state = {
   flashMeaningInput: "",
   flashMeaningFieldName: "mf-0",
   sessionNo: 0,
-  pickDays: new Set()
+  pickDays: new Set(),
+  runCorrect: 0,     // 이번 학습에서 맞힌 수 (cc_resume 저장·복원)
+  runWrong: 0,       // 이번 학습에서 틀린 수
+  resumeAskMode: null,
+  resumeAskFilter: null
 };
 let pendingBackup = null;
 
@@ -1398,6 +1430,218 @@ function resolveSet(setId) {
   return c ? Object.assign({}, c, { isCustom: true, words: c.words || [] }) : null;
 }
 
+/* ---------- 학습 중단 · 이어서 하기 (cc_resume) ----------
+   한 문제 진행할 때마다(상태 저장 지점은 각 모드의 채점·다음 버튼) 현재 세션을 cc_resume에 저장한다.
+   cc_resume은 { "<세트ID>|<모드>": { setId, setTitle, mode, wordIds, idx, correct, wrong, filter, order, updatedAt } } 꼬리표가 붙은 JSON이고,
+   cc_ 접두사라 기존 JSON 백업·복원에 그대로 포함된다. 완료 화면(renderStudyDone)에 들어가면 해당 세션을 삭제하고,
+   단어장이 삭제되었거나 오답이 모두 해결되어 단어가 없어지거나 데이터가 깨졌으면 읽는 곳에서 안전하게 정리한다. */
+const RESUME_KEY = "cc_resume";
+const RESUME_MODES = { flash: 1, quiz: 1, spell: 1, speaking: 1, meaning: 1 };
+const RESUME_MODE_LABEL = { flash: "암기 학습", quiz: "리콜 학습", spell: "스펠 학습", speaking: "스피킹 학습", meaning: "뜻 말하기·쓰기" };
+function resumeModeLabel(mode) { return RESUME_MODE_LABEL[mode] || String(mode || ""); }
+function resumeModeForView(v) { return RESUME_MODES[v] ? v : ""; }
+function resumeKeyOf(setId, mode) { return String(setId) + "|" + String(mode); }
+function resumeSetLabel(s, setId) {
+  if (s && s.dayNum) return "DAY " + pad2(s.dayNum);
+  return (s && s.title) ? s.title : String(setId || "");
+}
+function resumeSetSafe(setId) {
+  try { return resolveSet(setId); } catch (e) { return null; }
+}
+function normalizeResumeSession(o) {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+  let mode = String(o.mode || "");
+  if (mode === "learn") mode = "flash";
+  if (mode === "speak") mode = "speaking";
+  if (!RESUME_MODES[mode]) return null;
+  if (typeof o.setId !== "string" || !o.setId) return null;
+  if (!Array.isArray(o.wordIds)) return null;
+  const ids = [], seen = {};
+  for (const x of o.wordIds) {
+    if (typeof x === "string" && x && !seen[x]) { seen[x] = 1; ids.push(x); }
+  }
+  if (!ids.length) return null;
+  const idx = Number(o.idx);
+  if (!isFinite(idx) || idx < 0 || Math.floor(idx) !== idx || idx >= ids.length) return null;
+  const correct = Math.max(0, Math.floor(Number(o.correct) || 0));
+  const wrong = Math.max(0, Math.floor(Number(o.wrong) || 0));
+  /* 0번에서 한 문제도 안 풀었으면 이어서 하기를 묻지 않는다 */
+  if (idx <= 0 && correct <= 0 && wrong <= 0) return null;
+  return {
+    key: resumeKeyOf(o.setId, mode),
+    setId: o.setId,
+    setTitle: (typeof o.setTitle === "string" && o.setTitle) ? o.setTitle : o.setId,
+    mode: mode,
+    wordIds: ids,
+    idx: idx,
+    correct: correct,
+    wrong: wrong,
+    filter: (typeof o.filter === "string" && o.filter) ? o.filter : "all",
+    order: Number(o.order) || 0,
+    updatedAt: Number(o.updatedAt) || 0
+  };
+}
+function saveResumeMap(map) {
+  const keys = map ? Object.keys(map) : [];
+  if (!keys.length) { try { Store.removeItem(RESUME_KEY); } catch (e) {} return; }
+  Store.setItem(RESUME_KEY, JSON.stringify(map));
+}
+function loadResumeMap() {
+  let raw = null;
+  try { raw = Store.getItem(RESUME_KEY); } catch (e) { raw = null; }
+  if (!raw) return {};
+  let parsed = null;
+  try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { try { Store.removeItem(RESUME_KEY); } catch (e) {} return {}; }
+  const out = {};
+  let dirty = false;
+  for (const k of Object.keys(parsed)) {
+    const s = normalizeResumeSession(parsed[k]);
+    if (s) { out[s.key] = s; if (s.key !== k) dirty = true; }
+    else dirty = true;
+  }
+  if (dirty) saveResumeMap(out);
+  return out;
+}
+/* 저장된 wordIds 순서를 지금 단어장의 단어 객체로 되살린다. 사라진 단어(삭제·오답 해결)는 건너뛰고 idx를 그만큼 당긴다. */
+function rebuildResumeDeck(sess, s) {
+  if (!s || !Array.isArray(s.words) || !s.words.length) return null;
+  const byId = new Map();
+  for (const w of s.words) if (w && w.id) byId.set(w.id, w);
+  const deck = [];
+  let idx = 0;
+  for (let i = 0; i < sess.wordIds.length; i++) {
+    const w = byId.get(sess.wordIds[i]);
+    if (!w) continue;
+    if (i < sess.idx) idx++;
+    deck.push(w);
+  }
+  if (!deck.length || idx >= deck.length) return null;
+  return { deck: deck, idx: idx };
+}
+function resumeValidate(sess) {
+  if (!sess || !RESUME_MODES[sess.mode] || typeof sess.setId !== "string") return null;
+  const s = resumeSetSafe(sess.setId);
+  if (!s) return null;
+  const rb = rebuildResumeDeck(sess, s);
+  if (!rb) return null;
+  return { set: s, deck: rb.deck, idx: rb.idx, total: rb.deck.length };
+}
+/* 저장된 세션 중 지금 세트로 복원할 수 없는 것(삭제된 단어장, 오답 모두 해결, 깨진 데이터)은 지우고 돌려준다. */
+function validResumeMap() {
+  const map = loadResumeMap();
+  let changed = false;
+  for (const k of Object.keys(map)) {
+    let ok = false;
+    try { ok = Boolean(resumeValidate(map[k])); } catch (e) { ok = false; }
+    if (!ok) { delete map[k]; changed = true; }
+  }
+  if (changed) saveResumeMap(map);
+  return map;
+}
+function resumeInfoOf(sess) {
+  if (!sess) return null;
+  let v = null;
+  try { v = resumeValidate(sess); } catch (e) { v = null; }
+  if (!v) return null;
+  return { session: sess, set: v.set, deck: v.deck, idx: v.idx, total: v.total };
+}
+function latestResumeInfo(onlySetId) {
+  const map = validResumeMap();
+  let best = null;
+  for (const k of Object.keys(map)) {
+    const r = map[k];
+    if (onlySetId && r.setId !== onlySetId) continue;
+    if (best && (r.order || 0) < (best.order || 0)) continue;
+    if (best && r.order === best.order && (r.updatedAt || 0) <= (best.updatedAt || 0)) continue;
+    best = r;
+  }
+  return best ? resumeInfoOf(best) : null;
+}
+function resumeInfoByKey(key) {
+  const map = validResumeMap();
+  return map[key] ? resumeInfoOf(map[key]) : null;
+}
+function clearResumeSession(setId, mode) {
+  const map = loadResumeMap();
+  const key = resumeKeyOf(setId, mode);
+  if (map[key]) { delete map[key]; saveResumeMap(map); }
+}
+function clearResumeForSet(setId) {
+  const map = loadResumeMap();
+  let changed = false;
+  for (const k of Object.keys(map)) {
+    if (map[k].setId === setId || map[k].setId === "swrong_" + setId) { delete map[k]; changed = true; }
+  }
+  if (changed) saveResumeMap(map);
+}
+/* 학습 중 진행 상태를 저장한다. idxOverride를 주면 그 위치를 현재 위치로 저장한다(예: 리콜에서 답하고 다음을 누르기 전 = idx+1).
+   끝(마지막 단어 다음)이면 세션을 지운다. */
+function saveResumeProgress(idxOverride) {
+  const mode = resumeModeForView(state.view);
+  if (!mode || !state.setId || !state.deck || !state.deck.length) return;
+  const s = resumeSetSafe(state.setId);
+  if (!s) return;
+  const wordIds = [];
+  for (const w of state.deck) if (w && w.id) wordIds.push(w.id);
+  if (!wordIds.length) return;
+  let idx = (typeof idxOverride === "number") ? idxOverride : state.idx;
+  if (!isFinite(idx) || idx < 0) idx = 0;
+  idx = Math.floor(idx);
+  if (idx >= wordIds.length) { clearResumeSession(state.setId, mode); return; }
+  const correct = Math.max(0, Math.floor(state.runCorrect || 0));
+  const wrong = Math.max(0, Math.floor(state.runWrong || 0));
+  if (idx <= 0 && correct <= 0 && wrong <= 0) return;
+  const map = loadResumeMap();
+  let order = 0;
+  for (const k of Object.keys(map)) { const o = Number(map[k].order) || 0; if (o > order) order = o; }
+  map[resumeKeyOf(state.setId, mode)] = {
+    v: 1,
+    setId: state.setId,
+    setTitle: resumeSetLabel(s, state.setId),
+    mode: mode,
+    wordIds: wordIds,
+    idx: idx,
+    correct: correct,
+    wrong: wrong,
+    filter: state.filter || "all",
+    order: order + 1,
+    updatedAt: Date.now()
+  };
+  saveResumeMap(map);
+}
+/* 이어서 하기 카드 (홈 상단) */
+function resumeCardHtml() {
+  const info = latestResumeInfo(null);
+  if (!info) return "";
+  const r = info.session, n = info.idx + 1, total = info.total;
+  return `<div class="resume-card" id="resume-card">
+    <button class="resume-info" onclick="resumeLatestStudy()" aria-label="이어서 하기">
+      <span class="resume-kicker">중단한 학습</span>
+      <span class="resume-title">${esc(r.setTitle)} · ${esc(resumeModeLabel(r.mode))}</span>
+      <span class="resume-sub">${n} / ${total}번째 단어</span>
+    </button>
+    <div class="resume-actions">
+      <button class="btn btn-key resume-btn" onclick="resumeLatestStudy()">이어서 하기</button>
+      <button class="resume-dismiss" onclick="dismissLatestResume()" aria-label="이어서 하기 지우기"><span class="x-mark" aria-hidden="true">×</span> 지우기</button>
+    </div>
+  </div>`;
+}
+/* 세트 화면 프롬프트: 이 세트에 저장된 중단 기록이 있으면 "n/m번부터 이어서 할까요?" */
+function resumePromptHtml(setId) {
+  const info = latestResumeInfo(setId);
+  if (!info) return "";
+  const r = info.session, n = info.idx + 1, total = info.total;
+  return `<div class="card resume-prompt" id="resume-prompt">
+    <div class="card-title" style="margin:0 0 2px">중단한 학습이 있어요</div>
+    <div class="quiet small">${esc(r.setTitle)} · ${esc(resumeModeLabel(r.mode))}</div>
+    <div class="resume-prompt-q">${n}/${total}번부터 이어서 할까요?</div>
+    <div class="resume-prompt-actions">
+      <button class="btn btn-soft" onclick="startFreshFromPrompt('${esc(r.mode)}')">처음부터</button>
+      <button class="btn btn-key" style="flex:1" onclick="resumePromptResume()">이어서 하기</button>
+    </div>
+  </div>`;
+}
 function openSet(setId) {
   stopSpeak();
   state.setId = setId;
@@ -1423,27 +1667,8 @@ function showNote(text) {
 }
 
 /* ---------- 학습 시작 ---------- */
-function startStudy(mode, overrideFilter) {
-  stopSpeak();
-  const s = resolveSet(state.setId);
-  if (!s || !s.words.length) {
-    if (s && s.isWrongMode) showNote("이 범위에는 아직 오답 단어가 없어요. 냥!");
-    return;
-  }
-  const f = overrideFilter || state.filter;
-  let pool = s.words.slice();
-  if (f === "unmastered") {
-    const sub = pool.filter(function (w) { return getWordProg(w._srcSetId || s.id, w.id) !== "known"; });
-    if (sub.length) pool = sub;
-  } else if (f === "wrong") {
-    pool = pool.filter(function (w) { return getWrongCount(w._srcSetId || s.id, w.id) > 0; });
-    if (!pool.length) { showNote("이 세트에는 아직 오답 단어가 없어요. 냥!"); return; }
-  } else if (f === "starred") {
-    pool = pool.filter(function (w) { return getWordStar(w._srcSetId || s.id, w.id); });
-    if (!pool.length) { showNote("중요 표시한 단어가 없어요. 별을 눌러 표시해 보세요, 냥!"); return; }
-  }
-  state.deck = mode === "flash" ? pool : shuffle(pool);
-  state.idx = 0;
+/* 새 학습을 열 때마다 문제별 임시 상태를 깨끗하게 되돌린다 (startStudy·이어서 하기 공통) */
+function resetStudyTransient() {
   state.flipped = false;
   state.quizAnswered = null;
   state.quizScore = 0;
@@ -1470,6 +1695,58 @@ function startStudy(mode, overrideFilter) {
   state.flashMeaningInput = "";
   state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
   state.sessionNo = (state.sessionNo || 0) + 1;
+}
+/* 같은 세트·모드에 중단 기록이 있을 때 모드 타일을 누르면 "n/m번부터 이어서 할까요?" 선택을 띄운다 */
+function askResumeModal(mode, info) {
+  const r = info.session, n = info.idx + 1, total = info.total;
+  stopSpeak();
+  state.resumeAskMode = mode;
+  state.resumeAskFilter = r.filter || "all";
+  showModal(
+    '<div class="center">' +
+      '<div class="modal-cat" aria-hidden="true">' + catSvg("body") + '</div>' +
+      '<div class="cat-bubble" style="display:inline-block">' + esc(r.setTitle) + ' · ' + esc(resumeModeLabel(mode)) + '</div>' +
+      '<h3 style="margin:12px 0 4px">' + n + '/' + total + '번부터 이어서 할까요?</h3>' +
+      '<p class="backup-note">' + esc(r.setTitle) + ' · ' + esc(resumeModeLabel(mode)) + '을 ' + n + '번째 단어부터 이어서 할 수 있어요.</p>' +
+      '<div class="row-actions">' +
+        '<button class="btn" onclick="resumeChooseFresh()">처음부터</button>' +
+        '<button class="btn btn-key" style="flex:1" onclick="resumeChooseResume()">이어서 하기</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+function startStudy(mode, overrideFilter, opts) {
+  opts = opts || {};
+  if (!RESUME_MODES[mode]) mode = "flash";
+  if (!opts.noPrompt) {
+    const saved = resumeInfoByKey(resumeKeyOf(state.setId, mode));
+    if (saved) { askResumeModal(mode, saved); return; }
+  }
+  stopSpeak();
+  const s = resolveSet(state.setId);
+  if (!s || !s.words.length) {
+    if (s && s.isWrongMode) showNote("이 범위에는 아직 오답 단어가 없어요. 냥!");
+    return;
+  }
+  const f = overrideFilter || state.filter;
+  let pool = s.words.slice();
+  if (f === "unmastered") {
+    const sub = pool.filter(function (w) { return getWordProg(w._srcSetId || s.id, w.id) !== "known"; });
+    if (sub.length) pool = sub;
+  } else if (f === "wrong") {
+    pool = pool.filter(function (w) { return getWrongCount(w._srcSetId || s.id, w.id) > 0; });
+    if (!pool.length) { showNote("이 세트에는 아직 오답 단어가 없어요. 냥!"); return; }
+  } else if (f === "starred") {
+    pool = pool.filter(function (w) { return getWordStar(w._srcSetId || s.id, w.id); });
+    if (!pool.length) { showNote("중요 표시한 단어가 없어요. 별을 눌러 표시해 보세요, 냥!"); return; }
+  }
+  state.deck = mode === "flash" ? pool : shuffle(pool);
+  state.idx = 0;
+  resetStudyTransient();
+  state.runCorrect = 0;
+  state.runWrong = 0;
+  /* 처음부터 새로 시작하는 것이므로 같은 세트·모드의 예전 중단 기록은 지운다 */
+  clearResumeSession(state.setId, mode);
   if (mode === "quiz") { state.view = "quiz"; buildQuizChoices(s); }
   else if (mode === "spell") { state.view = "spell"; }
   else if (mode === "speaking") { state.view = "speaking"; }
@@ -1478,6 +1755,72 @@ function startStudy(mode, overrideFilter) {
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
   if (mode === "flash" && state.deck[0] && !state.reverseSide) speakWord(state.deck[0]);
+}
+
+/* ---------- 이어서 하기 동작 ---------- */
+function resumeFromInfo(info) {
+  if (!info) return false;
+  const sess = info.session, mode = sess.mode;
+  stopSpeak();
+  state.setId = sess.setId;
+  state.filter = sess.filter || "all";
+  state.deck = info.deck;
+  state.idx = info.idx;
+  resetStudyTransient();
+  state.runCorrect = sess.correct || 0;
+  state.runWrong = sess.wrong || 0;
+  state.quizScore = mode === "quiz" ? (sess.correct || 0) : 0;
+  state.speakPassed = mode === "speaking" ? (sess.correct || 0) : 0;
+  state.meaningPassed = mode === "meaning" ? (sess.correct || 0) : 0;
+  state.view = mode;
+  if (mode === "quiz") buildQuizChoices(info.set);
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+  if (mode === "flash" && state.deck[state.idx] && !state.reverseSide) speakWord(state.deck[state.idx]);
+  return true;
+}
+function resumeLatestStudy() {
+  const info = latestResumeInfo(null);
+  if (!info) { render(); return; }
+  closeModal();
+  resumeFromInfo(info);
+}
+function dismissLatestResume() {
+  const info = latestResumeInfo(null);
+  if (info) clearResumeSession(info.session.setId, info.session.mode);
+  render();
+}
+function resumePromptResume() {
+  const info = latestResumeInfo(state.setId);
+  if (!info) { render(); return; }
+  resumeFromInfo(info);
+}
+function startFreshFromPrompt(mode) {
+  const info = latestResumeInfo(state.setId);
+  const filter = info ? (info.session.filter || "all") : "all";
+  if (info) clearResumeSession(info.session.setId, info.session.mode);
+  startStudy(mode, filter, { noPrompt: true });
+}
+function resumeChooseResume() {
+  const mode = state.resumeAskMode;
+  const setId = state.setId;
+  state.resumeAskMode = null;
+  closeModal();
+  if (!mode) return;
+  const info = resumeInfoByKey(resumeKeyOf(setId, mode));
+  if (!info) { render(); return; }
+  resumeFromInfo(info);
+}
+function resumeChooseFresh() {
+  const mode = state.resumeAskMode;
+  const filter = state.resumeAskFilter || "all";
+  const setId = state.setId;
+  state.resumeAskMode = null;
+  state.resumeAskFilter = null;
+  closeModal();
+  if (!mode) return;
+  clearResumeSession(setId, mode);
+  startStudy(mode, filter, { noPrompt: true });
 }
 
 function buildQuizChoices(s) {
@@ -1546,6 +1889,8 @@ function renderHome() {
         <button class="btn btn-soft btn-sm" onclick="openBackupSheet()" aria-label="기록 백업과 복원">${icon("download")} 백업</button>
       </div>
     </div>
+
+    ${resumeCardHtml()}
 
     <div class="hero-card">
       <svg class="hero-paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>
@@ -1690,7 +2035,7 @@ function renderWrongView() {
         <p class="quiet small" style="margin:6px 0 0;line-height:1.55">퀴즈·스펠·스피킹에서 틀리거나 암기학습에서 “아직 헷갈려요”를 누른 단어가 여기에 자동으로 모여요.</p>
       </div>`;
   }
-  return top + `
+  return top + resumePromptHtml(state.setId) + `
     <div class="card">
       <div class="card-title">오답 집중 복습</div>
       <div class="mode-grid">
@@ -1744,7 +2089,7 @@ function renderWrongSetView() {
         <button class="btn btn-key" onclick="${back}">돌아가기</button>
       </div>`;
   }
-  return top + `
+  return top + resumePromptHtml(state.setId) + `
     <div class="card">
       <div class="card-title">오답 집중 복습 · ${items.length}단어</div>
       <div class="mode-grid">
@@ -1832,7 +2177,7 @@ function renderSetDetail() {
   function filterChip(key, label) {
     return `<button class="chip ${state.filter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>`;
   }
-  return top + `
+  return top + resumePromptHtml(s.id) + `
     <div class="card">
       <div class="set-prog-head">
         <span class="card-title" style="margin:0">학습 진도</span>
@@ -2274,12 +2619,16 @@ function handleSpeechResult(alts) {
   if (pass) {
     setWordProg(sid, w.id, "known");
     if (s.isWrongMode) clearWrong(sid, w.id);
-    if (!state.speakPassCounted) { state.speakPassed++; state.speakPassCounted = true; }
+    if (!state.speakPassCounted) { state.speakPassed++; state.speakPassCounted = true; state.runCorrect = (state.runCorrect || 0) + 1; }
     playMeow();
+    /* 통과한 단어는 다음 단어 위치로 중단 기록을 남긴다 */
+    saveResumeProgress(state.idx + 1);
   } else if (!state.speakMarkedWrong) {
     setWordProg(sid, w.id, "learning");
     addWrong(sid, w.id);
     state.speakMarkedWrong = true;
+    state.runWrong = (state.runWrong || 0) + 1;
+    saveResumeProgress(state.idx);
   }
   render();
 }
@@ -2290,6 +2639,7 @@ function nextSpeaking() {
   state.speakListening = false;
   state.speakMarkedWrong = false;
   state.speakPassCounted = false;
+  saveResumeProgress();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -2601,6 +2951,8 @@ function handleMeaningResult(alts, via) {
       setWordProg(sid, w.id, "learning");
       addWrong(sid, w.id);
       state.meaningMarkedWrong = true;
+      state.runWrong = (state.runWrong || 0) + 1;
+      saveResumeProgress(state.idx);
     }
     render();
     return;
@@ -2609,8 +2961,9 @@ function handleMeaningResult(alts, via) {
   state.meaningResult = { pass: true, error: false, via: how, heard: b.heard, matched: b.matched, score: Math.round(b.score * 100), exact: b.exact, kind: b.kind };
   setWordProg(sid, w.id, "known");
   if (s.isWrongMode) clearWrong(sid, w.id);
-  if (!state.meaningPassCounted) { state.meaningPassed++; state.meaningPassCounted = true; }
+  if (!state.meaningPassCounted) { state.meaningPassed++; state.meaningPassCounted = true; state.runCorrect = (state.runCorrect || 0) + 1; }
   playMeow();
+  saveResumeProgress(state.idx + 1);
   render();
 }
 /* 한글 뜻 직접 입력: 입력칸의 글을 음성인식 결과와 똑같이 pickBestMeaning으로 판정한다.
@@ -2647,6 +3000,7 @@ function nextMeaning() {
   state.meaningHint = false;
   state.meaningInput = "";
   state.meaningFieldName = "mn-" + Math.random().toString(36).slice(2, 10);
+  saveResumeProgress();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -2914,6 +3268,9 @@ function flashVoiceHtml(w) {
 
 /* ---------- 그리기: 학습 완료 ---------- */
 function renderStudyDone(title, sub, cheer) {
+  /* 학습을 끝까지 마쳤으니 이 세션의 중단 기록은 지운다 */
+  const doneMode = resumeModeForView(state.view);
+  if (doneMode && state.setId) clearResumeSession(state.setId, doneMode);
   const s = resolveSet(state.setId);
   const sid = s ? s.id : "day_01";
   const canAgain = !(s && s.isWrongMode && !s.words.length);
@@ -3029,8 +3386,8 @@ function answerFlash(prog) {
   const sid = w._srcSetId || s.id;
   const alreadyMeowed = Boolean(state.flashMeaningResult && state.flashMeaningResult.pass);
   setWordProg(sid, w.id, prog);
-  if (prog === "learning") addWrong(sid, w.id);
-  else if (s.isWrongMode) clearWrong(sid, w.id);
+  if (prog === "learning") { addWrong(sid, w.id); state.runWrong = (state.runWrong || 0) + 1; }
+  else { state.runCorrect = (state.runCorrect || 0) + 1; if (s.isWrongMode) clearWrong(sid, w.id); }
   /* '외웠어요'는 한 문제 맞힌 것 → 야옹. 단, 앞면 한글 뜻 말하기·쓰기로 이미 맞혀 울렸으면 두 번 울리지 않는다. */
   if (prog === "known" && !alreadyMeowed) playMeow();
   stopSpeak();
@@ -3041,6 +3398,7 @@ function answerFlash(prog) {
   state.flashMeaningMarkedWrong = false;
   state.flashMeaningInput = "";
   state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
+  saveResumeProgress();
   render();
   const nw = state.deck[state.idx];
   if (nw && !state.reverseSide) speakWord(nw);
@@ -3054,19 +3412,24 @@ function answerQuiz(choiceId) {
   const ok = choiceId === w.id;
   if (ok) {
     state.quizScore++;
+    state.runCorrect = (state.runCorrect || 0) + 1;
     setWordProg(sid, w.id, "known");
     if (s.isWrongMode) clearWrong(sid, w.id);
     playMeow();
   } else {
+    state.runWrong = (state.runWrong || 0) + 1;
     setWordProg(sid, w.id, "learning");
     addWrong(sid, w.id);
   }
+  /* 답한 문제는 진행된 것 → 다음 문제 위치(idx+1)로 중단 기록을 남긴다 */
+  saveResumeProgress(state.idx + 1);
   render();
 }
 function nextQuiz() {
   const s = resolveSet(state.setId);
   state.idx++;
   if (state.idx < state.deck.length) buildQuizChoices(s);
+  saveResumeProgress();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -3080,13 +3443,16 @@ function submitSpell(e) {
   const ok = typed !== "" && typed === normSpell(w.front);
   state.spellResult = { ok: ok, expected: w.front };
   if (ok) {
+    state.runCorrect = (state.runCorrect || 0) + 1;
     setWordProg(sid, w.id, "known");
     if (s.isWrongMode) clearWrong(sid, w.id);
     playMeow();
   } else {
+    state.runWrong = (state.runWrong || 0) + 1;
     setWordProg(sid, w.id, "learning");
     addWrong(sid, w.id);
   }
+  saveResumeProgress(state.idx + 1);
   render();
   if (ok) speakWord(w);
 }
@@ -3095,6 +3461,7 @@ function nextSpell() {
   state.spellInput = "";
   state.spellResult = null;
   state.spellHint = false;
+  saveResumeProgress();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -3438,11 +3805,13 @@ function resetSetProg() {
     Store.removeItem("cc_prog_" + sid + "_" + w.id);
     clearWrong(sid, w.id);
   });
+  clearResumeForSet(s.id);
   closeModal();
   render();
 }
 function deleteCustomSet(id) {
   saveCustomSets(getCustomSets().filter(function (s) { return s.id !== id; }));
+  clearResumeForSet(id);
   closeModal();
   goHome();
 }
