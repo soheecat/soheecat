@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide data-theme="cream" data-cat="cheese" data-appearance="auto" data-crisp="0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#FBF2E2">
+<meta name="theme-color" content="#FBF4E6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -19,24 +19,27 @@
    2) 햇살 드는 창가의 고양이 방석 — 복숭아빛 천, 동그란 쿠션
    3) 우유 사발과 간식 — 새하얀 우유, 은빛 참치 캔
    고른 것: 1) 고양이 발바닥 도장을 찍는 크림색 학습 수첩.
-   바탕은 크림(#FBF2E2), 카드와 여백은 종이(#FFFDF8), 글은 코코아 잉크(#3B2A1E),
-   포인트는 생강고양이 주황(#AB4A12)과 발바닥 도장. 고양이 캐릭터(#F6AD66)가 곁에서 응원한다.
+   바탕은 따뜻한 크림(#FBF4E6), 카드와 여백은 종이(#FFFDF8), 글은 진한 코코아 잉크(#231A12),
+   포인트는 생강고양이 주황(#A8430F)과 발바닥 도장. 고양이 캐릭터(#F6AD66)가 곁에서 응원한다.
    DAY 타일은 수첩의 한 칸이고, 다 외우면 발바닥 도장이 찍힌다.
    색깔 테마는 크림(기본) · 분홍 · 연두 · 하늘 4종이고 html[data-theme]로 갈아입는다.
+   화면 톤은 html[data-appearance]: auto(폰 설정을 따름) · cream(폰이 다크여도 따뜻한 크림 밝은 화면) · dark(항상 어두운 화면).
    고양이 친구는 치즈냥(기본) · 삼색냥 · 깜냥이 · 흰냥이 · 고등어냥 5종이고 html[data-cat]으로 고른다.
+   또렷하게는 html[data-crisp="1"] — 진한 테두리(--line-crisp)와 더 진한 글씨(--text-crisp·--quiet-crisp)로 바꾼다.
    기본 크림 값은 :root에, 나머지 테마는 아래 html[data-theme="..."] 블록에 있다. */
 
 :root {
-  --ground: #FBF2E2;
+  color-scheme: light;
+  --ground: #FBF4E6;
   --card: #FFFDF8;
-  --fill: #F4E8D5;
-  --fill-strong: #E9D6BC;
-  --text: #3B2A1E;
-  --quiet: #695543;
-  --faint: #85705A;
-  --line: #EADBC4;
-  --accent: #AB4A12;
-  --accent-bg: #FFE6C9;
+  --fill: #F2E7D3;
+  --fill-strong: #E3D4BA;
+  --text: #231A12;
+  --quiet: #5A4A3A;
+  --faint: #77634F;
+  --line: #E6D6BC;
+  --accent: #A8430F;
+  --accent-bg: #FFE7C9;
   --on-accent: #FFF9F0;
   --key: #4A3627;
   --on-key: #FFF8EE;
@@ -47,51 +50,106 @@
   --amber: #855004;
   --amber-bg: #FCEFC5;
   --shadow: 0 2px 0 rgb(59 42 30 / .05);
-  --hero-a: #FFE9CE;
-  --hero-b: #FFDDB9;
-  --hero-text: #3B2A1E;
+  --hero-a: #FFEACE;
+  --hero-b: #FFDFBD;
+  --hero-text: #2B1E12;
   --hero-paw: #E79B54;
+  /* 또렷하게(data-crisp="1")일 때 쓰는 진한 테두리·글씨 값 */
+  --line-crisp: #9C7C50;
+  --text-crisp: #17100A;
+  --quiet-crisp: #43321F;
+  --faint-crisp: #584430;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ground: #1B1510;
-    --card: #28201A;
-    --fill: #382E25;
-    --fill-strong: #463A2F;
-    --text: #F7EEE1;
-    --quiet: #CDBCA8;
-    --faint: #9A8773;
-    --line: #3D3128;
-    --accent: #F7A96B;
-    --accent-bg: #4A3020;
-    --on-accent: #2B190C;
-    --key: #F4A96B;
-    --on-key: #2B190C;
-    --green: #7FD8A5;
-    --green-bg: #1E3929;
-    --red: #FFA199;
-    --red-bg: #45231F;
-    --amber: #F2C46B;
-    --amber-bg: #3E3116;
-    --shadow: none;
-    --hero-a: #4A2F1E;
-    --hero-b: #392416;
-    --hero-text: #FBF1E3;
-    --hero-paw: #E79B54;
-  }
-}
-/* 테마 2: 분홍 (파스텔 핑크) */
+/* 테마 2: 분홍 (따뜻한 블러시 크림) */
 html[data-theme="pink"] {
-  --ground: #FDF0F2; --card: #FFFBFC; --fill: #FADFE4; --fill-strong: #F3C8D1;
-  --text: #3A2530; --quiet: #6B4A57; --faint: #8E6B78; --line: #F2D5DB;
-  --accent: #A6335B; --accent-bg: #FBDDE6; --on-accent: #FFFAFB;
-  --key: #5B2B3E; --on-key: #FFF7FA;
+  --ground: #FBF1EC; --card: #FFFBF8; --fill: #F7E4DD; --fill-strong: #EFCFC4;
+  --text: #32211D; --quiet: #64443C; --faint: #87655C; --line: #ECD6CB;
+  --accent: #A6335B; --accent-bg: #FBDDE2; --on-accent: #FFFAF9;
+  --key: #5B2B3E; --on-key: #FFF7F9;
   --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #FFE4EB; --hero-b: #FBD0DD; --hero-text: #3A2530; --hero-paw: #E58FA8;
+  --hero-a: #FFE8E0; --hero-b: #FDD6C9; --hero-text: #32211D; --hero-paw: #E58FA8;
   --shadow: 0 2px 0 rgb(91 43 62 / .05);
+  --line-crisp: #B27388; --text-crisp: #231216; --quiet-crisp: #46262F; --faint-crisp: #5B3A44;
 }
+/* 테마 3: 연두 (따뜻한 귀리빛 연두) */
+html[data-theme="green"] {
+  --ground: #F6F4E6; --card: #FDFDF7; --fill: #E8EBD6; --fill-strong: #D5DCBE;
+  --text: #1F2E20; --quiet: #3F573F; --faint: #617A5E; --line: #DAE1C6;
+  --accent: #176B5B; --accent-bg: #D5EFDF; --on-accent: #F7FFFA;
+  --key: #254A3D; --on-key: #F2FFF8;
+  --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
+  --hero-a: #E3EFD2; --hero-b: #D2E5BC; --hero-text: #1F2E20; --hero-paw: #6BBF9E;
+  --shadow: 0 2px 0 rgb(31 52 40 / .05);
+  --line-crisp: #5F8F76; --text-crisp: #10201A; --quiet-crisp: #2A4436; --faint-crisp: #3D5A48;
+}
+/* 테마 4: 하늘 (따뜻한 아이보리빛 하늘) */
+html[data-theme="sky"] {
+  --ground: #F1F3EE; --card: #FCFDF8; --fill: #DEE7E7; --fill-strong: #C8D6DA;
+  --text: #1C2832; --quiet: #3F5260; --faint: #607483; --line: #D2DFE3;
+  --accent: #235C96; --accent-bg: #D5E6F4; --on-accent: #F8FBFF;
+  --key: #243A55; --on-key: #F3F8FF;
+  --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
+  --hero-a: #DFEBEF; --hero-b: #CBDFEA; --hero-text: #1C2832; --hero-paw: #7FB0DE;
+  --shadow: 0 2px 0 rgb(30 42 59 / .05);
+  --line-crisp: #5F86A8; --text-crisp: #0F1820; --quiet-crisp: #2C3F4D; --faint-crisp: #405566;
+}
+/* 화면 톤: 다크 (html[data-appearance="dark"], 또는 기기 자동 + 폰이 다크일 때) */
+html[data-appearance="dark"] {
+  color-scheme: dark;
+  --ground: #1B1510; --card: #28201A; --fill: #382E25; --fill-strong: #463A2F;
+  --text: #F7EEE1; --quiet: #CDBCA8; --faint: #9A8773; --line: #3D3128;
+  --accent: #F7A96B; --accent-bg: #4A3020; --on-accent: #2B190C;
+  --key: #F4A96B; --on-key: #2B190C;
+  --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+  --shadow: none;
+  --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54;
+  --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
+}
+html[data-theme="pink"][data-appearance="dark"] {
+  --ground: #1D1317; --card: #2B1D23; --fill: #3B2830; --fill-strong: #4C3540;
+  --text: #FBEFF2; --quiet: #D8BDC7; --faint: #A98B97; --line: #44303A;
+  --accent: #FF9EBD; --accent-bg: #4E2838; --on-accent: #36121F;
+  --key: #FFA6C2; --on-key: #3A1522;
+  --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+  --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8;
+  --shadow: none;
+  --line-crisp: #B08C9B; --text-crisp: #FFFFFF; --quiet-crisp: #F3E2E8; --faint-crisp: #D8C0CA;
+}
+html[data-theme="green"][data-appearance="dark"] {
+  --ground: #101A15; --card: #1A2620; --fill: #263831; --fill-strong: #334B42;
+  --text: #EAF7EE; --quiet: #B9D6C4; --faint: #88A694; --line: #2E4239;
+  --accent: #7EDDBE; --accent-bg: #1E4238; --on-accent: #062A20;
+  --key: #86E0C4; --on-key: #06291F;
+  --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+  --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA;
+  --shadow: none;
+  --line-crisp: #7FA795; --text-crisp: #FFFFFF; --quiet-crisp: #D8EEE0; --faint-crisp: #B6CFBF;
+}
+html[data-theme="sky"][data-appearance="dark"] {
+  --ground: #0F1620; --card: #18212D; --fill: #233040; --fill-strong: #2F4054;
+  --text: #EBF3FB; --quiet: #B9CADC; --faint: #8299B0; --line: #2B3A4C;
+  --accent: #86C0F5; --accent-bg: #1D3A57; --on-accent: #0A1D31;
+  --key: #8CC5F7; --on-key: #0A1D31;
+  --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+  --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE;
+  --shadow: none;
+  --line-crisp: #7F9AB4; --text-crisp: #FFFFFF; --quiet-crisp: #D3E2F2; --faint-crisp: #B0C4D8;
+}
+/* 기기 자동(auto): 폰이 다크 모드일 때만 위 다크 값을 따른다.
+   따뜻한 크림(cream)은 폰이 다크여도 밝은 크림 화면을 지킨다. */
 @media (prefers-color-scheme: dark) {
-  html[data-theme="pink"] {
+  html:not([data-appearance="cream"]) {
+    color-scheme: dark;
+    --ground: #1B1510; --card: #28201A; --fill: #382E25; --fill-strong: #463A2F;
+    --text: #F7EEE1; --quiet: #CDBCA8; --faint: #9A8773; --line: #3D3128;
+    --accent: #F7A96B; --accent-bg: #4A3020; --on-accent: #2B190C;
+    --key: #F4A96B; --on-key: #2B190C;
+    --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+    --shadow: none;
+    --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54;
+    --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
+  }
+  html[data-theme="pink"]:not([data-appearance="cream"]) {
     --ground: #1D1317; --card: #2B1D23; --fill: #3B2830; --fill-strong: #4C3540;
     --text: #FBEFF2; --quiet: #D8BDC7; --faint: #A98B97; --line: #44303A;
     --accent: #FF9EBD; --accent-bg: #4E2838; --on-accent: #36121F;
@@ -99,20 +157,9 @@ html[data-theme="pink"] {
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
     --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8;
     --shadow: none;
+    --line-crisp: #B08C9B; --text-crisp: #FFFFFF; --quiet-crisp: #F3E2E8; --faint-crisp: #D8C0CA;
   }
-}
-/* 테마 3: 연두 (파스텔 민트) */
-html[data-theme="green"] {
-  --ground: #EEF8F1; --card: #FAFEFA; --fill: #D9F0E1; --fill-strong: #BFE3CE;
-  --text: #1F3428; --quiet: #456151; --faint: #66826F; --line: #D0E9DA;
-  --accent: #176B5B; --accent-bg: #CFF0E3; --on-accent: #F7FFFB;
-  --key: #254A3D; --on-key: #F2FFF8;
-  --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #D8F2E0; --hero-b: #C2EAD2; --hero-text: #1F3428; --hero-paw: #6BBF9E;
-  --shadow: 0 2px 0 rgb(31 52 40 / .05);
-}
-@media (prefers-color-scheme: dark) {
-  html[data-theme="green"] {
+  html[data-theme="green"]:not([data-appearance="cream"]) {
     --ground: #101A15; --card: #1A2620; --fill: #263831; --fill-strong: #334B42;
     --text: #EAF7EE; --quiet: #B9D6C4; --faint: #88A694; --line: #2E4239;
     --accent: #7EDDBE; --accent-bg: #1E4238; --on-accent: #062A20;
@@ -120,20 +167,9 @@ html[data-theme="green"] {
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
     --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA;
     --shadow: none;
+    --line-crisp: #7FA795; --text-crisp: #FFFFFF; --quiet-crisp: #D8EEE0; --faint-crisp: #B6CFBF;
   }
-}
-/* 테마 4: 하늘 (파스텔 블루) */
-html[data-theme="sky"] {
-  --ground: #EDF4FB; --card: #FAFDFF; --fill: #D9E8F6; --fill-strong: #C3D9EF;
-  --text: #1E2A3B; --quiet: #475970; --faint: #65798F; --line: #D0E1F1;
-  --accent: #235C96; --accent-bg: #D3E5F8; --on-accent: #F8FBFF;
-  --key: #243A55; --on-key: #F3F8FF;
-  --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #DCEAFA; --hero-b: #C7DDF5; --hero-text: #1E2A3B; --hero-paw: #7FB0DE;
-  --shadow: 0 2px 0 rgb(30 42 59 / .05);
-}
-@media (prefers-color-scheme: dark) {
-  html[data-theme="sky"] {
+  html[data-theme="sky"]:not([data-appearance="cream"]) {
     --ground: #0F1620; --card: #18212D; --fill: #233040; --fill-strong: #2F4054;
     --text: #EBF3FB; --quiet: #B9CADC; --faint: #8299B0; --line: #2B3A4C;
     --accent: #86C0F5; --accent-bg: #1D3A57; --on-accent: #0A1D31;
@@ -141,7 +177,15 @@ html[data-theme="sky"] {
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
     --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE;
     --shadow: none;
+    --line-crisp: #7F9AB4; --text-crisp: #FFFFFF; --quiet-crisp: #D3E2F2; --faint-crisp: #B0C4D8;
   }
+}
+/* 또렷하게(data-crisp="1"): 테두리와 글씨를 더 진하게 (모든 테마·화면 톤 위에 덮어쓴다) */
+html[data-crisp="1"][data-theme][data-appearance] {
+  --line: var(--line-crisp);
+  --text: var(--text-crisp);
+  --quiet: var(--quiet-crisp);
+  --faint: var(--faint-crisp);
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; padding: 0; }
@@ -562,6 +606,34 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .theme-dots i { display: block; width: 16px; height: 16px; border-radius: 50%; margin-left: -4px; border: 1.5px solid rgb(0 0 0 / .12); }
 .theme-dots i:first-child { margin-left: 0; }
 .theme-name { font-size: 12px; font-weight: 800; }
+.tone-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tone-opt {
+  appearance: none; cursor: pointer; font-family: inherit; min-height: 72px; padding: 8px 4px; border-radius: 16px;
+  border: 2px solid var(--line); background: var(--card); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center;
+}
+.tone-opt.selected { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+.tone-swatch { display: block; width: 32px; height: 20px; border-radius: 7px; border: 1.5px solid var(--faint); }
+.tone-swatch-auto { background: linear-gradient(90deg, #FBF4E6 0 50%, #2A2118 50% 100%); }
+.tone-swatch-cream { background: #FBF4E6; }
+.tone-swatch-dark { background: #2A2118; }
+.tone-name { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.tone-sub { font-size: 10.5px; font-weight: 600; line-height: 1.25; opacity: .92; }
+.crisp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.crisp-opt {
+  appearance: none; cursor: pointer; font-family: inherit; min-height: 72px; padding: 8px 6px; border-radius: 16px;
+  border: 2px solid var(--line); background: var(--card); color: var(--text);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-align: center;
+}
+.crisp-opt.selected { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+.crisp-sample {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 86px; padding: 3px 10px; border-radius: 9px;
+  background: var(--card); font-size: 12.5px; line-height: 1.3;
+}
+.crisp-opt[data-crisp-opt="0"] .crisp-sample { border: 1px solid var(--fill-strong); color: var(--text); font-weight: 500; }
+.crisp-opt[data-crisp-opt="1"] .crisp-sample { border: 2px solid var(--line-crisp); color: var(--text-crisp); font-weight: 800; }
+.crisp-name { font-size: 12px; font-weight: 800; line-height: 1.2; }
+.crisp-sub { font-size: 10.5px; font-weight: 600; line-height: 1.25; opacity: .92; }
 .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .cat-opt {
   appearance: none; cursor: pointer; font-family: inherit; min-height: 98px; padding: 8px 4px 9px; border-radius: 18px;
@@ -637,6 +709,145 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .dress-name { font-size: 11.5px; font-weight: 800; line-height: 1.25; text-align: center; word-break: keep-all; }
 .dress-item.selected .dress-name { color: var(--accent); }
 .dress-on { font-size: 10.5px; font-weight: 800; color: var(--accent); }
+
+/* ---------- 고양이 방 (배경 꾸미기 · 이름 · 쓰다듬기) · 성탄 시즌 선물 ---------- */
+.hero-cat-name { display: block; max-width: 96px; margin-top: -1px; font-size: 12px; font-weight: 800; line-height: 1.25; color: var(--hero-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+@media (max-width: 380px) { .hero-cat-name { max-width: 82px; font-size: 11.5px; } }
+.catroom-card { padding: 12px; }
+.catroom-scene {
+  position: relative; width: 100%; max-width: 560px; aspect-ratio: 3 / 2; margin: 2px auto 10px;
+  border-radius: 20px; overflow: hidden; background: var(--fill);
+}
+.catroom-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.catroom-cat-btn {
+  position: absolute; left: 50%; bottom: 1.5%; transform: translateX(-50%);
+  width: 46%; max-width: 190px; min-width: 112px; aspect-ratio: 1 / 1;
+  appearance: none; border: none; background: transparent; padding: 0; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; touch-action: manipulation; z-index: 2;
+}
+.catroom-cat-btn:active { transform: translateX(-50%) scale(.96); }
+.catroom-cat-btn svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 0 rgb(40 25 12 / .14)); transform-origin: 50% 92%; }
+.catroom-cat-btn.is-petted svg { animation: catHop 640ms cubic-bezier(.3, 1.35, .5, 1) 1; }
+@keyframes catHop {
+  0% { transform: translateY(0) scale(1); }
+  30% { transform: translateY(-12%) scale(1.05); }
+  55% { transform: translateY(0) scale(.97); }
+  75% { transform: translateY(-4%) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
+}
+.catroom-bubble {
+  position: absolute; top: 7%; left: 50%; transform: translateX(-50%); z-index: 3; max-width: 86%;
+  padding: 6px 14px; border-radius: 999px; background: var(--card); color: var(--text);
+  border: 2px solid var(--line); font-family: Jua, Pretendard, sans-serif; font-size: 15px; line-height: 1.3;
+  white-space: nowrap; box-shadow: 0 2px 0 rgb(40 25 12 / .12); pointer-events: none;
+}
+.catroom-bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -7px; width: 12px; height: 12px;
+  background: var(--card); border-right: 2px solid var(--line); border-bottom: 2px solid var(--line);
+  transform: translateX(-50%) rotate(45deg); border-radius: 0 0 3px 0;
+}
+.catroom-fx { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.catroom-fx span { position: absolute; bottom: 42%; font-size: 20px; font-weight: 800; animation: catFloat 1100ms ease-out both; }
+.catroom-fx span:nth-child(1) { left: 34%; color: #E85A7A; animation-delay: 40ms; }
+.catroom-fx span:nth-child(2) { left: 64%; color: #F2B33D; animation-delay: 180ms; }
+.catroom-fx span:nth-child(3) { left: 50%; color: #4E8FBF; animation-delay: 300ms; }
+@keyframes catFloat {
+  0% { opacity: 0; transform: translateY(0) scale(.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catroom-cat-btn.is-petted svg, .catroom-fx span { animation: none; }
+}
+.catroom-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 10px; flex-wrap: wrap; max-width: 560px; margin: 0 auto; padding: 0 4px 2px; }
+.catroom-name { font-family: Jua, Pretendard, sans-serif; font-size: 19px; line-height: 1.25; }
+.catroom-tabs { margin: 2px 0 12px; }
+.catroom-note { margin: 8px 2px 10px; padding: 10px 12px; border-radius: 14px; background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 700; line-height: 1.5; }
+.cat-name-form { display: flex; gap: 8px; align-items: stretch; }
+.cat-name-form input { flex: 1; min-width: 0; min-height: 48px; }
+.cat-name-form .btn { flex-shrink: 0; min-height: 48px; padding: 0 18px; }
+.dress-season-badge { position: absolute; top: 3px; right: 4px; font-size: 12px; line-height: 1; }
+.dress-item.season { border-style: dashed; }
+.bg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bg-opt {
+  appearance: none; cursor: pointer; font-family: inherit; text-align: left; position: relative; min-height: 44px; padding: 6px;
+  border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.bg-opt.selected { border-color: var(--accent); background: var(--accent-bg); }
+.bg-opt:active { transform: scale(.98); }
+.bg-thumb { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background: var(--fill); }
+.bg-opt.locked .bg-thumb svg { filter: grayscale(1) brightness(.72); opacity: .65; }
+.bg-lock {
+  position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); display: inline-flex; align-items: center;
+  padding: 1px 8px; border-radius: 999px; background: var(--card); color: var(--text); font-size: 11px; font-weight: 800; line-height: 1.4;
+}
+.bg-selected-tag {
+  position: absolute; right: 5px; bottom: 5px; display: inline-flex; align-items: center; padding: 1px 8px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-size: 10.5px; font-weight: 800; line-height: 1.4;
+}
+.bg-season-tag {
+  position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1.45;
+}
+.bg-name { font-size: 13px; font-weight: 800; line-height: 1.25; }
+.bg-sub { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+.bg-opt.selected .bg-name, .bg-opt.selected .bg-sub { color: var(--accent); }
+.reward-bg-note { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--green-bg); color: var(--green); font-size: 13px; font-weight: 800; line-height: 1.5; }
+
+/* ---------- 또렷하게(data-crisp="1"): 진한 테두리 · 진한 글씨 ----------
+   색 토큰(--line·--text·--quiet·--faint)은 위의 html[data-crisp="1"][data-theme][data-appearance] 블록이 바꾸고,
+   여기서는 테두리가 없던 카드·버튼·메뉴 타일 등에 2px 테두리를 더한다. */
+html[data-crisp="1"] .card,
+html[data-crisp="1"] .resume-card,
+html[data-crisp="1"] .wrong-banner,
+html[data-crisp="1"] .pick-btn,
+html[data-crisp="1"] .day-tile,
+html[data-crisp="1"] .set-card,
+html[data-crisp="1"] .block-wrong,
+html[data-crisp="1"] .hero-card,
+html[data-crisp="1"] .flash-stage,
+html[data-crisp="1"] .done-card,
+html[data-crisp="1"] .sheet,
+html[data-crisp="1"] .theme-preview,
+html[data-crisp="1"] .dress-preview,
+html[data-crisp="1"] .reward-card,
+html[data-crisp="1"] .btn,
+html[data-crisp="1"] .icon-btn,
+html[data-crisp="1"] .chip,
+html[data-crisp="1"] .mode-tile,
+html[data-crisp="1"] .quiz-opt,
+html[data-crisp="1"] .speak-mic,
+html[data-crisp="1"] .hero-btn,
+html[data-crisp="1"] .resume-dismiss,
+html[data-crisp="1"] .wrong-stat,
+html[data-crisp="1"] .meaning-hint-box,
+html[data-crisp="1"] .dress-note,
+html[data-crisp="1"] .flash-voice-note,
+html[data-crisp="1"] .speak-notice,
+html[data-crisp="1"] .speak-listening,
+html[data-crisp="1"] .feedback,
+html[data-crisp="1"] .cat-bubble,
+html[data-crisp="1"] .catroom-scene,
+html[data-crisp="1"] .catroom-note,
+html[data-crisp="1"] .catroom-bubble,
+html[data-crisp="1"] .reward-bg-note {
+  border: 2px solid var(--line-crisp);
+}
+html[data-crisp="1"] .catroom-bubble::after { border-right-color: var(--line-crisp); border-bottom-color: var(--line-crisp); }
+/* 테두리가 이미 있던 메뉴 타일·입력칸(.theme-opt·.cat-opt·.dress-item·.pick-day·.tone-opt·.crisp-opt·input·textarea)은
+   --line 토큰이 --line-crisp로 바뀌므로 선택 표시(border-color: var(--accent))를 그대로 지킨다. */
+html[data-crisp="1"] .word-row { border-bottom: 2px solid var(--line-crisp); }
+html[data-crisp="1"] .word-row:last-child { border-bottom: none; }
+html[data-crisp="1"] .flash-example,
+html[data-crisp="1"] .meaning-full { border-top: 2px dashed var(--line-crisp); }
+html[data-crisp="1"] .pick-bar { border-top: 2px solid var(--line-crisp); }
+html[data-crisp="1"] .hero-label,
+html[data-crisp="1"] .hero-sub,
+html[data-crisp="1"] .hero-num span,
+html[data-crisp="1"] .hero-cat-badge,
+html[data-crisp="1"] .tp-label,
+html[data-crisp="1"] .tp-num span { opacity: 1; }
 </style>
 </head>
 <body>
@@ -1063,12 +1274,23 @@ function isWrongStudyId(setId) {
 const ENABLE_QUIZ = false;
 const ENABLE_SPEAKING = false;
 
-/* ---------- 색깔 테마 · 고양이 친구 ---------- */
+/* ---------- 색깔 테마 · 화면 톤 · 또렷하게 · 고양이 친구 ---------- */
 const THEMES = [
-  { key: "cream", name: "크림", sub: "생강 크림", dots: ["#FBF2E2", "#AB4A12", "#4A3627"] },
-  { key: "pink", name: "분홍", sub: "파스텔 핑크", dots: ["#FDF0F2", "#A6335B", "#5B2B3E"] },
-  { key: "green", name: "연두", sub: "파스텔 민트", dots: ["#EEF8F1", "#176B5B", "#254A3D"] },
-  { key: "sky", name: "하늘", sub: "파스텔 블루", dots: ["#EDF4FB", "#235C96", "#243A55"] }
+  { key: "cream", name: "크림", sub: "생강 크림", dots: ["#FBF4E6", "#A8430F", "#4A3627"], dark: "#1B1510" },
+  { key: "pink", name: "분홍", sub: "파스텔 핑크", dots: ["#FBF1EC", "#A6335B", "#5B2B3E"], dark: "#1D1317" },
+  { key: "green", name: "연두", sub: "파스텔 민트", dots: ["#F6F4E6", "#176B5B", "#254A3D"], dark: "#101A15" },
+  { key: "sky", name: "하늘", sub: "파스텔 블루", dots: ["#F1F3EE", "#235C96", "#243A55"], dark: "#0F1620" }
+];
+/* 화면 톤: auto = 폰 설정을 따름, cream = 폰이 다크여도 따뜻한 크림 밝은 화면, dark = 항상 어두운 화면 */
+const APPEARANCES = [
+  { key: "auto", name: "기기 자동", sub: "폰 설정을 따라요", sw: "auto" },
+  { key: "cream", name: "따뜻한 크림", sub: "늘 밝은 크림 톤", sw: "cream" },
+  { key: "dark", name: "다크 모드", sub: "어두운 화면", sw: "dark" }
+];
+/* 메뉴 테두리·글씨: 0 = 부드럽게(기본), 1 = 또렷하게(진한 테두리·진한 글씨) */
+const CRISPS = [
+  { key: "0", name: "부드럽게", sub: "은은한 테두리·차분한 글씨", sample: "메뉴" },
+  { key: "1", name: "또렷하게", sub: "진한 테두리·뚜렷한 글씨", sample: "메뉴" }
 ];
 const CATS = [
   { key: "cheese", name: "치즈냥", sub: "생강고양이" },
@@ -1079,10 +1301,24 @@ const CATS = [
 ];
 const THEME_KEY = "cc_theme_color";
 const CAT_KEY = "cc_theme_cat";
+const APPEARANCE_KEY = "cc_appearance";
+const CRISP_KEY = "cc_crisp";
 let currentTheme = "cream";
 let currentCat = "cheese";
+let currentAppearance = "auto";
+let currentCrisp = "0";
 function normalizeTheme(k) { return THEMES.some(function (t) { return t.key === k; }) ? k : "cream"; }
 function normalizeCat(k) { return CATS.some(function (c) { return c.key === k; }) ? k : "cheese"; }
+function normalizeAppearance(k) { return APPEARANCES.some(function (a) { return a.key === k; }) ? k : "auto"; }
+function normalizeCrisp(k) { return (k === "1" || k === 1 || k === true) ? "1" : "0"; }
+function appearanceName(key) {
+  const a = APPEARANCES.find(function (x) { return x.key === key; });
+  return a ? a.name : APPEARANCES[0].name;
+}
+function crispName(key) {
+  const c = CRISPS.find(function (x) { return x.key === key; });
+  return c ? c.name : CRISPS[0].name;
+}
 function catName(key) {
   const c = CATS.find(function (x) { return x.key === key; });
   return c ? c.name : CATS[0].name;
@@ -1141,7 +1377,18 @@ const DRESS_ITEMS = [
   { id: "clover", slot: "prop", name: "네잎클로버", cx: 104, cy: 86, w: 28, rot: 10,
     art: '<path d="M50 92 C48 74 48 62 50 50" fill="none" stroke="#2F8F52" stroke-width="4" stroke-linecap="round"/><g fill="#5BC97A" stroke="#2F8F52" stroke-width="3" stroke-linejoin="round"><path d="M50 50 C36 44 26 30 36 20 C46 12 54 24 50 50 Z"/><path d="M50 50 C56 32 70 22 80 32 C88 42 72 50 50 50 Z"/><path d="M50 50 C66 52 82 62 74 74 C66 84 54 70 50 50 Z"/><path d="M50 50 C36 62 22 72 16 62 C10 50 30 46 50 50 Z"/></g><circle cx="50" cy="50" r="4" fill="#2F8F52"/><path d="M50 78 C58 74 66 76 70 82" fill="none" stroke="#2F8F52" stroke-width="3" stroke-linecap="round"/>' },
   { id: "wand", slot: "prop", name: "별 요술봉", cx: 32, cy: 82, w: 46, rot: -24,
-    art: '<rect x="32" y="48" width="62" height="8" rx="4" fill="#F7E3B5" stroke="#C9A45C" stroke-width="2.5" transform="rotate(-8 63 52)"/><path d="M24 26 L30 41 L46 42 L34 52 L38 68 L24 59 L10 68 L14 52 L2 42 L18 41 Z" fill="#FFD34D" stroke="#E0A52E" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="48" r="4" fill="#FFF3B8" opacity=".9"/><path d="M62 22 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2z M86 70 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#FFE27A"/>' }
+    art: '<rect x="32" y="48" width="62" height="8" rx="4" fill="#F7E3B5" stroke="#C9A45C" stroke-width="2.5" transform="rotate(-8 63 52)"/><path d="M24 26 L30 41 L46 42 L34 52 L38 68 L24 59 L10 68 L14 52 L2 42 L18 41 Z" fill="#FFD34D" stroke="#E0A52E" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="48" r="4" fill="#FFF3B8" opacity=".9"/><path d="M62 22 l2 6 6 2 -6 2 -2 6 -2-6 -6-2 6-2z M86 70 l2 5 5 2 -5 2 -2 5 -2-5 -5-2 5-2z" fill="#FFE27A"/>' },
+  /* ---- 🎄 성탄 시즌 아이템: 12월이면 선물처럼 바로 열려요! ---- */
+  { id: "santa", slot: "head", name: "산타 빨간 모자", season: "christmas", cx: 70, cy: 26, w: 60, rot: -4,
+    art: '<path d="M12 78 C12 48 30 26 52 26 C68 26 78 34 84 46 C88 40 89 30 93 22 C102 32 96 50 86 60 L86 78 Z" fill="#D93A3E" stroke="#A5262A" stroke-width="3" stroke-linejoin="round"/><path d="M26 58 C28 45 38 36 52 34" fill="none" stroke="#F47A7E" stroke-width="4" stroke-linecap="round" opacity=".8"/><rect x="8" y="70" width="84" height="17" rx="8.5" fill="#FFF8F0" stroke="#E0CDB8" stroke-width="2.5"/><circle cx="94" cy="20" r="9.5" fill="#FFF8F0" stroke="#E0CDB8" stroke-width="2.5"/><ellipse cx="24" cy="69" rx="8" ry="4" transform="rotate(-24 24 69)" fill="#3E9963" stroke="#26724A" stroke-width="1.6"/><ellipse cx="34" cy="70" rx="8" ry="4" transform="rotate(22 34 70)" fill="#3E9963" stroke="#26724A" stroke-width="1.6"/><circle cx="29" cy="70" r="3.4" fill="#E0485A" stroke="#A5262A" stroke-width="1.4"/>' },
+  { id: "rudolph", slot: "head", name: "루돌프 머리띠", season: "christmas", cx: 70, cy: 22, w: 64, rot: 0,
+    art: '<path d="M30 80 C28 64 22 52 14 42 M24 60 C16 58 10 60 6 66 M20 52 C24 42 30 36 38 32" fill="none" stroke="#8B5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 80 C72 64 78 52 86 42 M76 60 C84 58 90 60 94 66 M80 52 C76 42 70 36 62 32" fill="none" stroke="#8B5A3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 84 C32 74 68 74 80 84" fill="none" stroke="#D93A3E" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="34" r="7.5" fill="#E0485A" stroke="#A5262A" stroke-width="2.5"/><circle cx="47.5" cy="31.5" r="2" fill="#FFF3F0" opacity=".85"/><circle cx="26" cy="82" r="4" fill="#FFD34D" stroke="#C9951F" stroke-width="1.8"/><circle cx="74" cy="82" r="4" fill="#FFD34D" stroke="#C9951F" stroke-width="1.8"/>' },
+  { id: "xmasscarf", slot: "neck", name: "크리스마스 방울 목도리", season: "christmas", cx: 70, cy: 82, w: 56, rot: 0,
+    art: '<path d="M6 32 C24 46 76 46 94 32 L94 50 C76 64 24 64 6 50 Z" fill="#D93A3E" stroke="#A5262A" stroke-width="3" stroke-linejoin="round"/><path d="M10 42 C28 56 72 56 90 42" fill="none" stroke="#FFF3E0" stroke-width="4" stroke-linecap="round"/><path d="M12 50 C30 62 70 62 88 50" fill="none" stroke="#2E7D4F" stroke-width="4" stroke-linecap="round"/><path d="M62 56 L84 56 L86 92 C80 96 68 96 62 92 Z" fill="#2E7D4F" stroke="#1F5C39" stroke-width="3" stroke-linejoin="round"/><path d="M63 70 L85 70 M63 80 L85 80" fill="none" stroke="#FFF3E0" stroke-width="4" opacity=".9"/><circle cx="74" cy="92" r="7.5" fill="#FFD34D" stroke="#C9951F" stroke-width="2.5"/><path d="M74 86 V92 M69 92 H79" fill="none" stroke="#C9951F" stroke-width="2" stroke-linecap="round"/><ellipse cx="18" cy="36" rx="7" ry="3.5" transform="rotate(-30 18 36)" fill="#3E9963" stroke="#26724A" stroke-width="1.5"/><circle cx="26" cy="36" r="3" fill="#FFD34D" stroke="#C9951F" stroke-width="1.4"/>' },
+  { id: "giftbox", slot: "prop", name: "선물 상자", season: "christmas", cx: 26, cy: 112, w: 42, rot: -6,
+    art: '<rect x="16" y="44" width="68" height="50" rx="6" fill="#D93A3E" stroke="#A5262A" stroke-width="3.5"/><rect x="10" y="30" width="80" height="18" rx="5" fill="#E85A5E" stroke="#A5262A" stroke-width="3.5"/><rect x="44" y="30" width="12" height="64" fill="#FFD34D" stroke="#C9951F" stroke-width="2.5"/><path d="M50 30 C36 12 18 16 24 30 Z" fill="#FFD34D" stroke="#C9951F" stroke-width="3" stroke-linejoin="round"/><path d="M50 30 C64 12 82 16 76 30 Z" fill="#FFD34D" stroke="#C9951F" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="30" r="6.5" fill="#F2B33D" stroke="#C9951F" stroke-width="2.5"/><circle cx="28" cy="58" r="4" fill="#FFF3E0" opacity=".85"/><circle cx="72" cy="58" r="4" fill="#FFF3E0" opacity=".85"/><path d="M28 74 h44" stroke="#FFF3E0" stroke-width="3" stroke-linecap="round" opacity=".7"/>' },
+  { id: "candycane", slot: "prop", name: "지팡이 사탕", season: "christmas", cx: 108, cy: 94, w: 26, rot: 14,
+    art: '<path d="M30 94 L30 48 C30 24 64 20 68 40 C70 52 60 58 48 54" fill="none" stroke="#A5262A" stroke-width="19" stroke-linecap="round"/><path d="M30 94 L30 48 C30 24 64 20 68 40 C70 52 60 58 48 54" fill="none" stroke="#FFF8F0" stroke-width="15" stroke-linecap="round"/><path d="M30 94 L30 48 C30 24 64 20 68 40 C70 52 60 58 48 54" fill="none" stroke="#D93A3E" stroke-width="15" stroke-dasharray="9 9"/>' }
 ];
 function dressItemById(id) {
   for (const it of DRESS_ITEMS) if (it.id === id) return it;
@@ -1151,7 +1398,18 @@ function dressSlotName(slot) {
   const s = DRESS_SLOTS.find(function (x) { return x.key === slot; });
   return s ? s.name : slot;
 }
-function getOwnedItems() {
+/* 성탄 시즌(12월)에는 산타 빨간 모자·루돌프 머리띠·크리스마스 방울 목도리·선물 상자·지팡이 사탕이
+   선물로 바로 열려 있다(tag: season = "christmas"). */
+function isChristmasSeason() {
+  try { return new Date().getMonth() === 11; } catch (e) { return false; }
+}
+function seasonalItemIds() {
+  if (!isChristmasSeason()) return [];
+  const out = [];
+  for (const it of DRESS_ITEMS) if (it.season === "christmas") out.push(it.id);
+  return out;
+}
+function getStoredOwnedItems() {
   let arr = [];
   try { const p = JSON.parse(Store.getItem(DRESS_KEY_ITEMS) || "[]"); if (Array.isArray(p)) arr = p; } catch (e) { arr = []; }
   const out = [], seen = {};
@@ -1161,10 +1419,21 @@ function getOwnedItems() {
   }
   return out;
 }
+function getOwnedItems() {
+  const out = getStoredOwnedItems(), seen = {};
+  for (const x of out) seen[x] = 1;
+  for (const x of seasonalItemIds()) {
+    if (seen[x]) continue;
+    seen[x] = 1; out.push(x);
+  }
+  return out;
+}
 function saveOwnedItems(list) {
   const out = [], seen = {};
   for (const x of (list || [])) {
     if (typeof x !== "string" || seen[x] || !dressItemById(x)) continue;
+    const it = dressItemById(x);
+    if (it.season === "christmas") continue; /* 성탄 시즌 아이템은 12월이면 늘 선물로 열려 있으므로 따로 저장하지 않는다 */
     seen[x] = 1; out.push(x);
   }
   if (!out.length) { try { Store.removeItem(DRESS_KEY_ITEMS); } catch (e) {} return; }
@@ -1195,11 +1464,19 @@ function saveEquipped(eq) {
   Store.setItem(DRESS_KEY_EQUIP, JSON.stringify(out));
 }
 function ownedItemCount() { return getOwnedItems().length; }
+/* 성탄 시즌 선물(시즌 아이템)을 뺀, 학습으로 모은 아이템 수 — 방 배경 해금 기준 */
+function ownedBaseItemCount() {
+  const owned = getOwnedItems();
+  let n = 0;
+  for (const id of owned) { const it = dressItemById(id); if (it && it.season !== "christmas") n++; }
+  return n;
+}
 function isItemOwned(id) { return getOwnedItems().indexOf(id) !== -1; }
-/* 학습 세션을 끝내면 아직 못 모은 아이템 중 하나를 선물한다. 다 모았으면 null. */
+/* 학습 세션을 끝내면 아직 못 모은 아이템 중 하나를 선물한다. 다 모았으면 null.
+   성탄 시즌 아이템은 12월이면 이미 선물로 열려 있으므로 보상 풀에서 뺀다. */
 function awardDressUpItem() {
   const owned = getOwnedItems();
-  const pool = DRESS_ITEMS.filter(function (it) { return owned.indexOf(it.id) === -1; });
+  const pool = DRESS_ITEMS.filter(function (it) { return owned.indexOf(it.id) === -1 && it.season !== "christmas"; });
   if (!pool.length) return null;
   const got = pool[Math.floor(Math.random() * pool.length)];
   owned.push(got.id);
@@ -1249,11 +1526,275 @@ function catItemsLayer(kind) {
 function dressThumbSvg(it, cls) {
   return '<svg class="dress-thumb ' + (cls || "") + '" viewBox="0 0 100 100" aria-hidden="true">' + it.art + '</svg>';
 }
-function openDressUpSheet() {
+/* ---------- 고양이 방: 방 배경 7종 · 고양이 이름 · 쓰다듬기(야옹 + 움직임) ----------
+   방 배경은 pure SVG 그림(360x240)이고, 기본 2종(cozy·sunny) + 성탄 시즌(xmas)은 바로 열려 있으며
+   나머지(cherry·attic·study·tent)는 학습으로 모은 꾸미기 아이템 수(2·4·6·8개)에 맞춰 열린다. */
+const CAT_NAME_KEY = "cc_cat_name";
+const CAT_NAME_MAX = 12;
+const CAT_BG_KEY = "cc_cat_bg";
+const CAT_BGS_KEY = "cc_cat_bgs";
+const ROOM_BGS = [
+  { id: "cozy", name: "아늑한 방", sub: "포근한 기본 방", unlockAt: 0 },
+  { id: "sunny", name: "햇살 창가", sub: "햇살이 드는 창가", unlockAt: 0 },
+  { id: "xmas", name: "크리스마스 트리 방", sub: "반짝이는 트리와 선물", unlockAt: 99, season: "christmas" },
+  { id: "cherry", name: "벚꽃 마당", sub: "꽃잎이 흩날리는 마당", unlockAt: 2 },
+  { id: "attic", name: "별빛 다락방", sub: "달과 별이 보이는 다락", unlockAt: 4 },
+  { id: "study", name: "책상 서재", sub: "책과 스탠드가 있는 서재", unlockAt: 6 },
+  { id: "tent", name: "포근한 캠핑 텐트", sub: "모닥불과 밤하늘", unlockAt: 8 }
+];
+const ROOM_BG_ART = {
+  cozy: `
+    <rect width="360" height="240" fill="#F7E7CD"/>
+    <rect y="168" width="360" height="72" fill="#D9B382"/>
+    <rect y="164" width="360" height="7" fill="#C39662"/>
+    <path d="M70 168 V240 M162 168 V240 M256 168 V240 M330 168 V240" stroke="#C99B66" stroke-width="2" opacity=".55"/>
+    <rect x="242" y="30" width="82" height="88" rx="10" fill="#CFE8F5" stroke="#B98A5C" stroke-width="6"/>
+    <path d="M283 30 V118 M242 74 H324" stroke="#B98A5C" stroke-width="4"/>
+    <circle cx="302" cy="52" r="11" fill="#FFE48A"/>
+    <path d="M252 112 q8 -10 16 0 M268 105 q6 -8 12 0" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M230 32 h18 q-6 24 0 48 h-18 z" fill="#F0B49B"/>
+    <path d="M336 32 h-18 q6 24 0 48 h18 z" fill="#F0B49B"/>
+    <rect x="66" y="48" width="58" height="46" rx="6" fill="#FFF9EE" stroke="#C79A63" stroke-width="4"/>
+    <path d="M86 82 c-6 -8 -14 -12 -14 -2 c0 6 8 10 14 15 c6 -5 14 -9 14 -15 c0 -10 -8 -6 -14 2 z" fill="#E58FA8"/>
+    <path d="M34 176 h40 l-6 40 h-28 z" fill="#D98E63" stroke="#B66F47" stroke-width="3"/>
+    <ellipse cx="42" cy="158" rx="9" ry="17" transform="rotate(-22 42 158)" fill="#5FA867" stroke="#3E7F4C" stroke-width="2.5"/>
+    <ellipse cx="66" cy="158" rx="9" ry="17" transform="rotate(22 66 158)" fill="#5FA867" stroke="#3E7F4C" stroke-width="2.5"/>
+    <ellipse cx="54" cy="150" rx="8" ry="19" fill="#6BB877" stroke="#3E7F4C" stroke-width="2.5"/>
+    <ellipse cx="180" cy="206" rx="108" ry="27" fill="#EAB188" stroke="#D98F63" stroke-width="3"/>
+    <ellipse cx="180" cy="206" rx="82" ry="19" fill="none" stroke="#F6D3B5" stroke-width="3" stroke-dasharray="10 9"/>
+  `,
+  sunny: `
+    <rect width="360" height="240" fill="#FBF1DC"/>
+    <rect y="168" width="360" height="72" fill="#E2C08F"/>
+    <rect y="164" width="360" height="7" fill="#CFA670"/>
+    <path d="M66 168 V240 M160 168 V240 M256 168 V240 M328 168 V240" stroke="#D3AE78" stroke-width="2" opacity=".6"/>
+    <path d="M78 156 V94 A72 72 0 0 1 222 94 V156 Z" fill="#BFE4F7" stroke="#C9A26B" stroke-width="7"/>
+    <path d="M150 22 V156 M78 96 H222" stroke="#C9A26B" stroke-width="4"/>
+    <circle cx="186" cy="66" r="18" fill="#FFE48A"/>
+    <circle cx="186" cy="66" r="30" fill="#FFE48A" opacity=".25"/>
+    <path d="M96 96 q10 -14 22 0 M180 108 q10 -12 20 0" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <path d="M70 36 h16 q-5 28 0 58 h-16 z" fill="#FFF6E4" stroke="#E3C9A4" stroke-width="2.5"/>
+    <path d="M230 36 h-16 q5 28 0 58 h16 z" fill="#FFF6E4" stroke="#E3C9A4" stroke-width="2.5"/>
+    <path d="M92 156 L212 156 L312 240 L16 240 Z" fill="#FFF2B0" opacity=".34"/>
+    <rect x="72" y="152" width="156" height="10" rx="4" fill="#D9B37D"/>
+    <path d="M118 150 h22 l-3 16 h-16 z" fill="#D98E63" stroke="#B66F47" stroke-width="2.5"/>
+    <ellipse cx="129" cy="134" rx="10" ry="12" fill="#5FA867" stroke="#3E7F4C" stroke-width="2.5"/>
+    <path d="M282 176 h38 l-5 38 h-28 z" fill="#D98E63" stroke="#B66F47" stroke-width="3"/>
+    <ellipse cx="292" cy="158" rx="9" ry="17" transform="rotate(-20 292 158)" fill="#6BB877" stroke="#3E7F4C" stroke-width="2.5"/>
+    <ellipse cx="312" cy="158" rx="9" ry="17" transform="rotate(20 312 158)" fill="#5FA867" stroke="#3E7F4C" stroke-width="2.5"/>
+    <ellipse cx="180" cy="208" rx="102" ry="25" fill="#F6D8A8" stroke="#E0B67E" stroke-width="3"/>
+    <path d="M116 208 H244 M140 196 H220" stroke="#FFF3DA" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  `,
+  xmas: `
+    <rect width="360" height="240" fill="#2B4A44"/>
+    <rect y="176" width="360" height="64" fill="#7A5340"/>
+    <rect y="172" width="360" height="7" fill="#5E3E2F"/>
+    <path d="M64 176 V240 M150 176 V240 M240 176 V240 M318 176 V240" stroke="#6A4636" stroke-width="2" opacity=".7"/>
+    <rect x="256" y="34" width="76" height="84" rx="8" fill="#1D3557" stroke="#E9DCC3" stroke-width="6"/>
+    <path d="M294 34 V118 M256 76 H332" stroke="#E9DCC3" stroke-width="4"/>
+    <circle cx="312" cy="54" r="8" fill="#FFE9A8"/>
+    <circle cx="272" cy="52" r="2" fill="#FFFFFF"/><circle cx="282" cy="96" r="2.2" fill="#FFFFFF"/><circle cx="316" cy="100" r="1.8" fill="#FFFFFF"/><circle cx="268" cy="70" r="1.6" fill="#FFFFFF"/>
+    <rect x="250" y="118" width="88" height="9" rx="4" fill="#FFFFFF"/>
+    <path d="M0 20 C60 44 120 44 180 20 C240 44 300 44 360 20" fill="none" stroke="#4E8F6B" stroke-width="5"/>
+    <circle cx="42" cy="30" r="6" fill="#FFD34D"/><circle cx="88" cy="38" r="6" fill="#FF7A6B"/><circle cx="134" cy="38" r="6" fill="#8CD6FF"/><circle cx="180" cy="26" r="6" fill="#FFD34D"/><circle cx="226" cy="38" r="6" fill="#FF7A6B"/><circle cx="272" cy="38" r="6" fill="#8CD6FF"/><circle cx="318" cy="30" r="6" fill="#FFD34D"/>
+    <circle cx="42" cy="30" r="12" fill="#FFD34D" opacity=".22"/><circle cx="226" cy="38" r="12" fill="#FF7A6B" opacity=".22"/><circle cx="134" cy="38" r="12" fill="#8CD6FF" opacity=".22"/>
+    <rect x="104" y="160" width="16" height="24" rx="4" fill="#6B4630"/>
+    <path d="M112 58 L156 112 H68 Z" fill="#2E7D4F" stroke="#1F5C39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 88 L168 144 H56 Z" fill="#35905C" stroke="#1F5C39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 118 L180 174 H44 Z" fill="#3B9F66" stroke="#1F5C39" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M112 30 l7 14 15 2 -11 10 3 15 -14 -8 -14 8 3 -15 -11 -10 15 -2 z" fill="#FFD34D" stroke="#E0A52E" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="112" cy="30" r="18" fill="#FFD34D" opacity=".22"/>
+    <circle cx="92" cy="104" r="6" fill="#E0485A"/><circle cx="130" cy="112" r="6" fill="#FFD34D"/><circle cx="84" cy="146" r="6.5" fill="#8CD6FF"/><circle cx="136" cy="150" r="6.5" fill="#E0485A"/><circle cx="108" cy="162" r="6" fill="#FFD34D"/><circle cx="110" cy="128" r="5" fill="#FFB3C7"/>
+    <circle cx="92" cy="104" r="10" fill="#E0485A" opacity=".2"/><circle cx="136" cy="150" r="10" fill="#E0485A" opacity=".2"/><circle cx="84" cy="146" r="10" fill="#8CD6FF" opacity=".2"/>
+    <rect x="60" y="168" width="34" height="24" rx="4" fill="#D93A3E" stroke="#A5262A" stroke-width="2.5"/>
+    <rect x="75" y="168" width="5" height="24" fill="#FFD34D"/>
+    <rect x="132" y="172" width="28" height="20" rx="4" fill="#4E8FBF" stroke="#346A91" stroke-width="2.5"/>
+    <rect x="144" y="172" width="5" height="20" fill="#FFF3E0"/>
+    <rect x="96" y="178" width="24" height="18" rx="4" fill="#5FA867" stroke="#3E7F4C" stroke-width="2.5"/>
+    <rect x="106" y="178" width="5" height="18" fill="#FFF3E0"/>
+    <ellipse cx="190" cy="208" rx="126" ry="27" fill="#8E3B3B" stroke="#F2D8B8" stroke-width="4"/>
+    <ellipse cx="190" cy="208" rx="98" ry="19" fill="none" stroke="#F2D8B8" stroke-width="3" stroke-dasharray="9 8" opacity=".8"/>
+    <circle cx="40" cy="150" r="2.4" fill="#FFFFFF"/><circle cx="200" cy="46" r="2" fill="#FFFFFF"/><circle cx="22" cy="60" r="1.8" fill="#FFFFFF"/><circle cx="342" cy="140" r="2.2" fill="#FFFFFF"/><circle cx="230" cy="134" r="2" fill="#FFFFFF"/><circle cx="52" cy="122" r="1.6" fill="#FFFFFF"/>
+  `,
+  cherry: `
+    <rect width="360" height="240" fill="#FCE8F0"/>
+    <circle cx="298" cy="44" r="24" fill="#FFE48A" opacity=".55"/>
+    <path d="M30 54 q14 -18 32 0 M250 36 q14 -18 32 0" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <path d="M0 156 C70 144 130 150 190 154 C250 158 310 146 360 154 V240 H0 Z" fill="#B9DFA4"/>
+    <path d="M0 188 C80 176 170 184 250 188 C300 190 330 184 360 188 V240 H0 Z" fill="#A3D28E"/>
+    <path d="M64 172 C68 124 58 100 48 72 L78 72 C80 104 88 134 96 172 Z" fill="#8B5A42" stroke="#6E442F" stroke-width="3"/>
+    <circle cx="34" cy="58" r="26" fill="#F7B6CB"/><circle cx="76" cy="46" r="30" fill="#FBD0DE"/><circle cx="108" cy="72" r="22" fill="#F28FB0"/><circle cx="62" cy="78" r="24" fill="#F7B6CB"/><circle cx="96" cy="40" r="16" fill="#FCDDE7"/>
+    <path d="M282 176 V134 M312 176 V130 M342 176 V138" stroke="#FFF9F0" stroke-width="9" stroke-linecap="round"/>
+    <path d="M272 148 H352 M272 164 H352" stroke="#F2E3D3" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="180" cy="212" rx="94" ry="20" fill="#C9E8B5" opacity=".7"/>
+    <ellipse cx="58" cy="200" rx="4" ry="2.4" transform="rotate(-20 58 200)" fill="#F7B6CB"/><ellipse cx="140" cy="192" rx="4" ry="2.4" transform="rotate(15 140 192)" fill="#F7B6CB"/><ellipse cx="244" cy="198" rx="4" ry="2.4" transform="rotate(-15 244 198)" fill="#FBD0DE"/><ellipse cx="318" cy="206" rx="4" ry="2.4" transform="rotate(20 318 206)" fill="#F7B6CB"/><ellipse cx="200" cy="118" rx="4" ry="2.4" transform="rotate(25 200 118)" fill="#F7B6CB"/><ellipse cx="250" cy="96" rx="3.4" ry="2" transform="rotate(-25 250 96)" fill="#FBD0DE"/><ellipse cx="160" cy="76" rx="3.4" ry="2" transform="rotate(10 160 76)" fill="#FBD0DE"/>
+  `,
+  attic: `
+    <rect width="360" height="240" fill="#2F3457"/>
+    <path d="M0 0 L120 58 L120 0 Z M360 0 L240 58 L240 0 Z" fill="#4E3B2E"/>
+    <path d="M120 58 L60 0 M240 58 L300 0" stroke="#3B2C22" stroke-width="6"/>
+    <circle cx="98" cy="84" r="44" fill="#1B2447" stroke="#8C6A4E" stroke-width="7"/>
+    <path d="M112 62 a22 22 0 1 0 10 36 a18 18 0 1 1 -10 -36 z" fill="#FFE9A8"/>
+    <circle cx="74" cy="70" r="2.4" fill="#FFF3C4"/><circle cx="86" cy="106" r="2" fill="#FFF3C4"/><circle cx="126" cy="86" r="2.2" fill="#FFF3C4"/><circle cx="70" cy="92" r="1.6" fill="#FFF3C4"/>
+    <path d="M0 42 C90 74 200 70 360 26" fill="none" stroke="#8C6A4E" stroke-width="3"/>
+    <circle cx="46" cy="52" r="6" fill="#FFD34D"/><circle cx="98" cy="64" r="6" fill="#FF9E7A"/><circle cx="152" cy="66" r="6" fill="#8CD6FF"/><circle cx="210" cy="60" r="6" fill="#FFD34D"/><circle cx="266" cy="48" r="6" fill="#FF9E7A"/><circle cx="320" cy="36" r="6" fill="#8CD6FF"/>
+    <circle cx="46" cy="52" r="13" fill="#FFD34D" opacity=".2"/><circle cx="152" cy="66" r="13" fill="#8CD6FF" opacity=".2"/><circle cx="266" cy="48" r="13" fill="#FF9E7A" opacity=".2"/>
+    <rect y="170" width="360" height="70" fill="#6A4B39"/>
+    <rect y="166" width="360" height="7" fill="#52382B"/>
+    <path d="M70 170 V240 M160 170 V240 M252 170 V240 M324 170 V240" stroke="#5B3F30" stroke-width="2" opacity=".8"/>
+    <rect x="238" y="128" width="86" height="44" rx="10" fill="#3E5C7A" stroke="#2C4259" stroke-width="3"/>
+    <rect x="250" y="120" width="54" height="14" rx="6" fill="#B0715C" stroke="#8C5342" stroke-width="2.5"/>
+    <ellipse cx="180" cy="210" rx="112" ry="27" fill="#B5795E" stroke="#8F5A43" stroke-width="3"/>
+    <ellipse cx="180" cy="210" rx="82" ry="18" fill="none" stroke="#E8C3A6" stroke-width="3" stroke-dasharray="10 8" opacity=".75"/>
+    <rect x="26" y="182" width="34" height="26" rx="5" fill="#C98F6B" stroke="#9B6A4D" stroke-width="2.5"/>
+    <rect x="34" y="168" width="26" height="18" rx="5" fill="#E3B58A" stroke="#B58A62" stroke-width="2.5"/>
+  `,
+  study: `
+    <rect width="360" height="240" fill="#EFE2C8"/>
+    <rect y="170" width="360" height="70" fill="#CFA978"/>
+    <rect y="166" width="360" height="7" fill="#B58E62"/>
+    <path d="M66 170 V240 M160 170 V240 M252 170 V240 M326 170 V240" stroke="#BF9A6C" stroke-width="2" opacity=".6"/>
+    <rect x="22" y="40" width="116" height="130" rx="8" fill="#B07B4F" stroke="#8E5F3A" stroke-width="4"/>
+    <path d="M22 84 H138 M22 128 H138" stroke="#8E5F3A" stroke-width="5"/>
+    <rect x="34" y="54" width="14" height="30" rx="2" fill="#D9534F"/><rect x="52" y="60" width="12" height="24" rx="2" fill="#4E8FBF"/><rect x="68" y="50" width="16" height="34" rx="2" fill="#5FA867"/><rect x="88" y="58" width="12" height="26" rx="2" fill="#E8B84B"/><rect x="104" y="52" width="14" height="32" rx="2" fill="#9A6FC4"/>
+    <rect x="34" y="96" width="16" height="32" rx="2" fill="#E8B84B"/><rect x="54" y="102" width="12" height="26" rx="2" fill="#D9534F"/><rect x="70" y="94" width="14" height="34" rx="2" fill="#4E8FBF"/><rect x="90" y="100" width="12" height="28" rx="2" fill="#5FA867"/><rect x="106" y="96" width="14" height="32" rx="2" fill="#D9534F"/>
+    <rect x="34" y="138" width="70" height="24" rx="3" fill="#E8D7BC" stroke="#B9A280" stroke-width="2"/>
+    <rect x="196" y="132" width="146" height="14" rx="5" fill="#A9713F" stroke="#84552E" stroke-width="3"/>
+    <path d="M212 146 V176 M326 146 V176" stroke="#84552E" stroke-width="7" stroke-linecap="round"/>
+    <rect x="250" y="118" width="52" height="14" rx="3" fill="#4E8FBF" stroke="#346A91" stroke-width="3"/>
+    <rect x="258" y="108" width="40" height="10" rx="3" fill="#D9534F" stroke="#A53734" stroke-width="2"/>
+    <path d="M304 132 V100 L292 90" fill="none" stroke="#6B5B4B" stroke-width="5" stroke-linecap="round"/>
+    <path d="M282 96 L304 96 L294 76 Z" fill="#FFD34D" stroke="#D99A1E" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="292" cy="88" r="20" fill="#FFE8A3" opacity=".4"/>
+    <rect x="214" y="52" width="92" height="60" rx="6" fill="#FFF8EC" stroke="#C79A63" stroke-width="4"/>
+    <path d="M230 70 h40 M230 82 h56 M230 94 h30" stroke="#C79A63" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="180" cy="212" rx="100" ry="24" fill="#E3C79E" stroke="#C9A97B" stroke-width="3"/>
+    <ellipse cx="292" cy="204" rx="24" ry="12" fill="#D98E63" stroke="#B66F47" stroke-width="2.5"/>
+  `,
+  tent: `
+    <rect width="360" height="240" fill="#22384F"/>
+    <rect y="70" width="360" height="50" fill="#2A4560" opacity=".7"/>
+    <rect y="130" width="360" height="48" fill="#31506A" opacity=".7"/>
+    <circle cx="296" cy="50" r="20" fill="#FFE9A8"/>
+    <circle cx="288" cy="46" r="18" fill="#22384F"/>
+    <circle cx="46" cy="42" r="2.4" fill="#FFF3C4"/><circle cx="96" cy="30" r="2" fill="#FFF3C4"/><circle cx="150" cy="52" r="2.2" fill="#FFF3C4"/><circle cx="212" cy="34" r="2" fill="#FFF3C4"/><circle cx="250" cy="72" r="1.8" fill="#FFF3C4"/><circle cx="332" cy="86" r="2" fill="#FFF3C4"/><circle cx="70" cy="84" r="1.8" fill="#FFF3C4"/>
+    <path d="M28 178 L58 108 L88 178 Z M276 178 L304 112 L332 178 Z M330 178 L352 126 L360 178 Z" fill="#1F4038" stroke="#16302A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 108 L58 178 M304 112 L304 178" stroke="#16302A" stroke-width="3" opacity=".6"/>
+    <path d="M0 178 C70 170 130 176 190 178 C250 180 310 172 360 178 V240 H0 Z" fill="#2E5546"/>
+    <path d="M72 194 L142 88 L212 194 Z" fill="#E07A4F" stroke="#B85A35" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M118 194 L142 128 L166 194 Z" fill="#3A2A26"/>
+    <path d="M130 194 L142 152 L154 194 Z" fill="#FFD98A" opacity=".85"/>
+    <path d="M72 194 L88 172 M212 194 L196 172" stroke="#B85A35" stroke-width="3"/>
+    <path d="M268 196 L286 176 L304 196 Z" fill="#FF9E4A"/>
+    <path d="M276 196 L286 184 L296 196 Z" fill="#FFD34D"/>
+    <circle cx="286" cy="186" r="26" fill="#FFB347" opacity=".18"/>
+    <rect x="262" y="196" width="48" height="8" rx="4" fill="#6B4630" transform="rotate(-8 286 200)"/>
+    <rect x="262" y="196" width="48" height="8" rx="4" fill="#7A5138" transform="rotate(8 286 200)"/>
+    <ellipse cx="186" cy="214" rx="104" ry="22" fill="#3E6B59"/>
+  `
+};
+function roomBgById(id) {
+  for (const b of ROOM_BGS) if (b.id === id) return b;
+  return null;
+}
+function roomBgArt(id) {
+  return '<svg class="catroom-art" viewBox="0 0 360 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + (ROOM_BG_ART[id] || ROOM_BG_ART.cozy) + '</svg>';
+}
+function getStoredUnlockedBgs() {
+  let arr = [];
+  try { const p = JSON.parse(Store.getItem(CAT_BGS_KEY) || "[]"); if (Array.isArray(p)) arr = p; } catch (e) { arr = []; }
+  const out = [], seen = {};
+  for (const x of arr) {
+    if (typeof x !== "string" || seen[x] || !roomBgById(x)) continue;
+    seen[x] = 1; out.push(x);
+  }
+  return out;
+}
+function saveUnlockedBgs(list) {
+  const out = [], seen = {};
+  for (const x of (list || [])) {
+    if (typeof x !== "string" || seen[x] || !roomBgById(x)) continue;
+    seen[x] = 1; out.push(x);
+  }
+  if (!out.length) { try { Store.removeItem(CAT_BGS_KEY); } catch (e) {} return; }
+  Store.setItem(CAT_BGS_KEY, JSON.stringify(out));
+}
+/* 열린 방 배경: 기본(0개) · 성탄 시즌(12월) · 학습 아이템 수 기준 · 저장된 해금 목록 */
+function isRoomBgUnlocked(b, stored) {
+  if (!b) return false;
+  if (b.season === "christmas" && isChristmasSeason()) return true;
+  if (b.unlockAt === 0) return true;
+  if (b.unlockAt < 99 && ownedBaseItemCount() >= b.unlockAt) return true;
+  return (stored || []).indexOf(b.id) !== -1;
+}
+function getUnlockedBgs() {
+  const stored = getStoredUnlockedBgs();
+  const out = [];
+  for (const b of ROOM_BGS) if (isRoomBgUnlocked(b, stored)) out.push(b.id);
+  return out;
+}
+/* 학습을 마쳐 새 배경이 열렸을 때 해금 목록을 저장한다. 새로 열린 배경 배열을 돌려준다. */
+function syncRoomBgUnlocks() {
+  const before = getStoredUnlockedBgs();
+  const now = getUnlockedBgs();
+  const newly = [];
+  for (const id of now) {
+    if (before.indexOf(id) !== -1) continue;
+    const b = roomBgById(id);
+    if (b && b.unlockAt > 0 && b.unlockAt < 99 && !(b.season === "christmas" && isChristmasSeason())) newly.push(b);
+  }
+  saveUnlockedBgs(now);
+  return newly;
+}
+function getCatBgId() {
+  const unlocked = getUnlockedBgs();
+  const stored = Store.getItem(CAT_BG_KEY);
+  if (stored && unlocked.indexOf(stored) !== -1) return stored;
+  return unlocked.indexOf("cozy") !== -1 ? "cozy" : (unlocked[0] || "cozy");
+}
+function setCatBg(id) {
+  if (getUnlockedBgs().indexOf(id) === -1) return false;
+  Store.setItem(CAT_BG_KEY, id);
+  syncRoomBgUnlocks();
+  state.catRoomNote = "";
+  render();
+  return true;
+}
+function tapRoomBg(id) {
+  const unlocked = getUnlockedBgs();
+  if (unlocked.indexOf(id) !== -1) { setCatBg(id); return; }
+  const bg = roomBgById(id);
+  if (!bg) return;
+  if (bg.season === "christmas" && !isChristmasSeason()) state.catRoomNote = "크리스마스 트리 방은 성탄 시즌(12월)에 열려요!";
+  else state.catRoomNote = "아직 못 연 방 배경이에요. 꾸미기 아이템을 " + bg.unlockAt + "개 모으면 열려요! 냥";
+  rerenderCatRoomKeepingScroll();
+}
+function getCatName() {
+  const raw = Store.getItem(CAT_NAME_KEY);
+  const s = (typeof raw === "string") ? raw.trim() : "";
+  if (s) return s.slice(0, CAT_NAME_MAX);
+  return catName(currentCat);
+}
+function setCatName(name) {
+  let s = String(name === null || name === undefined ? "" : name).replace(/\s+/g, " ").trim();
+  if (s.length > CAT_NAME_MAX) s = s.slice(0, CAT_NAME_MAX);
+  if (s) Store.setItem(CAT_NAME_KEY, s); else Store.removeItem(CAT_NAME_KEY);
+  return s;
+}
+function submitCatName(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const el = document.getElementById("cat-name-input");
+  const saved = setCatName(el ? el.value : "");
+  state.catRoomNote = saved ? "이름을 저장했어요: " + saved + " 냥!" : "이름을 비워서 " + catName(currentCat) + "(으)로 보여요. 냥!";
+  render();
+  return saved;
+}
+
+/* 꾸미기 아이템 슬롯별 그리드 (고양이 방 '고양이 꾸미기' 탭에서 쓴다) */
+function dressSlotsHtml() {
   const owned = getOwnedItems();
   const eq = getEquipped();
-  const total = DRESS_ITEMS.length;
-  const slotsHtml = DRESS_SLOTS.map(function (slot) {
+  return DRESS_SLOTS.map(function (slot) {
     const items = DRESS_ITEMS.filter(function (it) { return it.slot === slot.key; });
     const eqId = eq[slot.key] || "";
     const eqItem = eqId ? dressItemById(eqId) : null;
@@ -1262,53 +1803,174 @@ function openDressUpSheet() {
       items.map(function (it) {
         const ownedIt = owned.indexOf(it.id) !== -1;
         const on = eqId === it.id;
+        const seasonBadge = it.season === "christmas" ? '<span class="dress-season-badge" aria-hidden="true">🎄</span>' : "";
         if (!ownedIt) {
           return '<button type="button" class="dress-item locked" onclick="dressNote(\'' + it.id + '\')" aria-label="아직 못 모은 ' + esc(slot.name) + ' 아이템">' +
             '<span class="dress-thumb-wrap">' + dressThumbSvg(it, "silhouette") + '<span class="dress-lock" aria-hidden="true">?</span></span>' +
             '<span class="dress-name">???</span></button>';
         }
-        return '<button type="button" class="dress-item' + (on ? " selected" : "") + '" aria-pressed="' + on + '" onclick="dressItemTap(\'' + it.id + '\')">' +
-          '<span class="dress-thumb-wrap">' + dressThumbSvg(it, "") + '</span>' +
+        return '<button type="button" class="dress-item' + (on ? " selected" : "") + (it.season === "christmas" ? " season" : "") + '" aria-pressed="' + on + '" onclick="dressItemTap(\'' + it.id + '\')" aria-label="' + esc(it.name) + (it.season === "christmas" ? " (성탄 시즌)" : "") + '">' +
+          '<span class="dress-thumb-wrap">' + dressThumbSvg(it, "") + seasonBadge + '</span>' +
           '<span class="dress-name">' + esc(it.name) + '</span>' +
           (on ? '<span class="dress-on">착용 중</span>' : "") + '</button>';
       }).join("") + '</div>';
   }).join("");
-  showModal(
-    '<div class="sheet-head"><h3>고양이 꾸미기</h3>' +
-      '<button class="icon-btn plain" onclick="closeModal()" aria-label="닫기">' + icon("x") + '</button></div>' +
-    '<div class="dress-preview">' +
-      '<div class="dress-preview-cat" aria-hidden="true">' + catSvg("body") + '</div>' +
-      '<div class="dress-preview-text"><div class="dress-preview-title display">' + esc(catName(currentCat)) + '</div>' +
-        '<div class="quiet small">모은 아이템 ' + owned.length + ' / ' + total + '</div>' +
-        '<div class="quiet small">학습을 한 번 마치면 새 아이템이 하나씩 열려요!</div></div>' +
-    '</div>' +
-    (state.dressNote ? '<div class="dress-note" role="status">' + esc(state.dressNote) + '</div>' : "") +
-    slotsHtml +
-    '<button class="btn btn-key btn-block" style="margin-top:16px" onclick="closeModal()">완료</button>'
-  );
-  state.sheet = "dressup";
+}
+function openDressUpSheet() { openCatRoom("cat"); }
+function rerenderCatRoomKeepingScroll() {
+  const y = (typeof window !== "undefined" && typeof window.scrollY === "number") ? window.scrollY : 0;
+  render();
+  try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, y); } catch (e) {}
+}
+function openCatRoom(tab) {
+  stopSpeak();
+  state.view = "catroom";
+  state.setId = null;
+  state.catTab = (tab === "room") ? "room" : "cat";
+  state.catRoomNote = "";
+  state.catBubble = "";
+  syncRoomBgUnlocks();
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function setCatRoomTab(tab) {
+  state.catTab = (tab === "room") ? "room" : "cat";
+  state.catRoomNote = "";
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function renderCatRoomCatTab() {
+  const storedName = Store.getItem(CAT_NAME_KEY) || "";
+  const placeholder = catName(currentCat);
+  const owned = getOwnedItems();
+  const xmasCount = DRESS_ITEMS.filter(function (it) { return it.season === "christmas"; }).length;
+  const xmasNote = (xmasCount && isChristmasSeason()) ? " · 🎄 성탄 시즌 아이템 " + xmasCount + "개가 열려 있어요!" : "";
+  return `
+    <div class="card">
+      <div class="card-title">고양이 이름</div>
+      <form class="cat-name-form" onsubmit="submitCatName(event)">
+        <input id="cat-name-input" name="cat-name" type="text" maxlength="${CAT_NAME_MAX}" value="${esc(storedName)}" placeholder="${esc(placeholder)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="고양이 이름 (최대 ${CAT_NAME_MAX}글자)">
+        <button type="submit" class="btn btn-key">저장</button>
+      </form>
+      <p class="quiet small" style="margin:8px 2px 0;line-height:1.5">메인 화면 고양이 아래에 이 이름이 보여요. 비워 두면 ‘${esc(placeholder)}’으로 보여요.</p>
+    </div>
+    <div class="card">
+      <div class="card-title">고양이 친구</div>
+      <div class="cat-grid">
+        ${CATS.map(function (c) {
+          const on = c.key === currentCat;
+          return '<button type="button" class="cat-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" onclick="setCatKey(\'' + c.key + '\')">' +
+            '<span class="cat-opt-pic" aria-hidden="true">' + catSvgFor("body", c.key) + '</span>' +
+            '<span class="cat-opt-name">' + esc(c.name) + '</span></button>';
+        }).join("")}
+      </div>
+    </div>
+    <div class="card" id="catroom-items">
+      <div class="card-title">꾸미기 아이템 <span class="quiet small">· 모은 아이템 ${owned.length} / ${DRESS_ITEMS.length}</span></div>
+      <p class="quiet small" style="margin:0 2px 4px;line-height:1.5">가진 아이템을 눌러 입거나 벗겨요. 학습을 한 번 마치면 새 아이템이 하나씩 열려요${xmasNote}</p>
+      ${dressSlotsHtml()}
+    </div>`;
+}
+function renderCatRoomBgTab() {
+  const unlocked = getUnlockedBgs();
+  const cur = getCatBgId();
+  const ownedBase = ownedBaseItemCount();
+  return `
+    <div class="card" id="catroom-bgs">
+      <div class="card-title">방 배경 <span class="quiet small">· ${unlocked.length} / ${ROOM_BGS.length} 열림</span></div>
+      <p class="quiet small" style="margin:0 2px 8px;line-height:1.5">고양이 방의 배경을 골라요. 방을 누르면 바로 바뀌고, 꾸미기 아이템을 모으면 새 배경이 열려요!</p>
+      <div class="bg-grid">
+        ${ROOM_BGS.map(function (b) {
+          const ok = unlocked.indexOf(b.id) !== -1;
+          const on = b.id === cur;
+          const seasonTag = b.season === "christmas" ? '<span class="bg-season-tag">🎄 성탄</span>' : "";
+          if (!ok) {
+            const hint = (b.season === "christmas") ? "성탄 시즌(12월)에 열려요" : "아이템 " + b.unlockAt + "개 모으면 열려요";
+            return '<button type="button" class="bg-opt locked" onclick="tapRoomBg(\'' + b.id + '\')" aria-label="' + esc(b.name) + ' — 잠김, ' + esc(hint) + '">' +
+              '<span class="bg-thumb" aria-hidden="true">' + roomBgArt(b.id) + '<span class="bg-lock">🔒</span></span>' +
+              (b.season === "christmas" ? seasonTag : "") +
+              '<span class="bg-name">' + esc(b.name) + '</span>' +
+              '<span class="bg-sub">' + esc(hint) + '</span></button>';
+          }
+          return '<button type="button" class="bg-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" onclick="tapRoomBg(\'' + b.id + '\')">' +
+            '<span class="bg-thumb" aria-hidden="true">' + roomBgArt(b.id) + (on ? '<span class="bg-selected-tag">선택 중</span>' : "") + '</span>' +
+            (b.season === "christmas" ? '<span class="bg-season-tag">🎄 성탄</span>' : "") +
+            '<span class="bg-name">' + esc(b.name) + '</span>' +
+            '<span class="bg-sub">' + esc(b.sub) + '</span></button>';
+        }).join("")}
+      </div>
+      <p class="quiet small" style="margin:10px 2px 0;line-height:1.5">꾸미기 아이템 ${ownedBase}개 모음 · 벚꽃 마당 2개, 별빛 다락방 4개, 책상 서재 6개, 포근한 캠핑 텐트 8개에 열려요</p>
+    </div>`;
+}
+function renderCatRoom() {
+  const bgId = getCatBgId();
+  const bg = roomBgById(bgId) || ROOM_BGS[0];
+  const name = getCatName();
+  const tab = state.catTab === "room" ? "room" : "cat";
+  const bubble = state.catBubble || "";
+  const top = `
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" onclick="goHome()" aria-label="뒤로">${icon("chevron-left")}</button>
+        <h1 class="page-title display">고양이 방</h1>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" onclick="openThemeSheet()" aria-label="색깔·화면 톤 고르기">${icon("palette")}</button>
+      </div>
+    </div>`;
+  const scene = `
+    <div class="card catroom-card">
+      <div class="catroom-scene" id="catroom-scene" data-bg="${esc(bgId)}">
+        ${roomBgArt(bgId)}
+        ${bubble ? `<div class="catroom-bubble" id="catroom-bubble" role="status">${esc(bubble)}</div>
+        <div class="catroom-fx" aria-hidden="true"><span>♥</span><span>♪</span><span>★</span></div>` : ""}
+        <button type="button" class="catroom-cat-btn${bubble ? " is-petted" : ""}" id="catroom-cat-btn" onclick="petCatRoom()" aria-label="${esc(name)} 쓰다듬기 — 야옹 소리와 함께 움직여요">
+          ${catSvg("body")}
+        </button>
+      </div>
+      <div class="catroom-caption">
+        <div class="catroom-name display" id="catroom-name">${esc(name)}</div>
+        <div class="quiet small">${esc(bg.name)} · ${esc(catName(currentCat))} · 고양이를 누르면 야옹!</div>
+      </div>
+    </div>`;
+  const tabs = `
+    <div class="chips catroom-tabs">
+      <button class="chip ${tab === "cat" ? "active" : ""}" onclick="setCatRoomTab('cat')" aria-pressed="${tab === "cat"}">고양이 꾸미기</button>
+      <button class="chip ${tab === "room" ? "active" : ""}" onclick="setCatRoomTab('room')" aria-pressed="${tab === "room"}">배경 꾸미기</button>
+    </div>`;
+  const note = state.catRoomNote ? `<div class="catroom-note" role="status">${esc(state.catRoomNote)}</div>` : "";
+  return top + scene + tabs + note + (tab === "room" ? renderCatRoomBgTab() : renderCatRoomCatTab());
 }
 function dressNote(id) {
   const it = dressItemById(id);
   const slot = it ? dressSlotName(it.slot) : "";
-  state.dressNote = "아직 못 모은 " + slot + " 아이템이에요. 학습을 한 번 마칠 때마다 아이템이 하나씩 열려요! 냥";
-  const sheet = document.querySelector ? document.querySelector(".sheet") : null;
-  const st = sheet ? sheet.scrollTop : 0;
-  openDressUpSheet();
-  const ns = document.querySelector ? document.querySelector(".sheet") : null;
-  if (ns) ns.scrollTop = st;
+  state.catRoomNote = "아직 못 모은 " + slot + " 아이템이에요. 학습을 한 번 마칠 때마다 아이템이 하나씩 열려요! 냥";
+  rerenderCatRoomKeepingScroll();
 }
 function dressItemTap(id) {
   const it = dressItemById(id);
   if (!it || !isItemOwned(id)) return;
   toggleEquipItem(id);
-  state.dressNote = "";
-  const sheet = document.querySelector ? document.querySelector(".sheet") : null;
-  const st = sheet ? sheet.scrollTop : 0;
+  state.catRoomNote = "";
+  rerenderCatRoomKeepingScroll();
+}
+/* 고양이를 쓰다듬으면 야옹 소리 + 콩콩 뛰는 움직임 + 말풍선 + 반짝이 */
+const CAT_PET_LINES = ["야옹~", "냥냥!", "기분 좋아~", "같이 공부해요!", "오늘도 파이팅!", "쓰담쓰담 좋아!", "한 번 더 놀아줘~", "냥! 잘하고 있어요!"];
+let catPetToken = 0;
+function petCatRoom() {
+  state.catPetCount = (state.catPetCount || 0) + 1;
+  const lines = CAT_PET_LINES;
+  let pick = lines[(state.catPetCount - 1) % lines.length];
+  if (pick === state.catBubble) pick = lines[state.catPetCount % lines.length];
+  state.catBubble = pick;
+  state.catPetToken = (state.catPetToken || 0) + 1;
+  const tok = state.catPetToken;
+  playMeow();
   render();
-  openDressUpSheet();
-  const ns = document.querySelector ? document.querySelector(".sheet") : null;
-  if (ns) ns.scrollTop = st;
+  setTimeout(function () {
+    if (state.catPetToken === tok) { state.catBubble = ""; if (state.view === "catroom") render(); }
+  }, 1900);
+  return pick;
 }
 function equipReward(id) {
   toggleEquipItem(id);
@@ -1325,21 +1987,58 @@ function setRootAttr(name, val) {
 function applyTheme() {
   setRootAttr("data-theme", currentTheme);
   setRootAttr("data-cat", currentCat);
+  setRootAttr("data-appearance", currentAppearance);
+  setRootAttr("data-crisp", currentCrisp);
   try {
     const t = THEMES.find(function (x) { return x.key === currentTheme; }) || THEMES[0];
     const meta = (typeof document !== "undefined" && document.querySelector) ? document.querySelector('meta[name="theme-color"]') : null;
-    if (meta) meta.setAttribute("content", t.dots[0]);
+    if (meta) meta.setAttribute("content", isDarkAppearance() ? (t.dark || t.dots[0]) : t.dots[0]);
   } catch (e) {}
+}
+function prefersDarkScheme() {
+  try {
+    return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch (e) { return false; }
+}
+function isDarkAppearance() {
+  if (currentAppearance === "dark") return true;
+  if (currentAppearance === "cream") return false;
+  return prefersDarkScheme();
 }
 function loadThemePrefs() {
   currentTheme = normalizeTheme(Store.getItem(THEME_KEY));
   currentCat = normalizeCat(Store.getItem(CAT_KEY));
+  currentAppearance = normalizeAppearance(Store.getItem(APPEARANCE_KEY));
+  currentCrisp = normalizeCrisp(Store.getItem(CRISP_KEY));
   applyTheme();
+}
+function watchColorScheme() {
+  try {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq && typeof mq.addEventListener === "function") {
+      mq.addEventListener("change", function () { if (currentAppearance === "auto") applyTheme(); });
+    }
+  } catch (e) {}
 }
 function isSheetOpen() { return Boolean(document.getElementById("modal-root").innerHTML); }
 function setThemeColor(key) {
   currentTheme = normalizeTheme(key);
   Store.setItem(THEME_KEY, currentTheme);
+  applyTheme();
+  render();
+  if (state.sheet === "theme") openThemeSheet();
+}
+function setAppearance(key) {
+  currentAppearance = normalizeAppearance(key);
+  Store.setItem(APPEARANCE_KEY, currentAppearance);
+  applyTheme();
+  render();
+  if (state.sheet === "theme") openThemeSheet();
+}
+function setCrisp(key) {
+  currentCrisp = normalizeCrisp(key);
+  Store.setItem(CRISP_KEY, currentCrisp);
   applyTheme();
   render();
   if (state.sheet === "theme") openThemeSheet();
@@ -1350,7 +2049,6 @@ function setCatKey(key) {
   applyTheme();
   render();
   if (state.sheet === "theme") openThemeSheet();
-  else if (state.sheet === "dressup") openDressUpSheet();
 }
 
 /* ---------- 단어장 데이터 ---------- */
@@ -1713,7 +2411,7 @@ function synthMeow() {
 
 /* ---------- 화면 상태 ---------- */
 let state = {
-  view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker
+  view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker | catroom
   homeTab: "voca",   // voca | custom
   setId: null,
   filter: "all",     // all | unmastered | wrong | starred
@@ -1754,8 +2452,14 @@ let state = {
   resumeAskFilter: null,
   rewardItem: null,   // 이번 완료 화면에서 받은 꾸미기 아이템 id ("" = 다 모음)
   rewardToken: null,  // 그 아이템을 받은 완료 화면 토큰
-  dressNote: "",      // 꾸미기 옷장 안내 문구 (잠긴 아이템 눌렀을 때)
-  sheet: ""           // 지금 열린 시트 종류: "" | "theme" | "dressup"
+  rewardBgs: [],      // 이번 완료 화면에서 새로 열린 방 배경 id 목록
+  dressNote: "",      // 꾸미기 옷장 안내 문구 (예전 이름)
+  catTab: "cat",      // 고양이 방 탭: "cat"(고양이 꾸미기) | "room"(배경 꾸미기)
+  catRoomNote: "",    // 고양이 방 안내 문구 (잠긴 배경·이름 저장 등)
+  catBubble: "",      // 고양이를 쓰다듬었을 때 나오는 말풍선
+  catPetCount: 0,     // 쓰다듬은 횟수
+  catPetToken: 0,     // 말풍선 자동으로 지우기 토큰
+  sheet: ""           // 지금 열린 시트 종류: "" | "theme"
 };
 let pendingBackup = null;
 
@@ -2349,7 +3053,7 @@ function renderHome() {
         <h1 class="page-title display">능률보카 중학 필수</h1>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" onclick="openThemeSheet()" aria-label="색깔 테마와 고양이 고르기">${icon("palette")}</button>
+        <button class="icon-btn" onclick="openThemeSheet()" aria-label="색깔·화면 톤·고양이 고르기">${icon("palette")}</button>
         <button class="btn btn-soft btn-sm" onclick="openBackupSheet()" aria-label="기록 백업과 복원">${icon("download")} 백업</button>
       </div>
     </div>
@@ -2368,8 +3072,9 @@ function renderHome() {
             <span>꾸미기 아이템 ${ownedItemCount()} / ${DRESS_ITEMS.length}</span>
           </div>
         </div>
-        <button class="hero-cat hero-cat-btn" type="button" onclick="openDressUpSheet()" aria-label="고양이 꾸미기 옷장 열기">
+        <button class="hero-cat hero-cat-btn" type="button" onclick="openCatRoom()" aria-label="${esc(getCatName())} 고양이 방 열기">
           ${catSvg("body")}
+          <span class="hero-cat-name" id="hero-cat-name">${esc(getCatName())}</span>
           <span class="hero-cat-badge">꾸미기</span>
         </button>
       </div>
@@ -3810,11 +4515,14 @@ function rewardCardHtml() {
   if (!tok || state.rewardToken !== tok) return "";
   const total = DRESS_ITEMS.length;
   const owned = ownedItemCount();
+  const newBgs = (state.rewardBgs || []).map(roomBgById).filter(Boolean);
+  const bgHtml = newBgs.length ? `<div class="reward-bg-note" id="reward-bg-note">${newBgs.map(function (b) { return `${icon("star")} 새 방 배경이 열렸어요! <b>${esc(b.name)}</b>`; }).join("<br>")}</div>` : "";
   if (state.rewardItem === "") {
     return `<div class="reward-card" id="reward-card">
       <div class="reward-kicker">고양이 꾸미기</div>
       <div class="reward-all">아이템을 모두 모았어요! 냥!</div>
       <div class="reward-slot">모은 아이템 ${owned} / ${total}</div>
+      ${bgHtml}
       <div class="row-actions">
         <button class="btn btn-key" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장 열기</button>
       </div>
@@ -3832,6 +4540,7 @@ function rewardCardHtml() {
         <div class="reward-slot">${esc(dressSlotName(it.slot))} 아이템 · 모은 아이템 ${owned} / ${total}</div>
       </div>
     </div>
+    ${bgHtml}
     <div class="row-actions">
       <button class="btn ${equippedNow ? "btn-green" : "btn-key"}" id="reward-equip-btn" aria-pressed="${equippedNow}" onclick="equipReward('${esc(it.id)}')">${icon("check")} ${equippedNow ? "착용 중" : "바로 꾸미기"}</button>
       <button class="btn" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장</button>
@@ -4050,7 +4759,7 @@ function openThemeSheet() {
   const cat = CATS.find(function (c) { return c.key === currentCat; }) || CATS[0];
   showModal(
     '<div class="sheet-head">' +
-      '<h3>색깔과 고양이</h3>' +
+      '<h3>색깔과 화면</h3>' +
       '<button class="icon-btn plain" onclick="closeModal()" aria-label="닫기">' + icon("x") + '</button>' +
     '</div>' +
     '<div class="theme-preview" aria-hidden="true">' +
@@ -4061,14 +4770,36 @@ function openThemeSheet() {
       '</div>' +
       '<div class="tp-cat">' + catSvg("body") + '</div>' +
     '</div>' +
-    '<p class="tp-note quiet small">' + esc(cat.name) + ' · ' + esc(theme.name) + ' 테마를 고르면 바로 바뀌어요. 냥!</p>' +
+    '<p class="tp-note quiet small">' + esc(cat.name) + ' · ' + esc(theme.name) + ' · ' + esc(appearanceName(currentAppearance)) + ' · ' + esc(crispName(currentCrisp)) + ' — 고르면 바로 바뀌어요. 냥!</p>' +
     '<div class="sheet-sub">색깔 테마</div>' +
     '<div class="theme-grid">' +
       THEMES.map(function (t) {
         const on = t.key === currentTheme;
-        return '<button class="theme-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" onclick="setThemeColor(\'' + t.key + '\')">' +
+        return '<button type="button" class="theme-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" onclick="setThemeColor(\'' + t.key + '\')">' +
           '<span class="theme-dots" aria-hidden="true">' + t.dots.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join("") + '</span>' +
           '<span class="theme-name">' + esc(t.name) + '</span>' +
+        '</button>';
+      }).join("") +
+    '</div>' +
+    '<div class="sheet-sub">화면 톤</div>' +
+    '<div class="tone-grid">' +
+      APPEARANCES.map(function (a) {
+        const on = a.key === currentAppearance;
+        return '<button type="button" class="tone-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(a.name) + '" onclick="setAppearance(\'' + a.key + '\')">' +
+          '<span class="tone-swatch tone-swatch-' + a.sw + '" aria-hidden="true"></span>' +
+          '<span class="tone-name">' + esc(a.name) + '</span>' +
+          '<span class="tone-sub">' + esc(a.sub) + '</span>' +
+        '</button>';
+      }).join("") +
+    '</div>' +
+    '<div class="sheet-sub">메뉴 테두리·글씨</div>' +
+    '<div class="crisp-grid">' +
+      CRISPS.map(function (c) {
+        const on = c.key === currentCrisp;
+        return '<button type="button" class="crisp-opt' + (on ? " selected" : "") + '" data-crisp-opt="' + c.key + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" onclick="setCrisp(\'' + c.key + '\')">' +
+          '<span class="crisp-sample" aria-hidden="true">' + esc(c.sample) + '</span>' +
+          '<span class="crisp-name">' + esc(c.name) + '</span>' +
+          '<span class="crisp-sub">' + esc(c.sub) + '</span>' +
         '</button>';
       }).join("") +
     '</div>' +
@@ -4076,7 +4807,7 @@ function openThemeSheet() {
     '<div class="cat-grid">' +
       CATS.map(function (c) {
         const on = c.key === currentCat;
-        return '<button class="cat-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" onclick="setCatKey(\'' + c.key + '\')">' +
+        return '<button type="button" class="cat-opt' + (on ? " selected" : "") + '" aria-pressed="' + on + '" aria-label="' + esc(c.name) + '" onclick="setCatKey(\'' + c.key + '\')">' +
           '<span class="cat-opt-pic" aria-hidden="true">' + catSvgFor("body", c.key) + '</span>' +
           '<span class="cat-opt-name">' + esc(c.name) + '</span>' +
         '</button>';
@@ -4133,7 +4864,7 @@ function openBackupSheet() {
   const warn = Store.usable ? "" : '<p class="backup-note" style="color:var(--red)">이 브라우저에서는 자동 저장이 막혀 있어요. 백업 파일로 꼭 남겨 주세요.</p>';
   showModal(
     '<h3>기록 백업 · 복원</h3>' +
-    '<p class="backup-note">학습 진도, 오답노트, 누적 오답 기록, 별표, 내 단어장, 색깔·고양이 설정, 꾸미기 아이템과 입은 아이템을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
+    '<p class="backup-note">학습 진도, 오답노트, 누적 오답 기록, 별표, 내 단어장, 색깔·화면 톤·테두리·고양이 설정, 고양이 이름·방 배경, 꾸미기 아이템과 입은 아이템을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
     warn +
     '<div class="sheet-actions">' +
       '<button class="btn btn-key btn-block" onclick="exportBackup()">' + icon("download") + ' JSON 파일로 내보내기</button>' +
@@ -4211,7 +4942,7 @@ function applyBackup() {
   pendingBackup = null;
   closeModal();
   resetWrongHistoryCache();
-  state.rewardItem = null; state.rewardToken = null; state.dressNote = "";
+  state.rewardItem = null; state.rewardToken = null; state.rewardBgs = []; state.dressNote = ""; state.catRoomNote = ""; state.catBubble = "";
   loadThemePrefs();
   state.view = "home"; state.setId = null; state.homeTab = "voca";
   render();
@@ -4430,9 +5161,13 @@ function render() {
   if (tok && tok !== doneTokenLast) {
     doneTokenLast = tok;
     playMeow(0.8);
+    const bgBefore = getUnlockedBgs();
     const got = awardDressUpItem();
     state.rewardItem = got ? got.id : "";
     state.rewardToken = tok;
+    syncRoomBgUnlocks();
+    const bgAfter = getUnlockedBgs();
+    state.rewardBgs = bgAfter.filter(function (id) { return bgBefore.indexOf(id) === -1; });
   }
   let html = "";
   if (state.view === "home") html = renderHome();
@@ -4445,6 +5180,7 @@ function render() {
   else if (state.view === "speaking") html = renderSpeaking();
   else if (state.view === "meaning") html = renderMeaning();
   else if (state.view === "picker") html = renderPicker();
+  else if (state.view === "catroom") html = renderCatRoom();
   el.innerHTML = html;
   if (state.view === "spell" && !state.spellResult) {
     const f = document.getElementById("spell-field");
@@ -4453,6 +5189,7 @@ function render() {
 }
 
 loadThemePrefs();
+watchColorScheme();
 render();
 </script>
 </body>
