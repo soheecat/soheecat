@@ -438,6 +438,15 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .flash-voice-note { font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--amber); background: var(--amber-bg); border-radius: 14px; padding: 10px 12px; text-align: left; width: 100%; }
 .flash-voice-note .glyph { width: 16px; height: 16px; vertical-align: -3px; margin-right: 2px; }
 .flash-voice-note small { display: block; margin-top: 3px; font-weight: 500; font-size: 12px; }
+/* 한글 뜻 직접 입력: 마이크 말하기와 함께 언제나 쓸 수 있는 입력칸 (음성인식 미지원 환경에서도 활성) */
+.meaning-type { width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.meaning-type-label { font-size: 12px; font-weight: 700; color: var(--quiet); line-height: 1.45; }
+.meaning-type-form { display: flex; gap: 8px; width: 100%; align-items: stretch; }
+.meaning-type-form input { flex: 1; min-width: 0; min-height: 48px; }
+.meaning-type-form .btn { flex-shrink: 0; min-height: 48px; padding: 0 18px; }
+input::placeholder { color: var(--quiet); opacity: 1; }
+.flash-voice .meaning-type { max-width: 340px; margin: 0 auto; }
+.flash-stage .meaning-type input, .flash-stage .meaning-type .btn { user-select: text; -webkit-user-select: text; }
 
 /* 학습 완료: 고양이 얼굴 도장이 쾅 찍힌다 */
 .done-stamp-row { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 6px 0 18px; }
@@ -1282,9 +1291,13 @@ let state = {
   meaningMarkedWrong: false,
   meaningPassCounted: false,
   meaningHint: false,
+  meaningInput: "",
+  meaningFieldName: "mn-0",
   flashMeaningResult: null,
   flashMeaningListening: false,
   flashMeaningMarkedWrong: false,
+  flashMeaningInput: "",
+  flashMeaningFieldName: "mf-0",
   sessionNo: 0,
   pickDays: new Set()
 };
@@ -1412,9 +1425,13 @@ function startStudy(mode, overrideFilter) {
   state.meaningMarkedWrong = false;
   state.meaningPassCounted = false;
   state.meaningHint = false;
+  state.meaningInput = "";
+  state.meaningFieldName = "mn-" + Math.random().toString(36).slice(2, 10);
   state.flashMeaningResult = null;
   state.flashMeaningListening = false;
   state.flashMeaningMarkedWrong = false;
+  state.flashMeaningInput = "";
+  state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
   state.sessionNo = (state.sessionNo || 0) + 1;
   if (mode === "quiz") { state.view = "quiz"; buildQuizChoices(s); }
   else if (mode === "spell") { state.view = "spell"; }
@@ -1614,7 +1631,7 @@ function renderCustomSetsTab() {
 function meaningModeTile() {
   return `<button class="mode-tile mode-wide mode-meaning" onclick="startStudy('meaning')">
     ${icon("mic")}
-    <span><span class="mode-name">뜻 말하기 (한글)</span><span class="mode-sub">영어 단어를 보고 한글 뜻을 말해요</span></span>
+    <span><span class="mode-name">뜻 말하기·쓰기 (한글)</span><span class="mode-sub">영어 단어를 보고 한글 뜻을 말하거나 직접 써요</span></span>
   </button>`;
 }
 function renderWrongView() {
@@ -2525,21 +2542,23 @@ function stopMeaningRecord(abort) {
     try { rec.stop(); } catch (e) { activeRecog = null; state.meaningListening = false; render(); }
   }
 }
-/* 채점: 여러 뜻 중 하나라도 맞으면 정답 → 진도 known, 오답 학습이면 오답 해제. 틀리면 누적 1회만 오답 기록. */
-function handleMeaningResult(alts) {
+/* 채점: 여러 뜻 중 하나라도 맞으면 정답 → 진도 known, 오답 학습이면 오답 해제. 틀리면 누적 1회만 오답 기록.
+   via: "voice"(음성인식) 또는 "text"(직접 입력) */
+function handleMeaningResult(alts, via) {
   const s = resolveSet(state.setId);
   const w = state.deck[state.idx];
   if (!s || !w) return;
   const sid = w._srcSetId || s.id;
+  const how = via === "text" ? "text" : "voice";
   state.meaningListening = false;
   const picked = pickBestMeaning(alts, w.back);
   if (!picked.any) {
-    state.meaningResult = { pass: false, error: true, code: "no-speech", msg: "소리가 잘 들리지 않았어요. 마이크 가까이에서 다시 말해 보세요." };
+    state.meaningResult = { pass: false, error: true, code: "no-speech", via: how, msg: "소리가 잘 들리지 않았어요. 마이크 가까이에서 다시 말해 보세요." };
     render();
     return;
   }
   if (!picked.best) {
-    state.meaningResult = { pass: false, error: false, heard: picked.heard, matched: "", score: 0, exact: false };
+    state.meaningResult = { pass: false, error: false, via: how, heard: picked.heard, matched: "", score: 0, exact: false };
     if (!state.meaningMarkedWrong) {
       setWordProg(sid, w.id, "learning");
       addWrong(sid, w.id);
@@ -2549,11 +2568,35 @@ function handleMeaningResult(alts) {
     return;
   }
   const b = picked.best;
-  state.meaningResult = { pass: true, error: false, heard: b.heard, matched: b.matched, score: Math.round(b.score * 100), exact: b.exact, kind: b.kind };
+  state.meaningResult = { pass: true, error: false, via: how, heard: b.heard, matched: b.matched, score: Math.round(b.score * 100), exact: b.exact, kind: b.kind };
   setWordProg(sid, w.id, "known");
   if (s.isWrongMode) clearWrong(sid, w.id);
   if (!state.meaningPassCounted) { state.meaningPassed++; state.meaningPassCounted = true; }
   render();
+}
+/* 한글 뜻 직접 입력: 입력칸의 글을 음성인식 결과와 똑같이 pickBestMeaning으로 판정한다.
+   음성인식을 쓸 수 없는 환경(피클 미니앱·file://)에서도 언제나 활성이다. */
+function submitMeaningText(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const w = state.deck[state.idx];
+  if (!w || state.meaningListening) return;
+  const typed = String(state.meaningInput === null || state.meaningInput === undefined ? "" : state.meaningInput).trim();
+  if (!meaningNorm(typed)) return;
+  handleMeaningResult([typed], "text");
+  if (state.meaningResult && !state.meaningResult.pass) {
+    const f = document.getElementById("meaning-field");
+    if (f) { try { f.focus({ preventScroll: true }); if (f.select) f.select(); } catch (err) { try { f.focus(); } catch (err2) {} } }
+  }
+}
+/* 한글 뜻 직접 입력칸 공통 마크업: 자동완성·교정·첫글자 대소문자·맞춤법 검사를 끄고 한국어 자판(lang=ko)으로 연다. */
+function meaningTypeFormHtml(id, stateKey, fieldName, submitFn) {
+  return `<form class="meaning-type-form" onsubmit="${submitFn}(event)" onclick="event.stopPropagation()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input id="${id}" name="${esc(fieldName)}" type="text" lang="ko" inputmode="text" enterkeyhint="done"
+      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-autocomplete="none"
+      aria-label="한글 뜻 직접 입력" placeholder="한글 뜻을 직접 써 보세요" value="${esc(state[stateKey])}" oninput="state.${stateKey}=this.value" onclick="event.stopPropagation()">
+    <button type="submit" class="btn btn-key" onclick="event.stopPropagation()">확인</button>
+  </form>`;
 }
 function nextMeaning() {
   stopSpeak();
@@ -2563,6 +2606,8 @@ function nextMeaning() {
   state.meaningMarkedWrong = false;
   state.meaningPassCounted = false;
   state.meaningHint = false;
+  state.meaningInput = "";
+  state.meaningFieldName = "mn-" + Math.random().toString(36).slice(2, 10);
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -2578,20 +2623,21 @@ function renderMeaning() {
   const w = state.deck[state.idx];
   const res = state.meaningResult;
   const listening = state.meaningListening;
+  const isText = Boolean(res && res.via === "text");
   let resultHtml = "";
   if (!supported) {
-    resultHtml = `<div class="speak-notice">${icon("mic")}${MEANING_UNSUPPORTED}<small>발음 듣기는 그대로 쓸 수 있어요. 마이크와 음성인식을 쓸 수 있는 Chrome 또는 Safari의 HTTPS 환경에서 한국어 뜻 말하기가 동작해요.</small></div>`;
+    resultHtml = `<div class="speak-notice">${icon("mic")}${MEANING_UNSUPPORTED}<small>한글 뜻은 바로 아래 입력칸에 직접 써도 돼요. 발음 듣기도 그대로 쓸 수 있어요. 말하기는 Chrome 또는 Safari의 HTTPS 환경에서 동작해요.</small></div>`;
   } else if (listening) {
     resultHtml = `<div class="speak-listening"><span class="speak-dot" aria-hidden="true"></span>듣고 있어요… 한글 뜻을 또박또박 말해 보세요!</div>`;
   } else if (res) {
     if (res.error) {
       resultHtml = `<div class="feedback no" style="margin-top:14px">${esc(res.msg)}</div>` +
-        `<button type="button" class="btn btn-key btn-block" style="margin-top:12px" onclick="startMeaningRecord()">${icon("mic")} 다시 말하기</button>`;
+        (supported ? `<button type="button" class="btn btn-key btn-block" style="margin-top:12px" onclick="startMeaningRecord()">${icon("mic")} 다시 말하기</button>` : "");
     } else if (res.pass) {
       resultHtml = `
         <div class="feedback ok speak-result">
-          <div class="speak-score-row"><span class="speak-score">정답!</span><span>${res.exact ? "정확하게 들었어요! 완벽해요, 냥!" : "이 뜻으로 인정했어요, 냥!"}</span></div>
-          <div class="speak-heard">들은 말: “${esc(res.heard)}”</div>
+          <div class="speak-score-row"><span class="speak-score">정답!</span><span>${res.exact ? (isText ? "정확하게 입력했어요! 완벽해요, 냥!" : "정확하게 들었어요! 완벽해요, 냥!") : "이 뜻으로 인정했어요, 냥!"}</span></div>
+          <div class="speak-heard">${isText ? "입력한 말" : "들은 말"}: “${esc(res.heard)}”</div>
           <div class="speak-heard">인정한 뜻: <b>${esc(res.matched)}</b></div>
           <div class="meaning-full">
             <span class="meaning-full-label">전체 뜻</span>
@@ -2602,15 +2648,22 @@ function renderMeaning() {
     } else {
       resultHtml = `
         <div class="feedback no speak-result">
-          <div class="speak-score-row"><span class="speak-score">아쉬워요</span><span>뜻이 잘 들리지 않았어요. 다시 말해 보거나 오답으로 넘어가요.</span></div>
-          <div class="speak-heard">들은 말: “${esc(res.heard)}”</div>
+          <div class="speak-score-row"><span class="speak-score">아쉬워요</span><span>${isText ? "다른 뜻으로 다시 써 보거나 오답으로 넘어가요." : "뜻이 잘 들리지 않았어요. 다시 말해 보거나 오답으로 넘어가요."}</span></div>
+          <div class="speak-heard">${isText ? "입력한 말" : "들은 말"}: “${esc(res.heard)}”</div>
         </div>
-        <div class="row-actions" style="margin-top:12px">
+        ${supported ? `<div class="row-actions" style="margin-top:12px">
           <button type="button" class="btn btn-key btn-block" onclick="startMeaningRecord()">${icon("mic")} 다시 말하기</button>
-        </div>
+        </div>` : ""}
         <button type="button" class="btn btn-soft btn-block" style="margin-top:8px" onclick="nextMeaning()">오답으로 넘어가기 ${icon("arrow-right")}</button>`;
     }
   }
+  const showType = !listening && !(res && res.pass);
+  const typeHtml = showType
+    ? `<div class="meaning-type">
+        <div class="meaning-type-label">${supported && !res ? "또는 한글 뜻을 직접 입력해 보세요" : "한글 뜻을 직접 입력해 보세요"}</div>
+        ${meaningTypeFormHtml("meaning-field", "meaningInput", state.meaningFieldName, "submitMeaningText")}
+      </div>`
+    : "";
   const hintHtml = state.meaningHint
     ? `<div class="meaning-hint-box"><div class="meaning-hint-label">뜻 힌트</div><div class="meaning-hint-text">${esc(w.back)}</div></div>`
     : `<button type="button" class="btn btn-soft btn-sm" onclick="state.meaningHint=true;render()">${icon("book")} 뜻 힌트 보기</button>`;
@@ -2628,7 +2681,7 @@ function renderMeaning() {
     </div>
 
     <div class="card speak-card meaning-card">
-      <div class="quiet small" style="margin-bottom:6px">영어 단어를 보고 한글 뜻을 말해 보세요</div>
+      <div class="quiet small" style="margin-bottom:6px">영어 단어를 보고 한글 뜻을 말하거나 직접 써 보세요</div>
       <div class="speak-word"><span lang="en">${esc(w.front)}</span></div>
       ${!res && !listening ? hintHtml : ""}
       <div class="meaning-actions">
@@ -2637,6 +2690,7 @@ function renderMeaning() {
           ? `<button type="button" class="speak-mic recording" onclick="stopMeaningRecord(false)">${icon("mic")} 듣는 중… 다 말했으면 여기를 눌러요</button>`
           : (res ? "" : `<button type="button" class="speak-mic" onclick="startMeaningRecord()">${icon("mic")} 한글 뜻 말하기</button>`)) : `<button type="button" class="speak-mic" disabled aria-disabled="true">${icon("mic")} 음성인식 사용 불가</button>`}
         ${supported && !listening && !res ? `<div class="speak-hint">처음 한 번은 마이크 사용을 허용해 주세요. 버튼을 누르고 한글 뜻을 말하면 맞았는지 알려 드려요.</div>` : ""}
+        ${typeHtml}
       </div>
       ${resultHtml}
     </div>`;
@@ -2712,21 +2766,23 @@ function stopFlashMeaningRecord(abort) {
   }
 }
 /* 암기 카드 채점: 뜻 하나라도 맞으면 정답 → 카드를 뒤집어 전체 뜻·예문을 보여 주고 known으로 기록.
-   틀리면 들은 말을 보여 주고 누적 1회만 오답 기록(카드 뒤집기·모르겠어요·다시 말하기로 이어짐). */
-function handleFlashMeaningResult(alts) {
+   틀리면 들은 말(또는 입력한 말)을 보여 주고 누적 1회만 오답 기록(카드 뒤집기·모르겠어요·다시 말하기로 이어짐).
+   via: "voice"(음성인식) 또는 "text"(직접 입력) */
+function handleFlashMeaningResult(alts, via) {
   const s = resolveSet(state.setId);
   const w = state.deck[state.idx];
   if (!s || !w) return;
   const sid = w._srcSetId || s.id;
+  const how = via === "text" ? "text" : "voice";
   state.flashMeaningListening = false;
   const picked = pickBestMeaning(alts, w.back);
   if (!picked.any) {
-    state.flashMeaningResult = { pass: false, error: true, code: "no-speech", msg: "소리가 잘 들리지 않았어요. 마이크 가까이에서 다시 말해 보세요." };
+    state.flashMeaningResult = { pass: false, error: true, code: "no-speech", via: how, msg: "소리가 잘 들리지 않았어요. 마이크 가까이에서 다시 말해 보세요." };
     render();
     return;
   }
   if (!picked.best) {
-    state.flashMeaningResult = { pass: false, error: false, heard: picked.heard, matched: "", exact: false };
+    state.flashMeaningResult = { pass: false, error: false, via: how, heard: picked.heard, matched: "", exact: false };
     if (!state.flashMeaningMarkedWrong) {
       setWordProg(sid, w.id, "learning");
       addWrong(sid, w.id);
@@ -2736,22 +2792,38 @@ function handleFlashMeaningResult(alts) {
     return;
   }
   const b = picked.best;
-  state.flashMeaningResult = { pass: true, error: false, heard: b.heard, matched: b.matched, exact: b.exact, score: Math.round(b.score * 100) };
+  state.flashMeaningResult = { pass: true, error: false, via: how, heard: b.heard, matched: b.matched, exact: b.exact, score: Math.round(b.score * 100) };
   setWordProg(sid, w.id, "known");
   if (s.isWrongMode) clearWrong(sid, w.id);
   state.flipped = true;
   render();
 }
-/* 암기 카드 앞면의 마이크 버튼·듣는 중·채점 피드백. 없을 때는 빈 문자열을 돌려준다. */
+/* 암기 카드 앞면의 한글 뜻 직접 입력: 입력한 뜻을 pickBestMeaning으로 판정한다.
+   카드 탭(뒤집기)과 겹치지 않게 stopPropagation은 폼·입력칸·버튼에 걸려 있고, 음성인식 미지원 환경에서도 활성이다. */
+function submitFlashMeaningText(e) {
+  if (e && e.preventDefault) e.preventDefault();
+  const w = state.deck[state.idx];
+  if (!w || state.flashMeaningListening || state.flipped || state.reverseSide) return;
+  const typed = String(state.flashMeaningInput === null || state.flashMeaningInput === undefined ? "" : state.flashMeaningInput).trim();
+  if (!meaningNorm(typed)) return;
+  handleFlashMeaningResult([typed], "text");
+  if (state.flashMeaningResult && !state.flashMeaningResult.pass && !state.flipped) {
+    const f = document.getElementById("flash-meaning-field");
+    if (f) { try { f.focus({ preventScroll: true }); if (f.select) f.select(); } catch (err) { try { f.focus(); } catch (err2) {} } }
+  }
+}
+/* 암기 카드 앞면의 마이크 버튼·한글 뜻 입력칸·듣는 중·채점 피드백. 없을 때는 빈 문자열을 돌려준다. */
 function flashVoiceHtml(w) {
   const supported = speechSupported();
   const res = state.flashMeaningResult;
   const listening = state.flashMeaningListening;
-  let tools = "", fb = "";
+  const isText = Boolean(res && res.via === "text");
+  const showType = !listening && !(res && res.pass);
+  let tools = "", fb = "", type = "";
   if (!supported) {
     tools = `<div class="flash-voice-row">
       <button type="button" class="speak-mic flash-voice-btn" disabled aria-disabled="true">${icon("mic")} 음성인식 사용 불가</button>
-      <div class="flash-voice-note">${icon("mic")}${MEANING_UNSUPPORTED}<small>카드를 탭하면 뜻을 볼 수 있어요. 음성인식은 Chrome 또는 Safari의 HTTPS 환경에서 동작해요.</small></div>
+      <div class="flash-voice-note">${icon("mic")}${MEANING_UNSUPPORTED}<small>카드를 탭하면 뜻을 볼 수 있어요. 한글 뜻은 직접 입력해도 돼요. 음성인식은 Chrome 또는 Safari의 HTTPS 환경에서 동작해요.</small></div>
     </div>`;
   } else if (listening) {
     tools = `<div class="flash-voice-row">
@@ -2761,6 +2833,12 @@ function flashVoiceHtml(w) {
     tools = `<div class="flash-voice-row">
       <button type="button" class="speak-mic flash-voice-btn" onclick="startFlashMeaningRecord()">${icon("mic")} 한글 뜻 말하기</button>
     </div>`;
+  }
+  if (showType) {
+    type = `<div class="meaning-type">
+        <div class="meaning-type-label">${supported && !res ? "또는 한글 뜻을 직접 입력해 보세요" : "한글 뜻을 직접 입력해 보세요"}</div>
+        ${meaningTypeFormHtml("flash-meaning-field", "flashMeaningInput", state.flashMeaningFieldName, "submitFlashMeaningText")}
+      </div>`;
   }
   if (listening) {
     fb = `<div class="speak-listening"><span class="speak-dot" aria-hidden="true"></span>듣고 있어요… 한글 뜻을 말해 보세요!</div>`;
@@ -2773,25 +2851,25 @@ function flashVoiceHtml(w) {
     } else if (res.pass) {
       fb = `<div class="feedback ok speak-result">
           <div class="speak-score-row"><span class="speak-score">정답!</span><span>('${esc(res.matched)}' 인정)</span></div>
-          <div class="speak-heard">들은 말: “${esc(res.heard)}”</div>
+          <div class="speak-heard">${isText ? "입력한 말" : "들은 말"}: “${esc(res.heard)}”</div>
         </div>
         <div class="flash-voice-btns">
           <button type="button" class="btn btn-green btn-block" onclick="answerFlash('known')">${icon("check")} 외웠어요, 다음 카드로</button>
         </div>`;
     } else if (!state.flipped) {
       fb = `<div class="feedback no speak-result">
-          <div class="speak-score-row"><span class="speak-score">아쉬워요</span><span>다른 뜻으로 다시 말하거나 카드를 뒤집어 확인해요.</span></div>
-          <div class="speak-heard">들은 말: “${esc(res.heard)}”</div>
+          <div class="speak-score-row"><span class="speak-score">아쉬워요</span><span>${isText ? "다른 뜻으로 다시 써 보거나 카드를 뒤집어 확인해요." : "다른 뜻으로 다시 말하거나 카드를 뒤집어 확인해요."}</span></div>
+          <div class="speak-heard">${isText ? "입력한 말" : "들은 말"}: “${esc(res.heard)}”</div>
         </div>
         <div class="flash-voice-btns">
-          <button type="button" class="btn btn-key" onclick="startFlashMeaningRecord()">${icon("mic")} 다시 말하기</button>
+          ${supported ? `<button type="button" class="btn btn-key" onclick="startFlashMeaningRecord()">${icon("mic")} 다시 말하기</button>` : ""}
           <button type="button" class="btn btn-soft" onclick="flipCard()">${icon("book")} 카드 뒤집어 뜻 보기</button>
           <button type="button" class="btn btn-red" onclick="answerFlash('learning')">${icon("rotate-ccw")} 모르겠어요</button>
         </div>`;
     }
   }
-  if (!tools && !fb) return "";
-  return `<div class="flash-voice" onclick="event.stopPropagation()">${tools}${fb}</div>`;
+  if (!tools && !type && !fb) return "";
+  return `<div class="flash-voice" onclick="event.stopPropagation()">${tools}${type}${fb}</div>`;
 }
 
 /* ---------- 그리기: 학습 완료 ---------- */
@@ -2900,6 +2978,8 @@ function toggleReverse() {
   state.reverseSide = !state.reverseSide; state.flipped = false;
   state.flashMeaningResult = null;
   state.flashMeaningMarkedWrong = false;
+  state.flashMeaningInput = "";
+  state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
   render();
 }
 function answerFlash(prog) {
@@ -2916,6 +2996,8 @@ function answerFlash(prog) {
   state.flashMeaningResult = null;
   state.flashMeaningListening = false;
   state.flashMeaningMarkedWrong = false;
+  state.flashMeaningInput = "";
+  state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
   render();
   const nw = state.deck[state.idx];
   if (nw && !state.reverseSide) speakWord(nw);
