@@ -3154,6 +3154,7 @@ let state = {
   runWrong: 0,       // 이번 학습에서 틀린 수
   resumeAskMode: null,
   resumeAskFilter: null,
+  resumeAskSetId: null,
   rewardItem: null,   // 이번 완료 화면에서 받은 꾸미기 아이템 id ("" = 다 모음)
   rewardToken: null,  // 그 아이템을 받은 완료 화면 토큰
   rewardBgs: [],      // 이번 완료 화면에서 새로 열린 방 배경 id 목록
@@ -3270,10 +3271,27 @@ function everWrongReviewIdFor(setId) {
   return "everwrong_" + setId;
 }
 function openEverWrongReview(setId) { openSet(everWrongReviewIdFor(setId)); }
+/* 오답노트의 '한 번이라도 틀린 단어'·'오답복습 열기': 중간 전체 오답복습(wrongset) 화면을 건너뛰고
+   everwrong_all 범위의 오답 암기(flash)를 바로 시작한다 (2026-12-21). 오답이 없으면 startStudy가 안내 모달만 띄운다. */
+function startEverWrongFlash() {
+  stopSpeak();
+  state.setId = "everwrong_all";
+  state.filter = "all";
+  startStudy("flash");
+  /* flash로 들어가지 못했으면(오답 0개 안내 모달 · 이어서 하기 확인 모달) 오답노트 상태 그대로 둔다.
+     이어서 하기 확인 모달의 선택은 resumeAskSetId(everwrong_all)로 처리된다. */
+  if (state.view !== "flash") state.setId = "wrong_all";
+}
+/* 학습 화면의 × · 완료 화면의 돌아가기/뒤로가기가 갈 세트 ID.
+   오답노트에서 바로 시작한 전체 오답복습(everwrong_all)은 중간 화면 없이 오답노트(wrong_all)로 돌아간다 (2026-12-21). */
+function studyBackSetId(s) {
+  const id = s ? s.id : "day_01";
+  return id === "everwrong_all" ? "wrong_all" : id;
+}
 /* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개
    opts.clickable = true면 두 칸이 버튼이 된다 (오답노트 화면):
    - 아직 미해결 → startStudy('flash')로 미해결 오답만 암기학습 (미해결 0개면 startStudy가 안내 문구만 보여 준다)
-   - 한 번이라도 틀린 단어 → openSet('everwrong_all')로 오답복습 */
+   - 한 번이라도 틀린 단어 → startEverWrongFlash()로 중간 전체 오답복습 화면 없이 오답 암기(flash)를 바로 시작 (2026-12-21) */
 function wrongSummaryLineHtml(activeCount, everCount, opts) {
   opts = opts || {};
   const activeInner = '<div class="wrong-stat-num red">' + activeCount + '</div><div class="wrong-stat-label">아직 미해결</div>';
@@ -3287,7 +3305,7 @@ function wrongSummaryLineHtml(activeCount, everCount, opts) {
   return '<div class="wrong-stat-row">' +
     '<button type="button" class="wrong-stat wrong-stat-btn' + (activeCount ? '' : ' is-empty') + '" id="wrong-stat-active" onclick="startStudy(\'flash\')" aria-label="아직 미해결 오답 ' + activeCount + '개, ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '">' +
       activeInner + '<span class="wrong-stat-go">▶ ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '</span></button>' +
-    '<button type="button" class="wrong-stat wrong-stat-btn' + (everCount ? '' : ' is-empty') + '" id="wrong-stat-ever" onclick="openSet(\'everwrong_all\')" aria-label="한 번이라도 틀린 단어 ' + everCount + '개, ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '">' +
+    '<button type="button" class="wrong-stat wrong-stat-btn' + (everCount ? '' : ' is-empty') + '" id="wrong-stat-ever" onclick="startEverWrongFlash()" aria-label="한 번이라도 틀린 단어 ' + everCount + '개, ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '">' +
       everInner + '<span class="wrong-stat-go">▶ ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '</span></button>' +
     '</div>';
 }
@@ -3624,6 +3642,7 @@ function askResumeModal(mode, info) {
   stopSpeak();
   state.resumeAskMode = mode;
   state.resumeAskFilter = r.filter || "all";
+  state.resumeAskSetId = state.setId;
   showModal(
     '<div class="center">' +
       '<div class="modal-cat" aria-hidden="true">' + catSvg("body") + '</div>' +
@@ -3743,8 +3762,9 @@ function startFreshFromPrompt(mode) {
 }
 function resumeChooseResume() {
   const mode = state.resumeAskMode;
-  const setId = state.setId;
+  const setId = state.resumeAskSetId || state.setId;
   state.resumeAskMode = null;
+  state.resumeAskSetId = null;
   closeModal();
   if (!mode) return;
   const info = resumeInfoByKey(resumeKeyOf(setId, mode));
@@ -3754,11 +3774,13 @@ function resumeChooseResume() {
 function resumeChooseFresh() {
   const mode = state.resumeAskMode;
   const filter = state.resumeAskFilter || "all";
-  const setId = state.setId;
+  const setId = state.resumeAskSetId || state.setId;
   state.resumeAskMode = null;
   state.resumeAskFilter = null;
+  state.resumeAskSetId = null;
   closeModal();
   if (!mode) return;
+  state.setId = setId;
   clearResumeSession(setId, mode);
   /* 사용자가 '처음부터'를 골랐으므로 미암기 단어 건너뛰기 없이 0번부터 연다 */
   startStudy(mode, filter, { noPrompt: true, fromBeginning: true });
@@ -4025,7 +4047,7 @@ function renderWrongView() {
       <div class="card-title" style="margin:0 0 10px">오답 현황</div>
       ${wrongSummaryLineHtml(items.length, everCount, { clickable: true })}
       <div class="row-actions">
-        <button class="btn btn-key" onclick="openSet('everwrong_all')">${icon("repeat")} 오답복습 열기</button>
+        <button class="btn btn-key" onclick="startEverWrongFlash()">${icon("repeat")} 오답복습 열기</button>
         <button class="btn btn-red" onclick="clearAllWrongHistoryConfirm()">누적 기록 지우기</button>
       </div>
       <p class="quiet small" style="margin:10px 2px 0;line-height:1.55">한 번 틀린 단어는 해결해도 누적 기록에 남아 오답복습과 4일 누적 오답 테스트에 나와요.</p>
@@ -4289,7 +4311,7 @@ function renderFlash() {
   return `
     <div class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="openSet('${esc(s.id)}')" aria-label="학습 종료">${icon("x")}</button>
+        <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
         <h1 class="page-title display">암기학습 · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
@@ -4333,7 +4355,7 @@ function renderQuiz() {
   return `
     <div class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="openSet('${esc(s.id)}')" aria-label="학습 종료">${icon("x")}</button>
+        <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
         <h1 class="page-title display">리콜학습 · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
@@ -4398,7 +4420,7 @@ function renderSpell() {
   return `
     <div class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="openSet('${esc(s.id)}')" aria-label="학습 종료">${icon("x")}</button>
+        <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
         <h1 class="page-title display">스펠학습 · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">${sfxMuteBtnHtml()}</div>
@@ -4731,7 +4753,7 @@ function renderSpeaking() {
   return `
     <div class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="openSet('${esc(s.id)}')" aria-label="학습 종료">${icon("x")}</button>
+        <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
         <h1 class="page-title display">스피킹학습 · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
@@ -5095,7 +5117,7 @@ function renderMeaning() {
   return `
     <div class="topbar">
       <div class="topbar-left">
-        <button class="icon-btn" onclick="openSet('${esc(s.id)}')" aria-label="학습 종료">${icon("x")}</button>
+        <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
         <h1 class="page-title display">뜻 말하기 · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
@@ -5355,7 +5377,7 @@ function renderStudyDone(title, sub, cheer) {
   const doneMode = resumeModeForView(state.view);
   if (doneMode && state.setId) clearResumeSession(state.setId, doneMode);
   const s = resolveSet(state.setId);
-  const sid = s ? s.id : "day_01";
+  const sid = s ? studyBackSetId(s) : "day_01";
   const canAgain = !(s && s.isWrongMode && !s.words.length);
   return `
     <div class="topbar">
