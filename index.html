@@ -3969,11 +3969,10 @@ function renderSpeaking() {
 const MEANING_UNSUPPORTED = "이 환경에서는 음성인식이 지원되지 않아 Chrome/Safari HTTPS 환경에서 이용해 주세요.";
 /* 품사·문법 표기: 뜻 후보에서 지우는 [명]·[동]·[형]·[부정문]·[격식] 같은 꼬리표 */
 const MEANING_TAGS = { "명": 1, "동": 1, "형": 1, "부": 1, "전": 1, "접": 1, "대": 1, "부정문": 1, "의문문": 1, "긍정문": 1, "격식": 1, "기간": 1, "거리": 1, "장소": 1, "시간": 1 };
-/* “...을 입다”처럼 자리표시(...·~) 뒤에 남는 조사 — 떼어 낸 후보도 함께 인정한다 */
+/* “...을 입다”처럼 자리표시(...·~) 뒤에 남는 조사 — 떼어 낸 꼴을 뜻 후보로 쓴다 */
 const MEANING_PARTICLES = { "을": 1, "를": 1, "이": 1, "가": 1, "은": 1, "는": 1, "에": 1, "에게": 1, "에서": 1, "에게서": 1, "와": 1, "과": 1, "의": 1, "로": 1, "으로": 1, "부터": 1, "까지": 1, "마다": 1, "보다": 1, "처럼": 1, "같이": 1, "도": 1, "만": 1, "이나": 1, "나": 1, "랑": 1, "이랑": 1, "하고": 1 };
-const MEANING_TAIL_PARTICLES = ["에게서", "으로", "에서", "에게", "까지", "부터", "까지", "마다", "에", "로"];
-/* 단독으로 들리면 뜻이라기보다 말끝인 낱말: 후보가 이 말을 포함한다고 정답 처리하지 않는다 */
-const MEANING_GENERIC = { "하다": 1, "되다": 1, "이다": 1, "아니다": 1, "있다": 1, "없다": 1, "같다": 1, "싶다": 1, "않다": 1 };
+/* 뜻 전체 뒤에 조사·서술격 어미만 덧붙어 들린 경우는 뜻이 그대로인 것으로 본다 (예: “목적” + “이에요”) */
+const MEANING_TAIL_OK = { "이에요": 1, "예요": 1, "입니다": 1, "이야": 1, "이다": 1, "이란": 1, "이라고": 1, "이며": 1, "이고": 1, "은": 1, "는": 1, "이": 1, "가": 1, "을": 1, "를": 1, "의": 1, "에": 1, "에서": 1, "에게": 1, "도": 1, "만": 1, "과": 1, "와": 1, "로": 1, "으로": 1, "요": 1, "등": 1 };
 function meaningNorm(s) {
   return String(s === null || s === undefined ? "" : s).toLowerCase().replace(/[^가-힣a-z0-9]/g, "");
 }
@@ -4050,34 +4049,24 @@ function meaningFinalize(s) {
     .replace(/\s+/g, " ")
     .replace(/^[-–—·,\s]+|[-–—·,\s]+$/g, "").trim();
 }
-/* DATA의 뜻 문자열에서 말로 할 수 있는 한글 뜻 후보를 뽑는다:
-   [동] 복사[복제]하다 / 1. (글·그림 등을) 베끼다 → 복사하다, 복제하다, 복사, 복제, 베끼다 … */
+/* DATA의 뜻 문자열에서 말로 할 수 있는 한글 뜻 후보를 뽑는다.
+   품사 꼬리표([명]·[동]…)·번호(1. 2.)·괄호 안 부가 설명을 풀어, 실제로 적힌 뜻 전체 하나하나를 후보로 삼는다:
+   [동] 복사[복제]하다 / 1. (글·그림 등을) 베끼다 → 복사하다, 복제하다, 베끼다 …
+   말끝을 줄인 어간(“활동적인”의 “활동”, “사랑하다”의 “사랑”, “행복한”의 “행복”, “고정시키다”의 “고정”)은
+   후보로 넣지 않는다. “...을 입다”처럼 자리표시(...·~) 뒤에 남은 조사는 뗀 꼴(“입다”)도 함께 후보로 쓴다. */
 function meaningCandidates(back) {
   const seen = {}, out = [];
   function add(c) {
     const f = meaningFinalize(c);
     if (!f) return;
-    const forms = [f];
     let toks = f.split(" ");
-    while (toks.length >= 2 && MEANING_PARTICLES[toks[0]]) toks = toks.slice(1);
-    if (toks.length !== f.split(" ").length) forms.push(toks.join(" "));
-    for (const base of forms.slice()) {
-      const bt = base.split(" ");
-      const last = bt[bt.length - 1];
-      for (const p of MEANING_TAIL_PARTICLES) {
-        if (last.length - p.length >= 2 && last.slice(-p.length) === p) {
-          forms.push(bt.slice(0, -1).concat(last.slice(0, last.length - p.length)).join(" "));
-          break;
-        }
-      }
-      if (last.length > 2 && (last.slice(-2) === "하다" || last.slice(-2) === "되다")) forms.push(bt.slice(0, -1).concat(last.slice(0, -2)).join(" "));
-      if (last.length > 3 && last.slice(-3) === "시키다") forms.push(bt.slice(0, -1).concat(last.slice(0, -3)).join(" "));
-    }
-    for (const f2 of forms) {
-      const n = meaningNorm(f2);
+    const forms = [toks.join(" ")];
+    while (toks.length >= 2 && MEANING_PARTICLES[toks[0]]) { toks = toks.slice(1); forms.push(toks.join(" ")); }
+    for (const form of forms) {
+      const n = meaningNorm(form);
       if (!n || seen[n]) continue;
       seen[n] = 1;
-      out.push(f2);
+      out.push(form);
     }
   }
   for (const seg of meaningSplitTop(meaningPrep(back))) {
@@ -4086,20 +4075,19 @@ function meaningCandidates(back) {
   if (!out.length) { const f = meaningFinalize(back); if (f) out.push(f); }
   return out;
 }
-/* 들린 말 하나와 후보 뜻 하나를 비교: 정확 일치, 2글자 이상 포함(긴 말 안에 든 경우/말의 일부인 경우), 유사도 80% 이상.
-   1글자 뜻은 정확히 같을 때만 인정한다(오매칭 방지). */
+/* 들린 말 하나와 후보 뜻 하나를 비교한다.
+   - 공백·문장부호·대소문자를 뺀 뜻 전체가 그대로 같으면 정답(정확 일치)
+   - 뜻 전체 뒤에 조사·서술격 어미만 붙어 들린 경우도 인정 (“목적” + “이에요”)
+   - 품사가 다른 앞부분만 말한 것(“활동적인”에 “활동”, “사랑하다”에 “사랑”), 부분 문자열, 비슷한 철자는 정답으로 치지 않는다. */
 function meaningMatchOne(cand, heard) {
   const c = meaningNorm(cand), h = meaningNorm(heard);
   if (!c || !h) return null;
   if (c === h) return { exact: true, score: 1, kind: "exact" };
-  if (c.length < 2 || h.length < 2) return null;
-  if (h.indexOf(c) !== -1) return { exact: false, score: 0.95, kind: "heard-longer" };
-  if (c.indexOf(h) !== -1 && !MEANING_GENERIC[h]) return { exact: false, score: 0.9, kind: "heard-shorter" };
-  const sim = 1 - levenshtein(c, h) / Math.max(c.length, h.length);
-  if (sim >= 0.8) return { exact: false, score: sim, kind: "similar" };
+  if (h.length > c.length && h.indexOf(c) === 0 && MEANING_TAIL_OK[h.slice(c.length)]) return { exact: false, score: 0.95, kind: "tail" };
   return null;
 }
-/* 음성인식 후보(maxAlternatives 5개) 중 어느 것이든 후보 뜻 하나와 맞으면 정답. 가장 잘 맞는 하나를 고른다. */
+/* 음성인식 후보(maxAlternatives 5개) 중 어느 것이든 후보 뜻 하나와 맞으면 정답. 가장 잘 맞는 하나를 고른다.
+   여러 뜻이 적힌 단어는 그중 뜻 하나만 말하거나 써도 정답이지만, 뜻 일부만 잘라 말하면 정답이 아니다. */
 function pickBestMeaning(alts, back) {
   const cands = meaningCandidates(back);
   const list = (alts || []).map(function (a) { return String(a === null || a === undefined ? "" : a).trim(); }).filter(function (a) { return meaningNorm(a) !== ""; });
