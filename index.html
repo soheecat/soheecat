@@ -682,6 +682,16 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .wrong-stat-num.red { color: var(--red); }
 .wrong-stat-num.amber { color: var(--amber); }
 .wrong-stat-label { font-size: 12px; color: var(--quiet); font-weight: 600; line-height: 1.35; }
+/* 오답노트 화면: 누적 오답 요약 두 칸을 버튼으로 (미해결 → 오답 암기, 한 번이라도 틀린 단어 → 오답복습) */
+.wrong-stat-btn {
+  appearance: none; border: 1.5px solid var(--line); cursor: pointer; font-family: inherit; text-align: left; color: var(--text);
+  min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.wrong-stat-btn:active { transform: scale(.97); }
+.wrong-stat-btn .wrong-stat-go { margin-top: 4px; font-size: 11.5px; font-weight: 800; line-height: 1.25; color: var(--accent); }
+.wrong-stat-btn.is-empty { opacity: .78; }
+.wrong-stat-btn.is-empty .wrong-stat-go { color: var(--quiet); }
 .wrong-summary .row-actions { margin-top: 10px; }
 .wrong-summary .btn { flex: 1 1 130px; }
 .block-wrong-tags { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
@@ -3020,11 +3030,25 @@ function everWrongReviewIdFor(setId) {
   return "everwrong_" + setId;
 }
 function openEverWrongReview(setId) { openSet(everWrongReviewIdFor(setId)); }
-/* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개 */
-function wrongSummaryLineHtml(activeCount, everCount) {
+/* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개
+   opts.clickable = true면 두 칸이 버튼이 된다 (오답노트 화면):
+   - 아직 미해결 → startStudy('flash')로 미해결 오답만 암기학습 (미해결 0개면 startStudy가 안내 문구만 보여 준다)
+   - 한 번이라도 틀린 단어 → openSet('everwrong_all')로 오답복습 */
+function wrongSummaryLineHtml(activeCount, everCount, opts) {
+  opts = opts || {};
+  const activeInner = '<div class="wrong-stat-num red">' + activeCount + '</div><div class="wrong-stat-label">아직 미해결</div>';
+  const everInner = '<div class="wrong-stat-num amber">' + everCount + '</div><div class="wrong-stat-label">한 번이라도 틀린 단어</div>';
+  if (!opts.clickable) {
+    return '<div class="wrong-stat-row">' +
+      '<div class="wrong-stat">' + activeInner + '</div>' +
+      '<div class="wrong-stat">' + everInner + '</div>' +
+      '</div>';
+  }
   return '<div class="wrong-stat-row">' +
-    '<div class="wrong-stat"><div class="wrong-stat-num red">' + activeCount + '</div><div class="wrong-stat-label">아직 미해결</div></div>' +
-    '<div class="wrong-stat"><div class="wrong-stat-num amber">' + everCount + '</div><div class="wrong-stat-label">한 번이라도 틀린 단어</div></div>' +
+    '<button type="button" class="wrong-stat wrong-stat-btn' + (activeCount ? '' : ' is-empty') + '" id="wrong-stat-active" onclick="startStudy(\'flash\')" aria-label="아직 미해결 오답 ' + activeCount + '개, ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '">' +
+      activeInner + '<span class="wrong-stat-go">▶ ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '</span></button>' +
+    '<button type="button" class="wrong-stat wrong-stat-btn' + (everCount ? '' : ' is-empty') + '" id="wrong-stat-ever" onclick="openSet(\'everwrong_all\')" aria-label="한 번이라도 틀린 단어 ' + everCount + '개, ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '">' +
+      everInner + '<span class="wrong-stat-go">▶ ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '</span></button>' +
     '</div>';
 }
 function resetWrongScopeHistory() {
@@ -3750,11 +3774,10 @@ function renderWrongView() {
         <p class="quiet small" style="margin:6px 0 0;line-height:1.55">스펠·뜻 말하기·암기학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
       </div>`;
   }
-  const smallCount = 3 + (ENABLE_SPEAKING ? 1 : 0);
   const summary = `
     <div class="card wrong-summary" id="wrong-summary">
       <div class="card-title" style="margin:0 0 10px">오답 현황</div>
-      ${wrongSummaryLineHtml(items.length, everCount)}
+      ${wrongSummaryLineHtml(items.length, everCount, { clickable: true })}
       <div class="row-actions">
         <button class="btn btn-key" onclick="openSet('everwrong_all')">${icon("repeat")} 오답복습 열기</button>
         <button class="btn btn-red" onclick="clearAllWrongHistoryConfirm()">누적 기록 지우기</button>
@@ -3769,16 +3792,6 @@ function renderWrongView() {
       </div>`;
   }
   return top + resumePromptHtml(state.setId) + summary + `
-    <div class="card">
-      <div class="card-title">오답 집중 복습 · 미해결 ${items.length}단어</div>
-      <div class="mode-grid ${smallCount === 3 ? "cols-3" : ""}">
-        ${meaningModeTile()}
-        ${flashModeTile("오답 암기", "카드 뒤집기")}
-        ${ENABLE_QUIZ ? quizModeTile("오답 퀴즈", "4지선다") : wrongReviewTile("wrong_all")}
-        ${spellModeTile("오답 스펠", "철자 입력")}
-        ${ENABLE_SPEAKING ? speakingModeTile("오답 스피킹", "듣고 따라 말하기") : ""}
-      </div>
-    </div>
     <div class="card list-card">
       ${items.map(function (it) {
         return `
