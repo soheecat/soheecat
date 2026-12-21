@@ -3237,9 +3237,13 @@ function startBwTest(a, b) {
     showNote(all ? "전체 구간에 조건에 맞는 누적 오답이 없어요. 냥!" : "이 구간에는 조건에 맞는 누적 오답이 없어요. 냥!");
     return;
   }
+  const prevSetId = state.setId;
   state.setId = bwTestSetId(all ? 0 : a, all ? 0 : b, pref.minWrong, pref.status);
   state.filter = "all";
   startStudy("flash");
+  /* 'n/m번부터 이어서 할까요?' 모달이 뜬 채(아직 홈) 돌아왔으면 setId를 홈답게 되돌린다.
+     모달의 선택은 resumeAskSetId로 처리되므로 모달을 그냥 닫아도 홈 상태가 깨끗하다. */
+  if (state.view !== "flash") state.setId = prevSetId;
 }
 function goBwTab() { state.homeTab = "bwrong"; goHome(); }
 /* ---------- 누적 테스트 링크 공유 (2026-12-21) ----------
