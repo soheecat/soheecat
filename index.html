@@ -413,9 +413,24 @@ label.btn { cursor: pointer; }
   appearance: none; border: none; background: none; cursor: pointer; font-family: inherit; color: inherit; text-align: left;
   flex: 1; min-width: 0; min-height: 44px; padding: 4px 2px; display: flex; flex-direction: column; justify-content: center;
 }
-.word-front { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; line-height: 1.3; }
+.word-front { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; line-height: 1.3; }
+/* 영단어 옆 발음 버튼(2026-12-21): 작은 회색 ▶ 대신 스피커 아이콘이 또렷한 둥근 버튼.
+   영단어와 같은 줄에 붙어 있고, 보이는 크기는 34px이지만 ::after로 누르는 영역을 44px까지 넓힌다. */
+.word-head { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.word-en { overflow-wrap: anywhere; }
+.word-say {
+  appearance: none; position: relative; flex-shrink: 0; cursor: pointer;
+  width: 34px; height: 34px; min-width: 34px; padding: 0; border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-bg); color: var(--accent);
+  border: 1.5px solid var(--line);
+  transition: transform 120ms ease-out, opacity 120ms ease-out;
+}
+.word-say::after { content: ""; position: absolute; inset: -5px; }
+.word-say .glyph { width: 20px; height: 20px; stroke-width: 2.2; }
+.word-say:active { transform: scale(.93); }
+.word-tags { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
 .word-back { display: block; font-size: 13px; color: var(--quiet); margin-top: 1px; line-height: 1.4; }
-.inline-play { width: 13px; height: 13px; color: var(--quiet); opacity: .65; }
 .state-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--faint); margin: 0 4px; }
 .dot-known { background: var(--green); }
 .dot-learning { background: var(--amber); }
@@ -862,6 +877,7 @@ html[data-crisp="1"] .dress-preview,
 html[data-crisp="1"] .reward-card,
 html[data-crisp="1"] .btn,
 html[data-crisp="1"] .icon-btn,
+html[data-crisp="1"] .word-say,
 html[data-crisp="1"] .block-title,
 html[data-crisp="1"] .chip,
 html[data-crisp="1"] .mode-tile,
@@ -1411,6 +1427,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3M8.5 21h7"/></symbol>
   <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></symbol>
+  <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M3.5 9.2h3.8L12.5 5v14l-5.2-4.2H3.5z" fill="currentColor" stroke="none"/><path d="M15.8 9.2a4.2 4.2 0 010 5.6M18.4 6.6a8 8 0 010 10.8"/></symbol>
   <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.4 4 5v13c3-.6 6 0 8 1.5 2-1.5 5-2.1 8-1.5V5c-3-.6-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
   <symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.7 2.7 4.9-5.3"/></symbol>
 </svg>
@@ -3951,6 +3968,12 @@ function spellModeTile(name, sub) {
 function speakingModeTile(name, sub) {
   return `<button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
 }
+/* 단어 목록 한 줄의 영단어 + 바로 옆 발음 버튼(2026-12-21).
+   누르면 speakById로 단어 발음(MP3/TTS)을 듣는다. 버튼은 event.stopPropagation()으로
+   바깥 .word-main의 클릭(단어 영역 아무 곳이나 눌러도 발음)과 겹쳐 두 번 울리지 않게 한다. */
+function wordHeadHtml(w) {
+  return `<span class="word-head"><span class="word-en">${esc(w.front)}</span><button type="button" class="word-say" onclick="event.stopPropagation();speakById('${esc(w.id)}')" aria-label="발음 듣기" title="발음 듣기">${icon("volume")}</button></span>`;
+}
 /* 오답복습 타일: 한 번이라도 틀린 단어만 모아 복습하는 범위를 연다 (기능 플래그로 숨긴 리콜 자리) */
 function wrongReviewTile(scopeId) {
   const n = everWrongCountFor(scopeId);
@@ -4005,15 +4028,16 @@ function renderWrongView() {
       ${items.map(function (it) {
         return `
           <div class="word-row">
-            <button class="word-main" onclick="speakById('${esc(it.word.id)}')" aria-label="발음 듣기">
+            <div class="word-main" onclick="speakById('${esc(it.word.id)}')">
               <span class="word-front">
-                <span>${esc(it.word.front)}</span>
-                ${wrongBadgesHtml(it.setId, it.word.id)}
-                <span class="quiet small">${esc(it.setLabel)}</span>
-                <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
+                ${wordHeadHtml(it.word)}
+                <span class="word-tags">
+                  ${wrongBadgesHtml(it.setId, it.word.id)}
+                  <span class="quiet small">${esc(it.setLabel)}</span>
+                </span>
               </span>
               <span class="word-back">${esc(it.word.back)}</span>
-            </button>
+            </div>
             <button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">해결</button>
           </div>`;
       }).join("")}
@@ -4080,17 +4104,16 @@ function renderWrongSetView() {
       ${items.map(function (w) {
         const sid = w._srcSetId || s.id;
         const activeCount = (typeof w._ac === "number") ? w._ac : getWrongCount(sid, w.id);
+        const tags = wrongBadgesHtml(sid, w.id) + (w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : "");
         return `
           <div class="word-row">
-            <button class="word-main" onclick="speakById('${esc(w.id)}')" aria-label="발음 듣기">
+            <div class="word-main" onclick="speakById('${esc(w.id)}')">
               <span class="word-front">
-                <span>${esc(w.front)}</span>
-                ${wrongBadgesHtml(sid, w.id)}
-                ${w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : ""}
-                <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
+                ${wordHeadHtml(w)}
+                ${tags ? `<span class="word-tags">${tags}</span>` : ""}
               </span>
               <span class="word-back">${esc(w.back)}</span>
-            </button>
+            </div>
             ${activeCount > 0 ? `<button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">해결</button>` : `<span class="tag tag-green solved-tag">해결됨</span>`}
           </div>`;
       }).join("")}
@@ -4195,18 +4218,17 @@ function renderSetDetail() {
         const sid = w._srcSetId || s.id;
         const prog = getWordProg(sid, w.id);
         const starred = getWordStar(sid, w.id);
+        const tags = wrongBadgesHtml(sid, w.id) + (w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : "");
         return `
           <div class="word-row">
             <span class="state-dot dot-${prog}" aria-hidden="true"></span>
-            <button class="word-main" onclick="speakById('${esc(w.id)}')" aria-label="발음 듣기">
+            <div class="word-main" onclick="speakById('${esc(w.id)}')">
               <span class="word-front">
-                <span>${esc(w.front)}</span>
-                ${wrongBadgesHtml(sid, w.id)}
-                ${w._srcLabel ? `<span class="quiet small">${esc(w._srcLabel)}</span>` : ""}
-                <svg class="glyph inline-play" aria-hidden="true"><use href="#ic-play"></use></svg>
+                ${wordHeadHtml(w)}
+                ${tags ? `<span class="word-tags">${tags}</span>` : ""}
               </span>
               <span class="word-back">${esc(w.back)}</span>
-            </button>
+            </div>
             <button class="icon-btn plain ${starred ? "star-on" : ""}" onclick="onToggleStar('${esc(sid)}','${esc(w.id)}')" aria-label="중요 표시">${icon("star")}</button>
             ${canEdit ? `<button class="icon-btn plain" onclick="openEditWordModal('${esc(w.id)}')" aria-label="수정">${icon("pencil")}</button>` : ""}
           </div>`;
