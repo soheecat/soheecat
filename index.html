@@ -251,6 +251,8 @@ label.btn { cursor: pointer; }
   .page-title { font-size: clamp(16px, 4.5vw, 22px); }
   .topbar-actions .backup-label { display: none; }
   .topbar-actions .backup-btn { padding: 0; width: 44px; }
+  .topbar-actions .history-label { display: none; }
+  .topbar-actions .history-top-btn { padding: 0; width: 44px; }
 }
 
 .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; min-width: 0; scrollbar-width: none; }
@@ -507,6 +509,52 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .block-wrong-title { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; }
 .block-wrong-sub { font-size: 12px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
 .block-wrong.zero .paw-mark { color: var(--faint); opacity: .55; }
+
+/* ---------- 누적 테스트 설정(문항 수 · 오답:정답 비율) · 테스트 기록 (2026-12-21) ---------- */
+.test-config { padding: 16px 16px 14px; }
+.test-config-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.test-config-group { margin-top: 10px; }
+.test-config-label { margin: 0 2px 6px; font-size: 12.5px; font-weight: 800; color: var(--quiet); }
+.test-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.test-chips .chip { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 13px; }
+.chip:disabled { opacity: .42; cursor: default; }
+.test-preview { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--accent-bg); }
+.test-preview-main { font-size: 14px; font-weight: 800; line-height: 1.45; color: var(--accent); }
+.test-preview-sub { margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+.history-btn { min-height: 52px; margin-top: 8px; }
+.history-mark { width: 24px; height: 24px; flex-shrink: 0; color: var(--accent); }
+.history-stat-row { display: flex; gap: 8px; }
+.history-stat { flex: 1; min-width: 0; background: var(--fill); border-radius: 14px; padding: 10px 8px; }
+.history-stat-num { font-family: Jua, Pretendard, sans-serif; font-size: 23px; line-height: 1.1; }
+.history-stat-num span { font-size: 12px; margin-left: 2px; }
+.history-stat-num.amber { color: var(--amber); }
+.history-stat-label { margin-top: 2px; font-size: 11.5px; font-weight: 600; line-height: 1.35; color: var(--quiet); }
+.history-item { padding: 14px 16px; }
+.history-item-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.history-item-main { flex: 1; min-width: 0; }
+.history-item-range { font-size: 15px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.history-item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; }
+.history-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--quiet); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.history-item-time { margin-top: 5px; font-size: 12px; color: var(--quiet); }
+.history-rate { flex-shrink: 0; text-align: right; }
+.history-rate-num { font-size: 15px; font-weight: 800; line-height: 1.25; white-space: nowrap; }
+.history-rate-pct { font-family: Jua, Pretendard, sans-serif; font-size: 19px; line-height: 1.15; color: var(--accent); white-space: nowrap; }
+.history-wrongs { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.history-wrongs-label { display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: var(--quiet); }
+.history-wrong-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.history-wrong-tag { white-space: normal; word-break: break-word; text-align: left; }
+.history-allright { margin-top: 10px; }
+.history-item-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.history-item-actions .btn { flex: 1 1 130px; min-height: 44px; }
+.done-test-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 14px; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--quiet); }
+.done-test-note .glyph { width: 18px; height: 18px; color: var(--accent); }
+.done-test-note .btn { min-height: 44px; }
+@media (max-width: 380px) {
+  .history-stat-num { font-size: 21px; }
+  .history-stat-label { font-size: 11px; }
+  .history-summary .row-actions .btn { padding: 0 10px; font-size: 13px; }
+  .history-item-actions .btn { flex: 1 1 100%; }
+}
 
 /* 스피킹: 원어민 발음 듣고 따라 말하기 */
 .speak-card { text-align: center; padding: 22px 18px; }
@@ -906,7 +954,9 @@ html[data-crisp="1"] .cat-bubble,
 html[data-crisp="1"] .catroom-scene,
 html[data-crisp="1"] .catroom-note,
 html[data-crisp="1"] .catroom-bubble,
-html[data-crisp="1"] .reward-bg-note {
+html[data-crisp="1"] .reward-bg-note,
+html[data-crisp="1"] .test-preview,
+html[data-crisp="1"] .history-stat {
   border: 2px solid var(--line-crisp);
 }
 html[data-crisp="1"] .catroom-bubble::after { border-right-color: var(--line-crisp); border-bottom-color: var(--line-crisp); }
@@ -917,6 +967,7 @@ html[data-crisp="1"] .word-row:last-child { border-bottom: none; }
 html[data-crisp="1"] .flash-example,
 html[data-crisp="1"] .meaning-full { border-top: 2px dashed var(--line-crisp); }
 html[data-crisp="1"] .pick-bar { border-top: 2px solid var(--line-crisp); }
+html[data-crisp="1"] .history-wrongs { border-top: 2px dashed var(--line-crisp); }
 html[data-crisp="1"] .hero-label,
 html[data-crisp="1"] .hero-sub,
 html[data-crisp="1"] .hero-num span,
@@ -2858,6 +2909,455 @@ function setStats(setId, words) {
   return { total: total, known: known, wrong: wrong, starred: starred, everWrong: everWrong, pct: pct };
 }
 
+/* ---------- 누적 테스트 설정 · 결과 기록 (2026-12-21) ----------
+   pick_* (DAY 골라서 테스트) · block_* (4일 구간) 누적 테스트에서 문항 수와 오답:정답 비율을 골라 출제하고,
+   마친 테스트 결과(범위·모드·맞힘/전체·틀린 단어·설정)를 cc_test_history에 남긴다.
+   cc_test_pref = 마지막에 고른 설정 { count, ratio } · cc_test_history = [ { id, setId, rangeLabel, mode, total, correct, wrongCount, wrongWords, config, ts } ]
+   둘 다 cc_ 접두사라 JSON 백업·복원에 자동으로 포함된다. */
+const TEST_PREF_KEY = "cc_test_pref";
+const TEST_HISTORY_KEY = "cc_test_history";
+const TEST_COUNTS = [0, 10, 20, 30, 50];   /* 0 = 전체 */
+const TEST_RATIOS = [
+  { key: "random", label: "랜덤 (비율 무관)", pct: null },
+  { key: "70", label: "오답 70 : 정답 30", pct: 0.7 },
+  { key: "50", label: "오답 50 : 정답 50", pct: 0.5 },
+  { key: "30", label: "오답 30 : 정답 70", pct: 0.3 },
+  { key: "100", label: "오답 100%", pct: 1 }
+];
+function isTestSetId(setId) {
+  return typeof setId === "string" && (setId.indexOf("pick_") === 0 || setId.indexOf("block_") === 0);
+}
+function normalizeTestCount(n) {
+  n = Number(n);
+  return TEST_COUNTS.indexOf(n) !== -1 ? n : 0;
+}
+function normalizeTestRatio(r) {
+  return TEST_RATIOS.some(function (x) { return x.key === String(r); }) ? String(r) : "random";
+}
+function normalizeTestConfig(c) {
+  if (!c || typeof c !== "object") return { count: 0, ratio: "random" };
+  return { count: normalizeTestCount(c.count), ratio: normalizeTestRatio(c.ratio) };
+}
+let testPrefCache = null;
+function loadTestPref() {
+  if (testPrefCache) return testPrefCache;
+  let c = null;
+  try { c = JSON.parse(Store.getItem(TEST_PREF_KEY) || "null"); } catch (e) { c = null; }
+  testPrefCache = normalizeTestConfig(c);
+  return testPrefCache;
+}
+function saveTestPref(cfg) {
+  testPrefCache = normalizeTestConfig(cfg);
+  Store.setItem(TEST_PREF_KEY, JSON.stringify(testPrefCache));
+  return testPrefCache;
+}
+function resetTestCaches() { testPrefCache = null; }
+function getTestConfig() { return Object.assign({}, loadTestPref()); }
+function setTestCount(n) {
+  const cfg = getTestConfig();
+  cfg.count = normalizeTestCount(n);
+  saveTestPref(cfg);
+  render();
+}
+function setTestRatio(key) {
+  const cfg = getTestConfig();
+  cfg.ratio = normalizeTestRatio(key);
+  saveTestPref(cfg);
+  render();
+}
+function testRatioOf(key) {
+  const k = normalizeTestRatio(key);
+  return TEST_RATIOS.find(function (x) { return x.key === k; }) || TEST_RATIOS[0];
+}
+function testRatioLabel(key) {
+  const r = testRatioOf(key);
+  return r.key === "random" ? "랜덤 비율" : r.label.replace(/\s+/g, "");
+}
+function testCountLabel(count) {
+  const n = normalizeTestCount(count);
+  return n > 0 ? n + "문항" : "전체 문항";
+}
+function testConfigBadge(cfg) {
+  const c = normalizeTestConfig(cfg);
+  return testCountLabel(c.count) + " · " + testRatioLabel(c.ratio);
+}
+/* 범위 이름: block_1_4 → "DAY 01 – 04" · pick_1_2_4 → "DAY 01, 02, 04 (3일)" */
+function testRangeLabel(setId) {
+  if (typeof setId !== "string") return "";
+  if (setId.indexOf("block_") === 0) {
+    const p = setId.split("_").map(Number);
+    if (p.length >= 3 && p[1] >= 1 && p[2] >= p[1]) return "DAY " + pad2(p[1]) + " – " + pad2(p[2]);
+    return "";
+  }
+  if (setId.indexOf("pick_") === 0) {
+    const nums = setId.slice(5).split("_").map(Number).filter(function (n) { return n >= 1 && n <= 50; }).sort(function (a, b) { return a - b; });
+    if (!nums.length) return "";
+    return "DAY " + nums.map(function (n) { return pad2(n); }).join(", ") + " (" + nums.length + "일)";
+  }
+  return "";
+}
+/* 선택한 DAY들의 단어를 오답풀(미해결 오답이거나 한 번이라도 틀린 단어)과 정답풀(나머지)로 나눈다 */
+function testWordSetId(w, fallback) { return (w && w._srcSetId) ? w._srcSetId : fallback; }
+function testPoolPartition(pool, fallbackSetId) {
+  const wrong = [], known = [];
+  for (const w of (pool || [])) {
+    const sid = testWordSetId(w, fallbackSetId);
+    if (sid && getWrongHistory(sid, w.id).everWrong) wrong.push(w);
+    else known.push(w);
+  }
+  return { wrong: wrong, known: known };
+}
+/* 설정대로 뽑았을 때의 문항 수 분배(미리보기와 실제 출제가 같은 계산을 쓴다).
+   비율이 정해졌으면 오답 wantWrong · 정답 wantKnown을 뽑고, 한 풀이 모자라면 모자란 만큼 다른 풀에서 채운다. */
+function testSamplePlan(pool, cfg, fallbackSetId) {
+  cfg = normalizeTestConfig(cfg);
+  const parts = testPoolPartition(pool, fallbackSetId);
+  const total = (pool || []).length;
+  const target = cfg.count > 0 ? Math.min(cfg.count, total) : total;
+  const ratio = testRatioOf(cfg.ratio);
+  if (ratio.pct === null) {
+    return { total: total, target: target, split: false, wrongAvailable: parts.wrong.length, knownAvailable: parts.known.length,
+             wantWrong: 0, wantKnown: 0, takeWrong: 0, takeKnown: 0, fillFrom: "" };
+  }
+  const wantWrong = Math.round(target * ratio.pct);
+  const wantKnown = target - wantWrong;
+  let takeWrong = Math.min(wantWrong, parts.wrong.length);
+  let takeKnown = Math.min(wantKnown, parts.known.length);
+  let remain = target - takeWrong - takeKnown;
+  let fillFrom = "";
+  if (remain > 0) {
+    const addKnown = Math.min(remain, parts.known.length - takeKnown);
+    if (addKnown > 0) { takeKnown += addKnown; remain -= addKnown; }
+    const addWrong = Math.min(remain, parts.wrong.length - takeWrong);
+    if (addWrong > 0) { takeWrong += addWrong; remain -= addWrong; }
+    if (takeWrong < wantWrong) fillFrom = "known";
+    else if (takeKnown < wantKnown) fillFrom = "wrong";
+  }
+  return { total: total, target: target, split: true, wrongAvailable: parts.wrong.length, knownAvailable: parts.known.length,
+           wantWrong: wantWrong, wantKnown: wantKnown, takeWrong: takeWrong, takeKnown: takeKnown, fillFrom: fillFrom };
+}
+function testPreviewLines(pool, cfg, fallbackSetId) {
+  const total = (pool || []).length;
+  const c = normalizeTestConfig(cfg);
+  if (!total) return { main: "고른 DAY에 단어가 없어요", sub: "DAY를 고르면 낼 수 있는 문항 수와 비율을 미리 보여 드려요." };
+  const plan = testSamplePlan(pool, c, fallbackSetId);
+  if (!plan.split) {
+    const main = "총 " + plan.target + "문항 · 랜덤 출제";
+    const sub = "오답 후보 " + plan.wrongAvailable + "개 · 정답 후보 " + plan.knownAvailable + "개" + (plan.target < plan.total ? " (전체 " + plan.total + "단어 중 랜덤)" : "");
+    return { main: main, sub: sub };
+  }
+  const main = "총 " + plan.target + "문항 · 오답 최대 " + plan.wantWrong + " + 정답 " + plan.wantKnown;
+  let sub = "오답 후보 " + plan.wrongAvailable + "개 · 정답 후보 " + plan.knownAvailable + "개";
+  if (plan.fillFrom === "known") sub = "오답 후보가 " + plan.wrongAvailable + "개뿐이라 실제로는 오답 " + plan.takeWrong + " + 정답 " + plan.takeKnown + "문항이에요";
+  else if (plan.fillFrom === "wrong") sub = "정답 후보가 " + plan.knownAvailable + "개뿐이라 실제로는 오답 " + plan.takeWrong + " + 정답 " + plan.takeKnown + "문항이에요";
+  return { main: main, sub: sub };
+}
+/* 오답풀은 지금 미해결인 단어 → 해결한 누적 오답 순, 정답풀은 외운(known) 단어 → 나머지 순으로 앞세운 뒤 각각 섞는다 */
+function orderTestWrongPool(list, fallbackSetId) {
+  const active = [], resolved = [];
+  for (const w of list) {
+    const sid = testWordSetId(w, fallbackSetId);
+    if (getWrongHistory(sid, w.id).activeCount > 0) active.push(w); else resolved.push(w);
+  }
+  return shuffle(active).concat(shuffle(resolved));
+}
+function orderTestKnownPool(list, fallbackSetId) {
+  const knownProg = [], rest = [];
+  for (const w of list) {
+    const sid = testWordSetId(w, fallbackSetId);
+    if (getWordProg(sid, w.id) === "known") knownProg.push(w); else rest.push(w);
+  }
+  return shuffle(knownProg).concat(shuffle(rest));
+}
+/* 지금 설정으로 낼 테스트 덱. 샘플링이 필요 없으면(전체 + 랜덤) null을 돌려준다(기존 출제 순서 그대로). */
+function buildTestDeck(pool, cfg, fallbackSetId) {
+  const c = normalizeTestConfig(cfg);
+  const plan = testSamplePlan(pool, c, fallbackSetId);
+  if (!plan.split && plan.target >= plan.total) return null;
+  if (!plan.split) return shuffle(pool).slice(0, plan.target);
+  const parts = testPoolPartition(pool, fallbackSetId);
+  const pickedWrong = orderTestWrongPool(parts.wrong, fallbackSetId).slice(0, plan.takeWrong);
+  const pickedKnown = orderTestKnownPool(parts.known, fallbackSetId).slice(0, plan.takeKnown);
+  return shuffle(pickedWrong.concat(pickedKnown));
+}
+/* 테스트 기록 항목 하나를 검사·정리한다 */
+function normalizeTestRecord(o) {
+  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+  if (typeof o.setId !== "string" || !isTestSetId(o.setId)) return null;
+  const mode = String(o.mode || "");
+  if (!RESUME_MODES[mode]) return null;
+  const total = Math.max(1, Math.floor(Number(o.total) || 0));
+  const wrongWords = [];
+  if (Array.isArray(o.wrongWords)) {
+    for (const x of o.wrongWords) if (typeof x === "string" && x && wrongWords.indexOf(x) === -1) wrongWords.push(x);
+  }
+  const wrongCount = Math.min(total, wrongWords.length || Math.max(0, Math.floor(Number(o.wrongCount) || 0)));
+  const corrN = Number(o.correct);
+  const correct = isFinite(corrN) && o.correct !== null && o.correct !== undefined ? Math.max(0, Math.min(total, Math.floor(corrN))) : Math.max(0, total - wrongCount);
+  const ts = Math.max(0, Number(o.ts) || 0);
+  return {
+    id: (typeof o.id === "string" && o.id) ? o.id : ("t_" + ts.toString(36) + "_" + Math.random().toString(36).slice(2, 6)),
+    setId: o.setId,
+    rangeLabel: (typeof o.rangeLabel === "string" && o.rangeLabel) ? o.rangeLabel : testRangeLabel(o.setId),
+    mode: mode,
+    total: total,
+    correct: correct,
+    wrongCount: wrongCount,
+    wrongWords: wrongWords,
+    config: normalizeTestConfig(o.config),
+    ts: ts
+  };
+}
+function loadTestHistory() {
+  let arr = [];
+  try {
+    const raw = Store.getItem(TEST_HISTORY_KEY);
+    if (raw) { const p = JSON.parse(raw); if (Array.isArray(p)) arr = p; }
+  } catch (e) { arr = []; }
+  const out = [], seen = {};
+  for (const item of arr) {
+    const r = normalizeTestRecord(item);
+    if (!r || seen[r.id]) continue;
+    seen[r.id] = 1; out.push({ r: r, i: out.length });
+  }
+  /* 최신(ts 큰) 순. ts가 같으면 저장된 순서(방금 넣은 것이 앞)를 지킨다 */
+  out.sort(function (a, b) { return (b.r.ts - a.r.ts) || (a.i - b.i); });
+  return out.map(function (x) { return x.r; });
+}
+function saveTestHistory(list) {
+  const clean = [];
+  for (const item of (list || [])) { const r = normalizeTestRecord(item); if (r) clean.push(r); }
+  if (!clean.length) { try { Store.removeItem(TEST_HISTORY_KEY); } catch (e) {} return; }
+  Store.setItem(TEST_HISTORY_KEY, JSON.stringify(clean));
+}
+function addTestRecord(rec) {
+  const r = normalizeTestRecord(rec);
+  if (!r) return null;
+  const list = loadTestHistory();
+  list.unshift(r);
+  saveTestHistory(list);
+  return r;
+}
+function getTestRecordById(id) {
+  const list = loadTestHistory();
+  for (const r of list) if (r.id === id) return r;
+  return null;
+}
+function deleteTestRecord(id) {
+  const list = loadTestHistory().filter(function (r) { return r.id !== id; });
+  saveTestHistory(list);
+  render();
+}
+function clearTestHistory() { try { Store.removeItem(TEST_HISTORY_KEY); } catch (e) {} }
+function clearTestHistoryConfirm() {
+  const n = loadTestHistory().length;
+  if (!n) return;
+  showModal(
+    '<h3>테스트 기록을 모두 지울까요?</h3>' +
+    '<p class="backup-note">저장된 테스트 기록 ' + n + '개를 모두 지워요. 학습 진도와 오답 기록은 그대로 남아요.</p>' +
+    '<div class="row-actions">' +
+      '<button class="btn" onclick="closeModal()">취소</button>' +
+      '<button class="btn btn-red" style="flex:1" onclick="clearTestHistory();closeModal();render()">지우기</button>' +
+    '</div>'
+  );
+}
+function formatTestTs(ts) {
+  const d = new Date(Number(ts) || 0);
+  return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+}
+function testPctOf(r) { return (r && r.total) ? Math.round((r.correct / r.total) * 100) : 0; }
+function testHistoryStats(list) {
+  const n = list.length;
+  let sum = 0;
+  for (const r of list) sum += testPctOf(r);
+  return { n: n, recent: n ? testPctOf(list[0]) : 0, avg: n ? Math.round(sum / n) : 0 };
+}
+/* 이번 학습에서 틀린 단어 id를 한 번만 모아 둔다 */
+function noteRunWrong(w) {
+  if (!w || !w.id) return;
+  if (!Array.isArray(state.runWrongIds)) state.runWrongIds = [];
+  if (state.runWrongIds.indexOf(w.id) === -1) state.runWrongIds.push(w.id);
+}
+/* 누적 테스트(pick_* · block_*)를 끝까지 마치면 완료 화면에 처음 들어갈 때 한 번 기록한다 */
+function recordCompletedTest(tok) {
+  if (!tok || !isTestSetId(state.setId)) return null;
+  const total = state.deck ? state.deck.length : 0;
+  if (!total || state.idx < total) return null;
+  const wrongWords = [];
+  for (const id of (state.runWrongIds || [])) if (typeof id === "string" && id && wrongWords.indexOf(id) === -1) wrongWords.push(id);
+  const rec = {
+    id: "t_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7),
+    setId: state.setId,
+    rangeLabel: testRangeLabel(state.setId),
+    mode: state.view,
+    total: total,
+    correct: Math.max(0, total - wrongWords.length),
+    wrongCount: wrongWords.length,
+    wrongWords: wrongWords,
+    config: normalizeTestConfig(state.runTestConfig || getTestConfig()),
+    ts: Date.now()
+  };
+  const saved = addTestRecord(rec);
+  state.lastTestRecordId = saved ? saved.id : null;
+  return saved;
+}
+/* 기록에 저장된 틀린 단어(id)를 지금 범위의 단어로 되살린다 */
+function testRecordWrongItems(rec) {
+  const out = [];
+  if (!rec || !Array.isArray(rec.wrongWords) || !rec.wrongWords.length) return out;
+  const byId = {};
+  const base = rec.setId ? resolveSet(rec.setId) : null;
+  if (base) for (const w of base.words) byId[w.id] = w;
+  for (const id of rec.wrongWords) {
+    const w = byId[id] || WORD_BY_ID.get(id);
+    if (w) out.push({ id: id, front: w.front, word: w });
+  }
+  return out;
+}
+function startHistoryWrongStudy(recId) {
+  const rec = getTestRecordById(recId);
+  if (!rec || !rec.wrongWords.length) return;
+  const sid = "thistory_" + rec.id;
+  const s = resolveSet(sid);
+  if (!s || !s.words.length) { showNote("이 기록의 틀린 단어를 지금 단어장에서 찾을 수 없어요. 냥"); return; }
+  closeModal();
+  state.setId = sid;
+  state.filter = "all";
+  startStudy("flash", null, { noPrompt: true, fromBeginning: true });
+}
+/* ---------- 그리기: 테스트 설정 카드 · 테스트 기록 ---------- */
+function testCountActive(n, total) {
+  const cfg = getTestConfig();
+  if (total <= 0) return cfg.count === n;
+  if (cfg.count === n) return n === 0 || total >= n;
+  return n === 0 && cfg.count > total;   /* 고른 범위보다 큰 문항 수는 전체로 동작 */
+}
+function testCountDisabled(n, total) { return n > 0 && total > 0 && total < n; }
+function testCountChipHtml(n, total) {
+  const active = testCountActive(n, total);
+  const disabled = testCountDisabled(n, total);
+  const label = n === 0 ? "전체" : String(n);
+  const title = disabled ? ("이 범위에는 단어가 " + total + "개라 " + n + "문항을 낼 수 없어요") : (n === 0 ? "범위의 모든 단어" : n + "문항");
+  return '<button type="button" class="chip test-chip count-chip' + (active ? " active" : "") + '" data-test-count="' + n + '" aria-pressed="' + active + '"' + (disabled ? ' disabled aria-disabled="true"' : "") + ' title="' + esc(title) + '" onclick="setTestCount(' + n + ')">' + label + '</button>';
+}
+function testRatioChipHtml(r) {
+  const on = getTestConfig().ratio === r.key;
+  return '<button type="button" class="chip test-chip ratio-chip' + (on ? " active" : "") + '" data-test-ratio="' + esc(r.key) + '" aria-pressed="' + on + '" onclick="setTestRatio(\'' + esc(r.key) + '\')">' + esc(r.label) + '</button>';
+}
+function testConfigCardHtml(pool, opts) {
+  opts = opts || {};
+  const total = (pool || []).length;
+  const cfg = getTestConfig();
+  const lines = testPreviewLines(pool, cfg);
+  const histN = loadTestHistory().length;
+  return `<div class="card test-config" id="test-config">
+    <div class="test-config-head">
+      <div class="card-title" style="margin:0">테스트 설정</div>
+      ${opts.hideHistoryLink ? "" : `<button type="button" class="btn btn-soft btn-sm test-history-link" onclick="openTestHistory()" aria-label="테스트 기록 보기">${icon("check-circle")} 기록${histN ? " " + histN : ""}</button>`}
+    </div>
+    <div class="test-config-group">
+      <div class="test-config-label" id="test-count-label">문항 수${total > 0 ? " · 전체 " + total + "단어" : ""}</div>
+      <div class="test-chips" role="group" aria-labelledby="test-count-label">
+        ${TEST_COUNTS.map(function (n) { return testCountChipHtml(n, total); }).join("")}
+      </div>
+    </div>
+    <div class="test-config-group">
+      <div class="test-config-label" id="test-ratio-label">오답 : 정답 비율</div>
+      <div class="test-chips" role="group" aria-labelledby="test-ratio-label">
+        ${TEST_RATIOS.map(testRatioChipHtml).join("")}
+      </div>
+    </div>
+    <div class="test-preview" id="test-preview" aria-live="polite">
+      <div class="test-preview-main">${esc(lines.main)}</div>
+      <div class="test-preview-sub">${esc(lines.sub)}</div>
+    </div>
+  </div>`;
+}
+function historyEntryHtml() {
+  const st = testHistoryStats(loadTestHistory());
+  const sub = st.n ? ("지금까지 " + st.n + "번 · 최근 정답률 " + st.recent + "% · 평균 " + st.avg + "%") : "누적 테스트를 마치면 결과가 여기에 쌓여요";
+  return `<button class="pick-btn history-btn" id="home-test-history-btn" onclick="openTestHistory()" aria-label="테스트 기록 보기">
+    ${icon("check-circle", "history-mark")}
+    <span class="pick-text">
+      <span class="pick-label">테스트 기록</span>
+      <span class="pick-sub">${esc(sub)}</span>
+    </span>
+    ${icon("chevron-right", "quiet")}
+  </button>`;
+}
+function testHistoryItemHtml(r) {
+  const pct = testPctOf(r);
+  const wrongs = testRecordWrongItems(r);
+  const tags = wrongs.map(function (x) { return `<span class="tag tag-red history-wrong-tag">${esc(x.front)}</span>`; }).join("");
+  return `<div class="card history-item" data-rec-id="${esc(r.id)}">
+    <div class="history-item-head">
+      <div class="history-item-main">
+        <div class="history-item-range">${esc(r.rangeLabel)}</div>
+        <div class="history-item-meta">
+          <span class="tag history-badge history-mode">${esc(resumeModeLabel(r.mode))}</span>
+          <span class="tag history-badge history-config">${esc(testConfigBadge(r.config))}</span>
+        </div>
+      </div>
+      <div class="history-rate">
+        <div class="history-rate-num">${r.correct}/${r.total}</div>
+        <div class="history-rate-pct">${pct}%</div>
+      </div>
+    </div>
+    <div class="history-item-time">${esc(formatTestTs(r.ts))}</div>
+    ${wrongs.length ? `<div class="history-wrongs"><span class="history-wrongs-label">틀린 단어 ${wrongs.length}개</span><div class="history-wrong-tags">${tags}</div></div>` : `<div class="history-allright"><span class="tag tag-green">틀린 단어 없음 · 만점!</span></div>`}
+    <div class="history-item-actions">
+      ${wrongs.length ? `<button type="button" class="btn btn-key btn-sm history-retry" onclick="startHistoryWrongStudy('${esc(r.id)}')">${icon("repeat")} 틀린 단어 다시 풀기</button>` : ""}
+      <button type="button" class="btn btn-soft btn-sm history-del" onclick="deleteTestRecord('${esc(r.id)}')" aria-label="이 테스트 기록 삭제">${icon("trash")} 삭제</button>
+    </div>
+  </div>`;
+}
+function renderTestHistory() {
+  const list = loadTestHistory();
+  const st = testHistoryStats(list);
+  const top = `
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" onclick="goHome()" aria-label="뒤로">${icon("chevron-left")}</button>
+        <h1 class="page-title display">테스트 기록</h1>
+      </div>
+      <div class="topbar-actions">${sfxMuteBtnHtml()}</div>
+    </div>`;
+  if (!list.length) {
+    return top + `
+      <div class="done-card" id="history-empty">
+        <div class="done-cat" aria-hidden="true">${catSvg("happy")}</div>
+        <div class="cat-bubble">아직 테스트 기록이 없어요, 냥</div>
+        <div class="done-title">첫 누적 테스트를 해 볼까요?</div>
+        <p class="quiet small" style="margin:6px 0 16px;line-height:1.55">DAY 골라서 누적 테스트를 마치면 범위·문항 수·맞힘·틀린 단어가 여기에 차곡차곡 쌓여요.</p>
+        <button class="btn btn-key" onclick="openPicker()">${icon("play")} DAY 골라서 누적 테스트</button>
+      </div>`;
+  }
+  return top + `
+    <div class="card wrong-summary history-summary" id="history-summary">
+      <div class="card-title" style="margin:0 0 10px">테스트 기록 요약</div>
+      <div class="history-stat-row">
+        <div class="history-stat"><div class="history-stat-num">${st.n}<span>회</span></div><div class="history-stat-label">총 테스트 횟수</div></div>
+        <div class="history-stat"><div class="history-stat-num amber">${st.recent}%</div><div class="history-stat-label">최근 정답률</div></div>
+        <div class="history-stat"><div class="history-stat-num">${st.avg}%</div><div class="history-stat-label">평균 정답률</div></div>
+      </div>
+      <div class="row-actions">
+        <button class="btn btn-key" onclick="openPicker()">${icon("play")} 새 누적 테스트</button>
+        <button class="btn btn-red" onclick="clearTestHistoryConfirm()">${icon("trash")} 전체 기록 지우기</button>
+      </div>
+    </div>
+    <div class="history-list" id="history-list">
+      ${list.map(testHistoryItemHtml).join("")}
+    </div>`;
+}
+function openTestHistory() {
+  closeModal();
+  stopSpeak();
+  state.setId = null;
+  state.view = "history";
+  render();
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+
 /* ---------- 발음 ---------- */
 let curAudio = null;
 let stopTimer = null;
@@ -3185,7 +3685,7 @@ function stopSfxNow() {
 
 /* ---------- 화면 상태 ---------- */
 let state = {
-  view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker | catroom
+  view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker | catroom | history
   homeTab: "voca",   // voca | custom
   setId: null,
   filter: "all",     // all | unmastered | wrong | starred
@@ -3222,6 +3722,9 @@ let state = {
   pickDays: new Set(),
   runCorrect: 0,     // 이번 학습에서 맞힌 수 (cc_resume 저장·복원)
   runWrong: 0,       // 이번 학습에서 틀린 수
+  runWrongIds: [],   // 이번 학습에서 틀린 단어 id 목록 (테스트 기록의 wrongWords·resume 저장)
+  runTestConfig: null, // 이번 누적 테스트에 쓴 문항 수·비율 설정 { count, ratio }
+  lastTestRecordId: null, // 이 완료 화면에서 저장한 테스트 기록 id
   resumeAskMode: null,
   resumeAskFilter: null,
   resumeAskSetId: null,
@@ -3321,6 +3824,17 @@ function resolveSet(setId) {
     const n = parseInt(setId.slice(4), 10);
     return { id: setId, dayNum: n, title: "능률보카 DAY " + pad2(n), words: getDayWords(n) };
   }
+  if (setId && setId.indexOf("thistory_") === 0) {
+    /* 테스트 기록의 '틀린 단어 다시 풀기': 그 기록의 틀린 단어만 모은 임시 범위 */
+    const rec = getTestRecordById(setId.slice(9));
+    if (!rec) return null;
+    const base = resolveSet(rec.setId);
+    const byId = {};
+    if (base) for (const w of base.words) byId[w.id] = w;
+    const words = [];
+    for (const id of (rec.wrongWords || [])) if (byId[id]) words.push(byId[id]);
+    return { id: setId, title: "틀린 단어 다시 풀기 · " + rec.rangeLabel, isWrongMode: true, isHistoryWrong: true, words: words };
+  }
   const c = getCustomSets().find(function (s) { return s.id === setId; });
   return c ? Object.assign({}, c, { isCustom: true, words: c.words || [] }) : null;
 }
@@ -3356,7 +3870,9 @@ function startEverWrongFlash() {
    오답노트에서 바로 시작한 전체 오답복습(everwrong_all)은 중간 화면 없이 오답노트(wrong_all)로 돌아간다 (2026-12-21). */
 function studyBackSetId(s) {
   const id = s ? s.id : "day_01";
-  return id === "everwrong_all" ? "wrong_all" : id;
+  if (id === "everwrong_all") return "wrong_all";
+  if (s && s.isHistoryWrong) return "history";
+  return id;
 }
 /* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개
    opts.clickable = true면 두 칸이 버튼이 된다 (오답노트 화면):
@@ -3455,6 +3971,12 @@ function normalizeResumeSession(o) {
     correct: correct,
     wrong: wrong,
     filter: (typeof o.filter === "string" && o.filter) ? o.filter : "all",
+    wrongIds: (function () {
+      const arr = [];
+      if (Array.isArray(o.wrongIds)) for (const x of o.wrongIds) if (typeof x === "string" && x && arr.indexOf(x) === -1) arr.push(x);
+      return arr;
+    })(),
+    testConfig: (isTestSetId(o.setId) && o.testConfig) ? normalizeTestConfig(o.testConfig) : null,
     order: Number(o.order) || 0,
     updatedAt: Number(o.updatedAt) || 0
   };
@@ -3613,6 +4135,8 @@ function saveResumeProgress(idxOverride) {
     correct: correct,
     wrong: wrong,
     filter: state.filter || "all",
+    wrongIds: (state.runWrongIds || []).slice(),
+    testConfig: state.runTestConfig ? normalizeTestConfig(state.runTestConfig) : null,
     order: order + 1,
     updatedAt: Date.now()
   };
@@ -3653,6 +4177,7 @@ function resumePromptHtml(setId) {
 }
 function openSet(setId) {
   stopSpeak();
+  if (setId === "history") { state.setId = null; state.view = "history"; render(); try { window.scrollTo(0, 0); } catch (e) {} return; }
   state.setId = setId;
   state.filter = "all";
   state.view = setId === "wrong_all" ? "wrong" : (isWrongStudyId(setId) ? "wrongset" : "set");
@@ -3703,6 +4228,9 @@ function resetStudyTransient() {
   state.flashMeaningMarkedWrong = false;
   state.flashMeaningInput = "";
   state.flashMeaningFieldName = "mf-" + Math.random().toString(36).slice(2, 10);
+  state.runWrongIds = [];
+  state.runTestConfig = null;
+  state.lastTestRecordId = null;
   flashNextWait = null;
   state.sessionNo = (state.sessionNo || 0) + 1;
 }
@@ -3753,11 +4281,17 @@ function startStudy(mode, overrideFilter, opts) {
   }
   /* 이 세트·모드에 이어서 할 중단 기록이 있었는지 (있으면 이어서 하기/처음부터를 이미 골랐거나, 아래에서 지운다) */
   const hadSavedResume = Boolean(resumeInfoByKey(resumeKeyOf(state.setId, mode)));
-  state.deck = mode === "flash" ? pool : shuffle(pool);
+  /* 누적 테스트(pick_* · block_*): 문항 수·오답:정답 비율 설정대로 덱을 뽑는다 (기본 전체·랜덤이면 예전 그대로) */
+  let sampledDeck = null, testCfgUsed = null;
+  if (isTestSetId(state.setId)) {
+    testCfgUsed = getTestConfig();
+    sampledDeck = buildTestDeck(pool, testCfgUsed, s.id);
+  }
+  state.deck = sampledDeck ? sampledDeck : (mode === "flash" ? pool : shuffle(pool));
   state.idx = 0;
   /* 중단 기록 없이 암기학습을 '전체'로 새로 시작할 때(오답 전용 세트 제외):
      앞쪽부터 이미 외운(known) 단어는 건너뛰고 첫 미암기 단어부터 연다. 첫 단어가 미암기이거나 모두 외웠으면 0번 그대로. */
-  if (mode === "flash" && f === "all" && !s.isWrongMode && !hadSavedResume && !opts.fromBeginning) {
+  if (mode === "flash" && f === "all" && !s.isWrongMode && !hadSavedResume && !opts.fromBeginning && !sampledDeck) {
     for (let i = 0; i < pool.length; i++) {
       if (getWordProg(pool[i]._srcSetId || s.id, pool[i].id) !== "known") {
         if (i > 0) state.idx = i;
@@ -3768,6 +4302,7 @@ function startStudy(mode, overrideFilter, opts) {
   resetStudyTransient();
   state.runCorrect = 0;
   state.runWrong = 0;
+  state.runTestConfig = testCfgUsed;
   /* 처음부터 새로 시작하는 것이므로 같은 세트·모드의 예전 중단 기록은 지운다 */
   clearResumeSession(state.setId, mode);
   if (mode === "quiz") { state.view = "quiz"; buildQuizChoices(s); }
@@ -3792,6 +4327,8 @@ function resumeFromInfo(info) {
   resetStudyTransient();
   state.runCorrect = sess.correct || 0;
   state.runWrong = sess.wrong || 0;
+  state.runWrongIds = (sess.wrongIds || []).slice();
+  state.runTestConfig = sess.testConfig ? normalizeTestConfig(sess.testConfig) : null;
   state.quizScore = mode === "quiz" ? (sess.correct || 0) : 0;
   state.speakPassed = mode === "speaking" ? (sess.correct || 0) : 0;
   state.meaningPassed = mode === "meaning" ? (sess.correct || 0) : 0;
@@ -3973,11 +4510,11 @@ function renderHome() {
         </span>
         ${icon("chevron-right", "quiet")}
       </button>
+      ${historyEntryHtml()}
       ${blocks.map(function (b) {
         return `
           <div class="block-head">
             <h2 class="block-title">DAY ${pad2(b.start)} – ${pad2(b.end)}</h2>
-            ${b.hasWords ? `<button class="chip chip-accent" onclick="openSet('block_${b.start}_${b.end}')">누적 테스트</button>` : ""}
           </div>
           <div class="day-grid">
             ${b.slice.map(function (d) {
@@ -4296,7 +4833,7 @@ function renderSetDetail() {
   function filterChip(key, label) {
     return `<button class="chip ${state.filter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>`;
   }
-  return top + resumePromptHtml(s.id) + `
+  return top + resumePromptHtml(s.id) + (isTestSetId(s.id) ? testConfigCardHtml(s.words) : "") + `
     <div class="card">
       <div class="set-prog-head">
         <span class="card-title" style="margin:0">학습 진도</span>
@@ -4761,6 +5298,7 @@ function handleSpeechResult(alts) {
     addWrong(sid, w.id);
     state.speakMarkedWrong = true;
     state.runWrong = (state.runWrong || 0) + 1;
+    noteRunWrong(w);
     saveResumeProgress(state.idx);
   }
   render();
@@ -5076,6 +5614,7 @@ function handleMeaningResult(alts, via) {
       addWrong(sid, w.id);
       state.meaningMarkedWrong = true;
       state.runWrong = (state.runWrong || 0) + 1;
+      noteRunWrong(w);
       saveResumeProgress(state.idx);
     }
     render();
@@ -5449,6 +5988,7 @@ function renderStudyDone(title, sub, cheer) {
   const s = resolveSet(state.setId);
   const sid = s ? studyBackSetId(s) : "day_01";
   const canAgain = !(s && s.isWrongMode && !s.words.length);
+  const testRec = isTestSetId(state.setId) && state.lastTestRecordId ? getTestRecordById(state.lastTestRecordId) : null;
   return `
     <div class="topbar">
       <div class="topbar-left">
@@ -5471,6 +6011,7 @@ function renderStudyDone(title, sub, cheer) {
         <button type="button" class="btn btn-soft btn-sm" onclick="playMeow(0.8)" aria-label="야옹 다시 듣기">${icon("sound")} 야옹 다시 듣기</button>
       </div>
       ${rewardCardHtml()}
+      ${testRec ? `<div class="done-test-note" id="done-test-note">${icon("check-circle")}<span>이번 테스트 결과를 기록에 저장했어요</span><button type="button" class="btn btn-soft btn-sm" id="done-history-btn" onclick="openTestHistory()">테스트 기록 보기</button></div>` : ""}
       <div class="row-actions done-actions">
         <button class="btn" onclick="openSet('${esc(sid)}')">돌아가기</button>
         ${canAgain ? `<button class="btn btn-key" onclick="startStudy(state.view)">한 번 더 하기</button>` : ""}
@@ -5506,6 +6047,8 @@ function startPickSet() {
 function renderPicker() {
   const chosen = Array.from(state.pickDays).sort(function (a, b) { return a - b; });
   const wordCount = chosen.reduce(function (n, d) { return n + getDayWords(d).length; }, 0);
+  const poolSet = chosen.length ? resolveSet("pick_" + chosen.join("_")) : null;
+  const pool = poolSet ? poolSet.words : [];
   const blocks = BLOCKS.map(function (b) {
     const nums = [];
     for (let n = b.start; n <= b.end; n++) nums.push(n);
@@ -5528,9 +6071,13 @@ function renderPicker() {
         <button class="icon-btn" onclick="goHome()" aria-label="뒤로">${icon("chevron-left")}</button>
         <h1 class="page-title display">DAY 골라서 테스트</h1>
       </div>
-      <div class="topbar-actions">${sfxMuteBtnHtml()}</div>
+      <div class="topbar-actions">
+        ${sfxMuteBtnHtml()}
+        <button class="btn btn-soft btn-sm history-top-btn" onclick="openTestHistory()" aria-label="테스트 기록 보기" title="테스트 기록">${icon("check-circle")}<span class="history-label"> 기록</span></button>
+      </div>
     </div>
     <p class="pick-help quiet">연습할 DAY를 골라 보세요. 여러 날을 한데 모아 누적 테스트를 만들 수 있어요. 냥!</p>
+    ${testConfigCardHtml(pool)}
     ${blocks.join("")}
     <div class="pick-bar">
       <div class="pick-count">
@@ -5566,7 +6113,7 @@ function recordFlashAnswer(prog) {
   const sid = w._srcSetId || s.id;
   const alreadyDinged = Boolean(state.flashMeaningResult && state.flashMeaningResult.pass);
   setWordProg(sid, w.id, prog);
-  if (prog === "learning") { addWrong(sid, w.id); state.runWrong = (state.runWrong || 0) + 1; }
+  if (prog === "learning") { addWrong(sid, w.id); state.runWrong = (state.runWrong || 0) + 1; noteRunWrong(w); }
   else { state.runCorrect = (state.runCorrect || 0) + 1; if (s.isWrongMode) clearWrong(sid, w.id); }
   /* '외웠어요'는 한 문제 맞힌 것 → 딩동. 단, 앞면 한글 뜻 말하기·쓰기로 이미 맞혀 울렸으면 두 번 울리지 않는다. */
   if (prog === "known" && !alreadyDinged) playDingdong();
@@ -5643,6 +6190,7 @@ function answerQuiz(choiceId) {
     state.runWrong = (state.runWrong || 0) + 1;
     setWordProg(sid, w.id, "learning");
     addWrong(sid, w.id);
+    noteRunWrong(w);
   }
   /* 답한 문제는 진행된 것 → 다음 문제 위치(idx+1)로 중단 기록을 남긴다 */
   saveResumeProgress(state.idx + 1);
@@ -5674,6 +6222,7 @@ function submitSpell(e) {
     state.runWrong = (state.runWrong || 0) + 1;
     setWordProg(sid, w.id, "learning");
     addWrong(sid, w.id);
+    noteRunWrong(w);
   }
   saveResumeProgress(state.idx + 1);
   render();
@@ -5812,7 +6361,7 @@ function openBackupSheet() {
   const warn = Store.usable ? "" : '<p class="backup-note" style="color:var(--red)">이 브라우저에서는 자동 저장이 막혀 있어요. 백업 파일로 꼭 남겨 주세요.</p>';
   showModal(
     '<h3>기록 백업 · 복원</h3>' +
-    '<p class="backup-note">학습 진도, 오답노트, 누적 오답 기록, 별표, 내 단어장, 색깔·화면 톤·테두리·고양이 설정, 고양이 이름·방 배경, 꾸미기 아이템과 입은 아이템을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
+    '<p class="backup-note">학습 진도, 오답노트, 누적 오답 기록, 테스트 기록(문항 수·정답률·틀린 단어), 별표, 내 단어장, 색깔·화면 톤·테두리·고양이 설정, 고양이 이름·방 배경, 꾸미기 아이템과 입은 아이템을 JSON 파일 하나로 저장해요. 다른 기기나 브라우저에서 불러오면 그대로 되살아나요. 냥!</p>' +
     warn +
     '<div class="sheet-actions">' +
       '<button class="btn btn-key btn-block" onclick="exportBackup()">' + icon("download") + ' JSON 파일로 내보내기</button>' +
@@ -5866,13 +6415,16 @@ function importBackupFile(e) {
     const wrongKeys = Object.keys(cleaned).filter(function (k) { return k !== WRONG_HISTORY_KEY && k.indexOf("cc_wrong_") === 0; }).length;
     let itemCount = 0;
     try { const arr = JSON.parse(cleaned[DRESS_KEY_ITEMS] || "[]"); if (Array.isArray(arr)) itemCount = arr.length; } catch (e) { itemCount = 0; }
+    let testRecCount = 0;
+    try { const tarr = JSON.parse(cleaned[TEST_HISTORY_KEY] || "[]"); if (Array.isArray(tarr)) testRecCount = tarr.length; } catch (e) { testRecCount = 0; }
     const histNote = cleaned[WRONG_HISTORY_KEY] ? " · 누적 오답 기록 포함" : "";
     const itemNote = itemCount ? " · 꾸미기 아이템 " + itemCount + "개" : "";
+    const testNote = testRecCount ? " · 테스트 기록 " + testRecCount + "개" : "";
     const when = parsed.exportedAt ? String(parsed.exportedAt).slice(0, 10) : "알 수 없음";
     pendingBackup = cleaned;
     showModal(
       '<h3>이 백업으로 복원할까요?</h3>' +
-      '<p class="backup-note">만든 날: ' + esc(when) + '<br>학습 기록 ' + wordKeys + '개 · 오답 ' + wrongKeys + '개' + itemNote + histNote + '<br><br>지금 이 기기에 있는 학습 기록은 백업 내용으로 바뀌어요.</p>' +
+      '<p class="backup-note">만든 날: ' + esc(when) + '<br>학습 기록 ' + wordKeys + '개 · 오답 ' + wrongKeys + '개' + itemNote + histNote + testNote + '<br><br>지금 이 기기에 있는 학습 기록은 백업 내용으로 바뀌어요.</p>' +
       '<div class="row-actions">' +
         '<button class="btn" onclick="closeModal()">취소</button>' +
         '<button class="btn btn-key" style="flex:1" onclick="applyBackup()">복원하기</button>' +
@@ -5890,6 +6442,7 @@ function applyBackup() {
   pendingBackup = null;
   closeModal();
   resetWrongHistoryCache();
+  resetTestCaches();
   state.rewardItem = null; state.rewardToken = null; state.rewardBgs = []; state.dressNote = ""; state.catRoomNote = ""; state.catBubble = "";
   loadThemePrefs();
   state.view = "home"; state.setId = null; state.homeTab = "voca";
@@ -6116,6 +6669,8 @@ function render() {
     syncRoomBgUnlocks();
     const bgAfter = getUnlockedBgs();
     state.rewardBgs = bgAfter.filter(function (id) { return bgBefore.indexOf(id) === -1; });
+    /* 누적 테스트(pick_* · block_*)를 마치면 결과를 cc_test_history에 한 번 기록한다 */
+    recordCompletedTest(tok);
   }
   let html = "";
   if (state.view === "home") html = renderHome();
@@ -6129,6 +6684,7 @@ function render() {
   else if (state.view === "meaning") html = renderMeaning();
   else if (state.view === "picker") html = renderPicker();
   else if (state.view === "catroom") html = renderCatRoom();
+  else if (state.view === "history") html = renderTestHistory();
   el.innerHTML = html;
   if (state.view === "spell" && !state.spellResult) {
     const f = document.getElementById("spell-field");
