@@ -588,6 +588,35 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
   .history-item-actions .btn { flex: 1 1 100%; }
 }
 
+/* ---------- 홈 '누적 오답' 탭 (4일 구간별 누적 오답 테스트 · 2026-12-22) ----------
+   홈 탭 막대는 일별 학습 | 누적 오답 | 내 단어장 세 칩이 390px·360px에서 한 줄에 들어온다.
+   누적 오답 테스트 설정 카드는 기존 테스트 설정(.test-config)과 같은 모양을 쓰고, 구간 카드(.bw-card)는
+   대상이 없으면 부드러운 회색 바탕(--fill)으로 가라앉힌다. quiet/fill·fill-strong 대비 5.4~8.0:1. */
+.home-tabs { margin-bottom: 2px; }
+.bw-config { padding: 16px 16px 14px; }
+.bw-chips .chip { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 13px; }
+.bw-preview { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--accent-bg); }
+.bw-preview-main { font-size: 14px; font-weight: 800; line-height: 1.45; color: var(--accent); }
+.bw-preview-sub { margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+.bw-all-btn { width: 100%; min-height: 50px; margin: 2px 0 10px; font-size: 15px; }
+.bw-card { padding: 14px 16px; margin-bottom: 10px; }
+.bw-card.is-empty { background: var(--fill); box-shadow: none; }
+.bw-card.is-empty .btn-soft { background: var(--card); }
+.bw-card.is-empty .block-title { background: var(--fill-strong); color: var(--quiet); box-shadow: none; }
+.bw-card.is-empty .block-title::before { background: var(--quiet); }
+.bw-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.bw-card-head .block-title { font-size: 14px; padding: 3px 12px 3px 9px; }
+.bw-card-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+.bw-none-tag { background: var(--fill-strong); color: var(--quiet); }
+.bw-card-sub { margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); overflow-wrap: anywhere; }
+.bw-card-actions { display: flex; gap: 8px; margin-top: 10px; }
+.bw-card-actions .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 10px; white-space: nowrap; }
+@media (max-width: 380px) {
+  .home-tabs { gap: 6px; }
+  .home-tabs .chip { padding: 0 12px; }
+  .bw-card-actions .btn { font-size: 13px; }
+}
+
 /* 스피킹: 원어민 발음 듣고 따라 말하기 */
 .speak-card { text-align: center; padding: 22px 18px; }
 .speak-word { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: anywhere; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; }
@@ -1004,7 +1033,8 @@ html[data-crisp="1"] .catroom-note,
 html[data-crisp="1"] .catroom-bubble,
 html[data-crisp="1"] .reward-bg-note,
 html[data-crisp="1"] .test-preview,
-html[data-crisp="1"] .history-stat {
+html[data-crisp="1"] .history-stat,
+html[data-crisp="1"] .bw-preview {
   border: 2px solid var(--line-crisp);
 }
 html[data-crisp="1"] .catroom-bubble::after { border-right-color: var(--line-crisp); border-bottom-color: var(--line-crisp); }
@@ -2956,6 +2986,20 @@ function getBlockWrongItems(a, b) {
   items.sort(function (x, y) { return compareWrongItems(x.activeCount, x.wrongCount, y.activeCount, y.wrongCount); });
   return items;
 }
+/* 1~50 DAY 전체 구간 누적 오답 (해결한 단어 포함 · 내 단어장은 제외) — 홈 '누적 오답' 탭의 전체 구간 테스트용 */
+function getAllBlockWrongItems() {
+  const items = [];
+  for (let n = 1; n <= 50; n++) {
+    const sid = dayId(n);
+    const label = "DAY " + pad2(n);
+    for (const w of getDayWords(n)) {
+      const hist = getWrongHistory(sid, w.id);
+      if (hist.everWrong) items.push(wrongItemOf(sid, label, w));
+    }
+  }
+  items.sort(function (x, y) { return compareWrongItems(x.activeCount, x.wrongCount, y.activeCount, y.wrongCount); });
+  return items;
+}
 function setStats(setId, words) {
   let known = 0, wrong = 0, starred = 0, everWrong = 0;
   for (const w of words) {
@@ -2986,7 +3030,7 @@ const TEST_RATIOS = [
   { key: "100", label: "오답 100%", pct: 1 }
 ];
 function isTestSetId(setId) {
-  return typeof setId === "string" && (setId.indexOf("pick_") === 0 || setId.indexOf("block_") === 0);
+  return typeof setId === "string" && (setId.indexOf("pick_") === 0 || setId.indexOf("block_") === 0 || setId.indexOf("bwt_") === 0);
 }
 function normalizeTestCount(n) {
   n = Number(n);
@@ -3012,7 +3056,7 @@ function saveTestPref(cfg) {
   Store.setItem(TEST_PREF_KEY, JSON.stringify(testPrefCache));
   return testPrefCache;
 }
-function resetTestCaches() { testPrefCache = null; }
+function resetTestCaches() { testPrefCache = null; bwPrefCache = null; }
 function getTestConfig() { return Object.assign({}, loadTestPref()); }
 function setTestCount(n) {
   const cfg = getTestConfig();
@@ -3042,9 +3086,22 @@ function testConfigBadge(cfg) {
   const c = normalizeTestConfig(cfg);
   return testCountLabel(c.count) + " · " + testRatioLabel(c.ratio);
 }
+/* 테스트 기록 항목의 설정 배지: 누적 오답 테스트(bwt_*)는 회차 + 문항 수, 그 밖은 문항 수 + 오답:정답 비율 */
+function testRecordConfigBadge(r) {
+  if (r && isBwTestSetId(r.setId)) {
+    const bp = parseBwTestSetId(r.setId);
+    const round = bp ? bwRoundLabel(bp.minWrong) : "";
+    return (round ? round + " · " : "") + testCountLabel(r.config ? r.config.count : 0);
+  }
+  return testConfigBadge(r.config);
+}
 /* 범위 이름: block_1_4 → "DAY 01 – 04" · pick_1_2_4 → "DAY 01, 02, 04 (3일)" */
 function testRangeLabel(setId) {
   if (typeof setId !== "string") return "";
+  if (setId.indexOf("bwt_") === 0) {
+    const bp = parseBwTestSetId(setId);
+    return bp ? bwRangeLabel(bp) : "";
+  }
   if (setId.indexOf("block_") === 0) {
     const p = setId.split("_").map(Number);
     if (p.length >= 3 && p[1] >= 1 && p[2] >= p[1]) return "DAY " + pad2(p[1]) + " – " + pad2(p[2]);
@@ -3057,6 +3114,134 @@ function testRangeLabel(setId) {
   }
   return "";
 }
+/* ---------- 홈 '누적 오답' 탭: 구간별 누적 오답 테스트 (2026-12-22) ----------
+   홈 '누적 오답' 탭에서 4일 구간(DAY 01–04 … 49–50)마다 누적 오답 단어를 누적 회차(1·2·3·5회 이상),
+   풀이 상태(전체 / 미해결만), 문항 수로 골라 암기학습 테스트를 시작한다.
+   설정은 cc_bwrong_pref({ minWrong, status, count })에 저장되고(cc_ 접두사라 JSON 백업·복원에 포함),
+   테스트 범위는 bwt_<a>_<b>_<min>_<status> 세트 ID(a=b=0이면 전체 구간)로 만든다.
+   bwt_* 는 isTestSetId에 포함되어 기존 누적 테스트(pick_* · block_*)와 같은 cc_test_history 기록·
+   cc_resume 이어서 하기·걸린 시간·앱 안 뒤로 가기를 그대로 쓴다. */
+const BW_PREF_KEY = "cc_bwrong_pref";
+const BW_MINS = [1, 2, 3, 5];
+const BW_STATUSES = [
+  { key: "all", label: "전체" },
+  { key: "unres", label: "미해결만" }
+];
+function normalizeBwMin(n) { n = Number(n); return BW_MINS.indexOf(n) !== -1 ? n : 1; }
+function normalizeBwStatus(s) { return s === "unres" ? "unres" : "all"; }
+function normalizeBwPref(o) {
+  if (!o || typeof o !== "object") return { minWrong: 1, status: "all", count: 0 };
+  return { minWrong: normalizeBwMin(o.minWrong), status: normalizeBwStatus(o.status), count: normalizeTestCount(o.count) };
+}
+let bwPrefCache = null;
+function loadBwPref() {
+  if (bwPrefCache) return bwPrefCache;
+  let o = null;
+  try { o = JSON.parse(Store.getItem(BW_PREF_KEY) || "null"); } catch (e) { o = null; }
+  bwPrefCache = normalizeBwPref(o);
+  return bwPrefCache;
+}
+function saveBwPref(p) {
+  bwPrefCache = normalizeBwPref(p);
+  Store.setItem(BW_PREF_KEY, JSON.stringify(bwPrefCache));
+  return bwPrefCache;
+}
+function getBwPref() { return Object.assign({}, loadBwPref()); }
+function setBwMin(n) { const p = getBwPref(); p.minWrong = normalizeBwMin(n); saveBwPref(p); render(); }
+function setBwStatus(s) { const p = getBwPref(); p.status = normalizeBwStatus(s); saveBwPref(p); render(); }
+function setBwCount(n) { const p = getBwPref(); p.count = normalizeTestCount(n); saveBwPref(p); render(); }
+function bwRoundLabel(minWrong) { const m = normalizeBwMin(minWrong); return m === 1 ? "1회+" : m + "회+"; }
+function bwRoundChipLabel(minWrong) { const m = normalizeBwMin(minWrong); return m === 1 ? "전체 (1회+)" : m + "회 이상"; }
+function bwStatusLabel(status) { return normalizeBwStatus(status) === "unres" ? "미해결만" : "전체"; }
+function bwItemTotal(x) { return (x && typeof x.wrongCount === "number") ? x.wrongCount : (x && typeof x._wc === "number" ? x._wc : 0); }
+function bwItemActive(x) { return (x && typeof x.activeCount === "number") ? x.activeCount : (x && typeof x._ac === "number" ? x._ac : 0); }
+/* 누적 회차(minWrong: totalWrong >= m)와 풀이 상태(unres: 미해결만)로 거른다 */
+function bwFilterItems(items, minWrong, status) {
+  const m = normalizeBwMin(minWrong), st = normalizeBwStatus(status);
+  const out = [];
+  for (const x of (items || [])) {
+    if (bwItemTotal(x) < m) continue;
+    if (st === "unres" && bwItemActive(x) <= 0) continue;
+    out.push(x);
+  }
+  return out;
+}
+/* 구간 카드의 회차별 구성: 1회 n · 2회 n · 3–4회 n · 5회+ n (있는 것만) */
+function bwRoundBreakdown(items) {
+  let b1 = 0, b2 = 0, b34 = 0, b5 = 0;
+  for (const x of (items || [])) {
+    const t = bwItemTotal(x);
+    if (t <= 1) b1++;
+    else if (t === 2) b2++;
+    else if (t < 5) b34++;
+    else b5++;
+  }
+  const parts = [];
+  if (b1) parts.push("1회 " + b1);
+  if (b2) parts.push("2회 " + b2);
+  if (b34) parts.push("3–4회 " + b34);
+  if (b5) parts.push("5회+ " + b5);
+  return parts.join(" · ");
+}
+function bwScopeLabel(a, b) { return (!a || !b) ? "전체 구간" : ("DAY " + pad2(a) + "–" + pad2(b)); }
+function bwRangeLabel(bp) {
+  return bwScopeLabel(bp.all ? 0 : bp.a, bp.all ? 0 : bp.b) + " (" + bwRoundLabel(bp.minWrong) + (bp.status === "unres" ? " · 미해결만" : "") + ")";
+}
+function bwTestSetId(a, b, minWrong, status) {
+  const all = (!a || !b);
+  return "bwt_" + (all ? 0 : a) + "_" + (all ? 0 : b) + "_" + normalizeBwMin(minWrong) + "_" + normalizeBwStatus(status);
+}
+function isBwTestSetId(setId) { return typeof setId === "string" && setId.indexOf("bwt_") === 0; }
+function parseBwTestSetId(setId) {
+  if (!isBwTestSetId(setId)) return null;
+  const p = setId.split("_");
+  if (p.length !== 5) return null;
+  const a = Number(p[1]), b = Number(p[2]), minWrong = Number(p[3]), status = p[4];
+  if (!isFinite(a) || !isFinite(b)) return null;
+  const all = (a === 0 && b === 0);
+  if (!all && !(a >= 1 && b >= a && b <= 50)) return null;
+  if (BW_MINS.indexOf(minWrong) === -1) return null;
+  if (status !== "all" && status !== "unres") return null;
+  return { a: all ? 1 : a, b: all ? 50 : b, all: all, minWrong: minWrong, status: status };
+}
+/* 조건에 맞는 누적 오답 항목 (wrongItemOf 형태: wrongCount·activeCount) */
+function bwMatchItems(a, b, pref) {
+  const all = (!a || !b);
+  return bwFilterItems(all ? getAllBlockWrongItems() : getBlockWrongItems(a, b), pref.minWrong, pref.status);
+}
+/* 문항 수 설정: 0(전체)이면 조건에 맞는 단어 전부, 아니면 그 수만큼(모자라면 있는 만큼) */
+function bwTestTarget(matchCount, count) {
+  const c = normalizeTestCount(count);
+  return c > 0 ? Math.min(c, matchCount) : matchCount;
+}
+function bwTestNameOf(ts, setId, rangeLabel) {
+  const label = rangeLabel || testRangeLabel(setId);
+  return testDateLabel(ts) + " 누적오답" + (label ? " · " + label : "");
+}
+/* 누적 회차가 높은 단어를 앞에 두고, 문항 수만큼 고른 뒤 섞어서 낸다 */
+function buildBwDeck(pool, count) {
+  const arr = (pool || []).slice().sort(function (x, y) {
+    return (bwItemTotal(y) - bwItemTotal(x)) || (bwItemActive(y) - bwItemActive(x));
+  });
+  const c = normalizeTestCount(count);
+  const picked = (c > 0 && arr.length > c) ? arr.slice(0, c) : arr;
+  return shuffle(picked);
+}
+/* 홈 '누적 오답' 탭에서 구간(또는 전체 구간: a=b=0) 테스트 시작 */
+function startBwTest(a, b) {
+  stopSpeak();
+  const pref = getBwPref();
+  const all = (!a || !b);
+  const pool = bwMatchItems(all ? 0 : a, all ? 0 : b, pref);
+  if (!pool.length) {
+    showNote(all ? "전체 구간에 조건에 맞는 누적 오답이 없어요. 냥!" : "이 구간에는 조건에 맞는 누적 오답이 없어요. 냥!");
+    return;
+  }
+  state.setId = bwTestSetId(all ? 0 : a, all ? 0 : b, pref.minWrong, pref.status);
+  state.filter = "all";
+  startStudy("flash");
+}
+function goBwTab() { state.homeTab = "bwrong"; goHome(); }
 /* ---------- 누적 테스트 링크 공유 (2026-12-21) ----------
    부모가 DAY와 설정을 골라 링크(?test=1&days=1,2&count=20&ratio=70)를 복사해 보내면,
    받는 사람 폰에서 그 링크를 열었을 때 같은 범위·설정의 누적 테스트 화면이 바로 열린다.
@@ -3312,7 +3497,7 @@ function normalizeTestRecord(o) {
   const ts = Math.max(0, Number(o.ts) || 0);
   const rangeLabel = (typeof o.rangeLabel === "string" && o.rangeLabel) ? o.rangeLabel : testRangeLabel(o.setId);
   /* 테스트 이름(날짜 포함)과 걸린 시간(초). 예전 기록에는 없을 수 있어 ts·rangeLabel·0으로 채운다 */
-  const testName = (typeof o.testName === "string" && o.testName.trim()) ? o.testName.trim() : testNameOf(ts, rangeLabel);
+  const testName = (typeof o.testName === "string" && o.testName.trim()) ? o.testName.trim() : (isBwTestSetId(o.setId) ? bwTestNameOf(ts, o.setId, rangeLabel) : testNameOf(ts, rangeLabel));
   const durN = Number(o.durationSec);
   const durationSec = isFinite(durN) && durN > 0 ? Math.floor(durN) : 0;
   return {
@@ -3423,7 +3608,7 @@ function recordCompletedTest(tok) {
   const rec = {
     id: "t_" + ts.toString(36) + "_" + Math.random().toString(36).slice(2, 7),
     setId: state.setId,
-    testName: testNameOf(ts, rangeLabel),
+    testName: isBwTestSetId(state.setId) ? bwTestNameOf(ts, state.setId, rangeLabel) : testNameOf(ts, rangeLabel),
     rangeLabel: rangeLabel,
     mode: state.view,
     total: total,
@@ -3534,7 +3719,7 @@ function testHistoryItemHtml(r) {
         <div class="history-item-range">${esc(name)}</div>
         <div class="history-item-meta">
           <span class="tag history-badge history-mode">${esc(resumeModeLabel(r.mode))}</span>
-          <span class="tag history-badge history-config">${esc(testConfigBadge(r.config))}</span>
+          <span class="tag history-badge history-config">${esc(testRecordConfigBadge(r))}</span>
         </div>
       </div>
       <div class="history-rate">
@@ -3994,6 +4179,15 @@ function resolveSet(setId) {
     const items = getAllWrongItems();
     return { id: "wrong_all", title: "전체 오답노트", isWrongMode: true, words: items.map(wrongListItem) };
   }
+  if (isBwTestSetId(setId)) {
+    /* 홈 '누적 오답' 탭의 구간별 누적 오답 테스트 범위(bwt_<a>_<b>_<min>_<status>): 조건에 맞는 단어만 담는다 */
+    const bp = parseBwTestSetId(setId);
+    if (!bp) return null;
+    const raw = bp.all ? getAllBlockWrongItems() : getBlockWrongItems(bp.a, bp.b);
+    const items = bwFilterItems(raw, bp.minWrong, bp.status);
+    items.sort(function (x, y) { return (bwItemTotal(y) - bwItemTotal(x)) || (bwItemActive(y) - bwItemActive(x)); });
+    return { id: setId, title: "누적오답 · " + bwRangeLabel(bp), isWrongMode: false, isBwTest: true, bwCfg: bp, words: items.map(wrongListItem) };
+  }
   if (setId && setId.indexOf("bwrong_") === 0) {
     const p = setId.split("_").map(Number);
     const a = p[1], b = p[2];
@@ -4117,6 +4311,11 @@ function studyBackSetId(s) {
   const id = s ? s.id : "day_01";
   if (id === "everwrong_all") return "wrong_all";
   if (s && s.isHistoryWrong) return "history";
+  /* 누적 오답 테스트(bwt_*): 그 구간의 '누적 오답' 관리 화면(bwrong_*)으로 돌아간다 */
+  if (s && s.isBwTest) {
+    const bp = s.bwCfg || parseBwTestSetId(id);
+    return (bp && !bp.all) ? ("bwrong_" + bp.a + "_" + bp.b) : "bwrong_1_50";
+  }
   return id;
 }
 /* 누적 오답 요약: 미해결 n개 / 한 번이라도 틀린 단어 m개
@@ -4753,7 +4952,12 @@ function startStudy(mode, overrideFilter, opts) {
   const hadSavedResume = Boolean(resumeInfoByKey(resumeKeyOf(state.setId, mode)));
   /* 누적 테스트(pick_* · block_*): 문항 수·오답:정답 비율 설정대로 덱을 뽑는다 (기본 전체·랜덤이면 예전 그대로) */
   let sampledDeck = null, testCfgUsed = null;
-  if (isTestSetId(state.setId)) {
+  if (isBwTestSetId(state.setId)) {
+    /* 누적 오답 테스트(bwt_*): 지금 고른 문항 수만큼 뽑는다(0=전체). 누적 회차·상태는 세트 ID에 들어 있다 */
+    const bwPref = getBwPref();
+    testCfgUsed = { count: bwPref.count, ratio: "random" };
+    sampledDeck = buildBwDeck(pool, bwPref.count);
+  } else if (isTestSetId(state.setId)) {
     testCfgUsed = getTestConfig();
     sampledDeck = buildTestDeck(pool, testCfgUsed, s.id);
   }
@@ -4926,6 +5130,7 @@ function renderHome() {
     const slice = days.slice(b.start - 1, b.end);
     return { start: b.start, end: b.end, slice: slice, hasWords: slice.some(function (d) { return d.words.length > 0; }), wrongs: getBlockWrongItems(b.start, b.end) };
   });
+  const bwTotal = blocks.reduce(function (n, b) { return n + b.wrongs.length; }, 0);
   const nextId = nextDay ? nextDay.id : "day_01";
 
   return `
@@ -4975,9 +5180,10 @@ function renderHome() {
       ${icon("chevron-right", "quiet")}
     </button>
 
-    <div class="chips" style="margin-bottom:2px">
-      <button class="chip ${state.homeTab === "voca" ? "active" : ""}" onclick="setHomeTab('voca')">일별 학습</button>
-      <button class="chip ${state.homeTab === "custom" ? "active" : ""}" onclick="setHomeTab('custom')">내 단어장${customCount ? " (" + customCount + ")" : ""}</button>
+    <div class="chips home-tabs" style="margin-bottom:2px" role="tablist" aria-label="홈 구분">
+      <button class="chip ${state.homeTab === "voca" ? "active" : ""}" data-home-tab="voca" onclick="setHomeTab('voca')">일별 학습</button>
+      <button class="chip ${state.homeTab === "bwrong" ? "active" : ""}" data-home-tab="bwrong" onclick="setHomeTab('bwrong')">누적 오답${bwTotal ? " (" + bwTotal + ")" : ""}</button>
+      <button class="chip ${state.homeTab === "custom" ? "active" : ""}" data-home-tab="custom" onclick="setHomeTab('custom')">내 단어장${customCount ? " (" + customCount + ")" : ""}</button>
     </div>
 
     ${state.homeTab === "voca" ? `
@@ -5025,8 +5231,90 @@ function renderHome() {
           </button>`;
           })() : ""}`;
       }).join("")}
-    ` : renderCustomSetsTab()}
+    ` : (state.homeTab === "bwrong" ? renderBwTab(blocks) : renderCustomSetsTab())}
   `;
+}
+
+/* ---------- 그리기: 홈 '누적 오답' 탭 (4일 구간별 누적 오답 테스트 · 2026-12-22) ---------- */
+function bwConfigCardHtml(pref, matchCount, totalWrong, targetCount) {
+  const histN = loadTestHistory().length;
+  const minChips = BW_MINS.map(function (m) {
+    const on = pref.minWrong === m;
+    return `<button type="button" class="chip bw-chip bw-min-chip${on ? " active" : ""}" data-bw-min="${m}" aria-pressed="${on}" onclick="setBwMin(${m})">${esc(bwRoundChipLabel(m))}</button>`;
+  }).join("");
+  const stChips = BW_STATUSES.map(function (st) {
+    const on = pref.status === st.key;
+    return `<button type="button" class="chip bw-chip bw-status-chip${on ? " active" : ""}" data-bw-status="${st.key}" aria-pressed="${on}" onclick="setBwStatus('${st.key}')">${esc(st.label)}</button>`;
+  }).join("");
+  const countChips = TEST_COUNTS.map(function (n) {
+    const on = pref.count === n;
+    return `<button type="button" class="chip bw-chip bw-count-chip${on ? " active" : ""}" data-bw-count="${n}" aria-pressed="${on}" onclick="setBwCount(${n})">${n === 0 ? "전체" : n}</button>`;
+  }).join("");
+  const main = matchCount ? ("조건에 맞는 단어 " + matchCount + "개") : "조건에 맞는 오답이 없어요";
+  const sub = matchCount
+    ? ("전체 구간 누적 오답 " + totalWrong + "개 중 " + matchCount + "개 · 테스트 " + targetCount + "문항")
+    : "누적 회차나 풀이 상태를 바꿔 보세요, 냥!";
+  return `<div class="card test-config bw-config" id="bw-config">
+    <div class="test-config-head">
+      <div class="card-title" style="margin:0">누적 오답 테스트 설정</div>
+      <button type="button" class="btn btn-soft btn-sm test-history-link" onclick="openTestHistory()" aria-label="테스트 기록 보기">${icon("check-circle")} 기록${histN ? " " + histN : ""}</button>
+    </div>
+    <div class="test-config-group">
+      <div class="test-config-label" id="bw-min-label">누적 회차 (몇 번 이상 틀린 단어)</div>
+      <div class="test-chips bw-chips" role="group" aria-labelledby="bw-min-label">${minChips}</div>
+    </div>
+    <div class="test-config-group">
+      <div class="test-config-label" id="bw-status-label">풀이 상태</div>
+      <div class="test-chips bw-chips" role="group" aria-labelledby="bw-status-label">${stChips}</div>
+    </div>
+    <div class="test-config-group">
+      <div class="test-config-label" id="bw-count-label">문항 수</div>
+      <div class="test-chips bw-chips" role="group" aria-labelledby="bw-count-label">${countChips}</div>
+    </div>
+    <div class="bw-preview" id="bw-preview" aria-live="polite">
+      <div class="bw-preview-main">${esc(main)}</div>
+      <div class="bw-preview-sub">${esc(sub)}</div>
+    </div>
+  </div>`;
+}
+function bwBlockCardHtml(b, pref) {
+  const items = b.wrongs || [];
+  const total = items.length;
+  let unres = 0;
+  for (const x of items) if (bwItemActive(x) > 0) unres++;
+  const match = bwFilterItems(items, pref.minWrong, pref.status).length;
+  const empty = match === 0;
+  const brk = bwRoundBreakdown(items);
+  let sub = "이 구간에는 누적 오답이 없어요";
+  if (total > 0) sub = (empty ? "조건에 맞는 누적 오답이 없어요" + (brk ? " · " : "") : "회차별 · ") + brk;
+  return `<div class="card bw-card${empty ? " is-empty" : ""}" data-bw-block="${b.start}_${b.end}">
+    <div class="bw-card-head">
+      <h2 class="block-title">DAY ${pad2(b.start)} – ${pad2(b.end)}</h2>
+      ${empty ? `<span class="tag bw-none-tag bw-match-tag">대상 0개</span>` : `<span class="tag tag-amber bw-match-tag">대상 ${match}개</span>`}
+    </div>
+    <div class="bw-card-tags">
+      ${total ? `<span class="tag tag-amber">누적 ${total}개</span><span class="tag ${unres ? "tag-red" : "tag-green"}">미해결 ${unres}개</span>` : `<span class="tag tag-green">누적 0개</span>`}
+    </div>
+    <div class="bw-card-sub">${esc(sub)}</div>
+    <div class="bw-card-actions">
+      <button type="button" class="btn ${empty ? "btn-soft" : "btn-key"} bw-start-btn" data-bw-start="${b.start}_${b.end}" onclick="startBwTest(${b.start}, ${b.end})" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 테스트 시작 (대상 ${match}개)">${icon("play")} 테스트 시작</button>
+      <button type="button" class="btn btn-soft bw-manage-btn" data-bw-manage="${b.start}_${b.end}" onclick="openSet('bwrong_${b.start}_${b.end}')" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 목록 관리">목록 관리</button>
+    </div>
+  </div>`;
+}
+function renderBwTab(blocks) {
+  const pref = getBwPref();
+  let allTotal = 0, allMatch = 0;
+  for (const b of blocks) {
+    allTotal += b.wrongs.length;
+    allMatch += bwFilterItems(b.wrongs, pref.minWrong, pref.status).length;
+  }
+  const target = bwTestTarget(allMatch, pref.count);
+  const allBtn = allMatch
+    ? `<button type="button" class="btn btn-key btn-block bw-all-btn" id="bw-all-start-btn" onclick="startBwTest(0, 0)" aria-label="전체 구간 누적 오답 테스트 시작 (${target}단어)">${icon("play")} 전체 구간 · ${target}단어 테스트 시작</button>`
+    : "";
+  return bwConfigCardHtml(pref, allMatch, allTotal, target) + allBtn +
+    `<div class="bw-list" id="bw-list">${blocks.map(function (b) { return bwBlockCardHtml(b, pref); }).join("")}</div>`;
 }
 
 function renderCustomSetsTab() {
@@ -5284,8 +5572,8 @@ function renderSetDetail() {
     return true;
   });
   const canEdit = Boolean(s.dayNum || s.isCustom);
-  /* 누적 테스트 화면의 ‹ 뒤로는 고른 DAY를 그대로 살린 피커로, 그 밖에는 홈으로 */
-  const backFn = isTestSetId(s.id) ? ("goPickerFromTest('" + esc(s.id) + "')") : "goHome()";
+  /* 누적 테스트 화면의 ‹ 뒤로는 고른 DAY를 그대로 살린 피커로, 누적 오답 테스트(bwt_*)는 누적 오답 탭으로, 그 밖에는 홈으로 */
+  const backFn = isBwTestSetId(s.id) ? "goBwTab()" : (isTestSetId(s.id) ? ("goPickerFromTest('" + esc(s.id) + "')") : "goHome()");
   /* 상단바 제목: DAY 세트는 "능률보카 DAY 01"(좁은 화면에서는 "DAY 01"), 누적 테스트는 "DAY 01, 02 (2일)" */
   const topTitle = s.dayNum
     ? '<span class="pt-long">능률보카 </span>DAY ' + pad2(s.dayNum)
@@ -5315,6 +5603,16 @@ function renderSetDetail() {
           <a class="btn" href="prompt:능률보카 중학 필수 ${esc(s.title)} 단어 채워 줘">AI에게 부탁하기</a>
         </div>
       </div>` + homeBackHtml();
+  }
+  /* 누적 오답 테스트(bwt_*) 세트 화면: 보통은 탭에서 바로 암기학습으로 들어가므로 여기에는 오지 않지만,
+     열리면 조건에 맞는 단어 수와 테스트 시작 버튼만 간단히 보여 준다. */
+  if (isBwTestSetId(s.id)) {
+    return top + resumePromptHtml(s.id) + `
+    <div class="card test-start-card" id="test-start-card">
+      <p class="quiet small" style="margin:0;line-height:1.55;text-align:center">${esc(bwRangeLabel(s.bwCfg || parseBwTestSetId(s.id)))} · 조건에 맞는 단어 ${s.words.length}개</p>
+      <button type="button" class="btn btn-key btn-block test-start-btn" id="test-start-btn" onclick="startStudy('flash')">${icon("play")} 테스트 시작 (암기학습)</button>
+    </div>
+    ${homeBackHtml()}`;
   }
   /* 누적 테스트(pick_* · block_*) 화면은 테스트 설정 + ‘테스트 시작(암기학습)’ + ‘테스트 링크 복사’만 보여 준다.
      학습 진도·다른 학습 모드·단어 필터·단어 목록은 숨긴다 (2026-12-21). */
