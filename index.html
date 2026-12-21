@@ -666,6 +666,19 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .pick-count { flex: 1; min-width: 0; }
 .pick-count-num { font-size: 15px; font-weight: 800; }
 .pick-count .small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-bar-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; flex-shrink: 0; }
+.pick-copy-link { min-height: 44px; white-space: nowrap; }
+/* 누적 테스트(pick_* · block_*) 화면: 설정 카드 아래 '테스트 시작(암기학습)' · '테스트 링크 복사' 버튼만 (2026-12-21) */
+.test-start-card { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.test-start-btn { min-height: 54px; font-size: 16px; }
+.test-link-btn { min-height: 48px; }
+@media (min-width: 560px) { .test-start-card { flex-direction: row; } .test-start-card .btn { flex: 1; } }
+.test-link-box {
+  margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--fill); color: var(--text);
+  font-size: 13px; font-weight: 600; line-height: 1.5; word-break: break-all; text-align: left;
+  user-select: text; -webkit-user-select: text; cursor: text; border: 1.5px solid var(--line);
+}
+html[data-crisp="1"] .test-link-box { border: 2px solid var(--line-crisp); }
 
 .sheet-backdrop { position: fixed; inset: 0; background: rgb(40 25 12 / .45); display: flex; align-items: flex-end; justify-content: center; z-index: 40; padding: 12px; padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 .sheet { background: var(--card); border-radius: 24px; padding: 20px; width: 100%; max-width: 520px; max-height: 85vh; overflow-y: auto; box-shadow: 0 10px 30px rgb(0 0 0 / .18); }
@@ -1491,6 +1504,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M3.5 9.2h3.8L12.5 5v14l-5.2-4.2H3.5z" fill="currentColor" stroke="none"/><path d="M15.8 9.2a4.2 4.2 0 010 5.6M18.4 6.6a8 8 0 010 10.8"/></symbol>
   <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.4 4 5v13c3-.6 6 0 8 1.5 2-1.5 5-2.1 8-1.5V5c-3-.6-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
   <symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.7 2.7 4.9-5.3"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1.5-1.5"/></symbol>
 </svg>
 
 <div class="wrap" id="app"></div>
@@ -2995,6 +3009,147 @@ function testRangeLabel(setId) {
     return "DAY " + nums.map(function (n) { return pad2(n); }).join(", ") + " (" + nums.length + "일)";
   }
   return "";
+}
+/* ---------- 누적 테스트 링크 공유 (2026-12-21) ----------
+   부모가 DAY와 설정을 골라 링크(?test=1&days=1,2&count=20&ratio=70)를 복사해 보내면,
+   받는 사람 폰에서 그 링크를 열었을 때 같은 범위·설정의 누적 테스트 화면이 바로 열린다.
+   출제는 받는 사람 폰의 cc_wrong_history·cc_prog 기록을 그대로 쓴다. */
+const TEST_LINK_BASE = "https://soheecat.github.io/soheecat/";
+function testLinkBase() {
+  try {
+    if (typeof location !== "undefined" && location.protocol === "https:" && String(location.hostname || "").endsWith("github.io")) {
+      return location.origin + location.pathname;
+    }
+  } catch (e) {}
+  return TEST_LINK_BASE;
+}
+function testLinkDaysFromSetId(setId) {
+  if (typeof setId !== "string") return [];
+  if (setId.indexOf("pick_") === 0) {
+    const nums = setId.slice(5).split("_").map(Number).filter(function (n) { return n >= 1 && n <= 50 && !isNaN(n); });
+    return nums.filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+  }
+  if (setId.indexOf("block_") === 0) {
+    const p = setId.split("_").map(Number);
+    if (p.length >= 3 && p[1] >= 1 && p[2] >= p[1] && p[2] <= 50) {
+      const out = [];
+      for (let n = p[1]; n <= p[2]; n++) out.push(n);
+      return out;
+    }
+  }
+  return [];
+}
+function testLinkDaysForShare() {
+  if (state.view === "picker") return Array.from(state.pickDays).filter(function (n) { return n >= 1 && n <= 50; }).sort(function (a, b) { return a - b; });
+  if (isTestSetId(state.setId)) return testLinkDaysFromSetId(state.setId);
+  return [];
+}
+function buildTestLink(days, cfg) {
+  const nums = (days || []).map(Number).filter(function (n) { return n >= 1 && n <= 50 && !isNaN(n); }).filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+  const c = normalizeTestConfig(cfg || getTestConfig());
+  return testLinkBase() + "?test=1&days=" + nums.join(",") + "&count=" + c.count + "&ratio=" + c.ratio;
+}
+/* 클립보드 API가 없는 WebView·file://에서는 textarea + execCommand('copy')로 복사한다 */
+function copyTextWithFallback(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    try { ta.focus(); } catch (e) {}
+    try { ta.select(); ta.setSelectionRange(0, String(text).length); } catch (e) {}
+    let ok = false;
+    try { ok = Boolean(document.execCommand && document.execCommand("copy")); } catch (e) { ok = false; }
+    try { if (ta.parentNode) ta.parentNode.removeChild(ta); else if (ta.remove) ta.remove(); } catch (e) {}
+    return ok;
+  } catch (e) { return false; }
+}
+function selectTestLinkBox(el) {
+  try {
+    const sel = window.getSelection ? window.getSelection() : null;
+    if (!sel || !document.createRange) return;
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(r);
+  } catch (e) {}
+}
+function showTestLinkModal(url, copied) {
+  const msg = copied ? "테스트 링크를 복사했어요! 카톡에 붙여넣기 해서 보내세요. 냥!" : "복사가 막혀 있어요. 아래 링크를 길게 눌러 복사해 주세요. 냥!";
+  showModal(
+    '<div class="center">' +
+      '<div class="modal-cat" aria-hidden="true">' + catSvg(copied ? "happy" : "body") + '</div>' +
+      '<div class="cat-bubble" style="display:inline-block" id="test-link-msg">' + esc(msg) + '</div>' +
+      '<h3 style="margin:12px 0 4px">테스트 링크</h3>' +
+      '<p class="backup-note">' + (copied ? "받는 사람 폰에서 이 링크를 열면 같은 범위·설정의 누적 테스트가 바로 열려요." : "복사 권한이 막힌 환경이에요. 아래 링크를 길게 눌러 복사해 주세요.") + '</p>' +
+      '<div class="test-link-box" id="test-link-box" onclick="selectTestLinkBox(this)">' + esc(url) + '</div>' +
+      '<div class="row-actions">' +
+        '<button class="btn btn-key" style="flex:1" onclick="closeModal()">알겠어요</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+function copyTestLink() {
+  const days = testLinkDaysForShare();
+  if (!days.length) { showNote("DAY를 먼저 골라 주세요. 냥!"); return; }
+  const url = buildTestLink(days, getTestConfig());
+  const finish = function (ok) { showTestLinkModal(url, ok); };
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) {
+      let p = null;
+      try { p = navigator.clipboard.writeText(url); } catch (e) { p = null; }
+      if (p && typeof p.then === "function") {
+        p.then(function () { finish(true); }, function () { finish(copyTextWithFallback(url)); });
+        return;
+      }
+    }
+  } catch (e) {}
+  finish(copyTextWithFallback(url));
+}
+function testLinkQueryParams(search) {
+  const out = {};
+  const s = String(search || "").replace(/^\?/, "");
+  if (!s) return out;
+  s.split("&").forEach(function (pair) {
+    if (!pair) return;
+    const i = pair.indexOf("=");
+    const k = i === -1 ? pair : pair.slice(0, i);
+    let v = i === -1 ? "" : pair.slice(i + 1);
+    try { v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) {}
+    out[k] = v;
+  });
+  return out;
+}
+/* ?test=1&days=1,2&count=20&ratio=70 → 설정 저장 후 pick_1_2 누적 테스트 화면을 바로 연다 */
+function applyTestLinkFromQuery(search) {
+  const q = testLinkQueryParams(search);
+  if (q.test !== "1") return false;
+  const days = String(q.days || "").split(",").map(function (x) { return parseInt(x, 10); })
+    .filter(function (n) { return n >= 1 && n <= 50 && !isNaN(n); })
+    .filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (a, b) { return a - b; });
+  if (!days.length) return false;
+  const cfg = {
+    count: q.count === undefined ? 0 : normalizeTestCount(q.count),
+    ratio: q.ratio === undefined ? "random" : normalizeTestRatio(q.ratio)
+  };
+  saveTestPref(cfg);
+  openSet("pick_" + days.join("_"));
+  return true;
+}
+function initTestLinkFromLocation() {
+  try {
+    if (typeof location === "undefined" || !location.search) return false;
+    const ok = applyTestLinkFromQuery(location.search);
+    if (ok) {
+      try {
+        if (typeof history !== "undefined" && history.replaceState) history.replaceState(null, "", location.pathname + (location.hash || ""));
+      } catch (e) {}
+    }
+    return ok;
+  } catch (e) { return false; }
 }
 /* 선택한 DAY들의 단어를 오답풀(미해결 오답이거나 한 번이라도 틀린 단어)과 정답풀(나머지)로 나눈다 */
 function testWordSetId(w, fallback) { return (w && w._srcSetId) ? w._srcSetId : fallback; }
@@ -4818,7 +4973,7 @@ function renderSetDetail() {
       </div>
     </div>`;
 
-  if (!s.words.length) {
+  if (!s.words.length && !isTestSetId(s.id)) {
     return top + `
       <div class="card empty-card">
         <div class="done-cat" aria-hidden="true">${catSvg("body")}</div>
@@ -4829,6 +4984,19 @@ function renderSetDetail() {
           <a class="btn" href="prompt:능률보카 중학 필수 ${esc(s.title)} 단어 채워 줘">AI에게 부탁하기</a>
         </div>
       </div>`;
+  }
+  /* 누적 테스트(pick_* · block_*) 화면은 테스트 설정 + ‘테스트 시작(암기학습)’ + ‘테스트 링크 복사’만 보여 준다.
+     학습 진도·다른 학습 모드·단어 필터·단어 목록은 숨긴다 (2026-12-21). */
+  if (isTestSetId(s.id)) {
+    const hasWords = s.words.length > 0;
+    return top + resumePromptHtml(s.id) + testConfigCardHtml(s.words) + `
+    <div class="card test-start-card" id="test-start-card">
+      ${hasWords
+        ? `<button type="button" class="btn btn-key btn-block test-start-btn" id="test-start-btn" onclick="startStudy('flash')">${icon("play")} 테스트 시작 (암기학습)</button>`
+        : `<p class="quiet small" style="margin:0;line-height:1.55;text-align:center">고른 DAY에 단어가 없어요. 다른 DAY를 골라 주세요, 냥!</p>
+           <button type="button" class="btn btn-key btn-block test-start-btn" id="test-start-btn" disabled aria-disabled="true">${icon("play")} 테스트 시작 (암기학습)</button>`}
+      <button type="button" class="btn btn-soft btn-block test-link-btn" id="test-copy-link-btn" onclick="copyTestLink()">${icon("link")} 테스트 링크 복사</button>
+    </div>`;
   }
   function filterChip(key, label) {
     return `<button class="chip ${state.filter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>`;
@@ -6084,7 +6252,10 @@ function renderPicker() {
         <div class="pick-count-num">${chosen.length ? chosen.length + "일 · " + wordCount + "단어" : "고른 DAY가 없어요"}</div>
         <div class="quiet small">${chosen.length ? chosen.map(function (n) { return "DAY " + pad2(n); }).join(", ") : "DAY를 눌러 선택해 주세요"}</div>
       </div>
-      <button class="btn btn-key" ${chosen.length ? "" : "disabled"} onclick="startPickSet()">테스트 만들기 ${icon("arrow-right")}</button>
+      <div class="pick-bar-actions">
+        <button type="button" class="btn btn-key" ${chosen.length ? "" : "disabled"} onclick="startPickSet()">테스트 만들기 ${icon("arrow-right")}</button>
+        <button type="button" class="btn btn-soft pick-copy-link" id="picker-copy-link-btn" ${chosen.length ? "" : "disabled"} onclick="copyTestLink()" aria-label="테스트 링크 복사">${icon("link")} 테스트 링크 복사</button>
+      </div>
     </div>`;
 }
 
@@ -6694,6 +6865,7 @@ function render() {
 
 loadThemePrefs();
 watchColorScheme();
+initTestLinkFromLocation();
 render();
 </script>
 </body>
