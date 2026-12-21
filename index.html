@@ -226,6 +226,9 @@ button { font-family: inherit; color: inherit; }
 .btn-key { background: var(--key); color: var(--on-key); }
 .btn-accent { background: var(--accent); color: var(--on-accent); }
 .btn-green { background: var(--green-bg); color: var(--green); }
+/* 오답 목록의 '해결' 버튼(2026-12-21 사용자 요청): 바로 옆 해결됨 상태 배지(.tag-green)와 색이 헷갈리지 않게
+   초록 대신 테마 강조색(--accent)을 꽉 채운 버튼으로 둔다. 대비 5.77~9.54:1(4테마 라이트/다크 모두). */
+.btn-solve { background: var(--accent); color: var(--on-accent); }
 .btn-red { background: var(--red-bg); color: var(--red); }
 .btn-soft { background: var(--fill); }
 .btn-block { width: 100%; }
@@ -2704,6 +2707,14 @@ function getTodayCount() {
 function bumpTodayCount() {
   Store.setItem("cc_stats_today", JSON.stringify({ date: todayKey(), count: getTodayCount() + 1 }));
 }
+/* 오답 목록 공통 정렬(2026-12-21 사용자 요청: 미해결 상단·해결됨 하단).
+   미해결(activeCount > 0)이 항상 해결됨(activeCount === 0)보다 위에 온다.
+   미해결끼리는 미해결 횟수(activeCount) 내림차순 → 누적 횟수(total) 내림차순,
+   해결됨끼리는 누적 횟수(total) 내림차순. (해결됨은 activeCount가 모두 0이라 같은 순서) */
+function compareWrongItems(aActive, aTotal, bActive, bTotal) {
+  const ua = aActive > 0 ? 1 : 0, ub = bActive > 0 ? 1 : 0;
+  return (ub - ua) || (bActive - aActive) || (bTotal - aTotal);
+}
 /* 오답 항목 하나: wrongCount = 누적(한 번이라도 틀린 횟수), activeCount = 아직 미해결 횟수 */
 function wrongItemOf(setId, setLabel, w) {
   const hist = getWrongHistory(setId, w.id);
@@ -2724,7 +2735,7 @@ function getAllWrongItems() {
       if (getWrongCount(s.id, w.id) > 0) items.push(wrongItemOf(s.id, s.title, w));
     }
   }
-  items.sort(function (a, b) { return b.activeCount - a.activeCount || b.wrongCount - a.wrongCount; });
+  items.sort(function (a, b) { return compareWrongItems(a.activeCount, a.wrongCount, b.activeCount, b.wrongCount); });
   return items;
 }
 /* 한 번이라도 틀린 단어 전체 목록 (오답복습) — 해결한 단어도 누적 기록이 있으면 들어간다 */
@@ -2744,7 +2755,8 @@ function getAllEverWrongItems() {
       if (hist.everWrong) items.push(wrongItemOf(s.id, s.title, w));
     }
   }
-  items.sort(function (a, b) { return b.wrongCount - a.wrongCount; });
+  /* 미해결 상단 · 해결됨 하단 (같은 미해결 안에서는 미해결 횟수 → 누적 횟수 순) */
+  items.sort(function (a, b) { return compareWrongItems(a.activeCount, a.wrongCount, b.activeCount, b.wrongCount); });
   return items;
 }
 /* 4일 구간 누적 오답 — 그 구간에서 한 번이라도 틀린 단어는 모두 포함한다(해결한 단어도 포함). */
@@ -2758,7 +2770,8 @@ function getBlockWrongItems(a, b) {
       if (hist.everWrong) items.push(wrongItemOf(sid, label, w));
     }
   }
-  items.sort(function (x, y) { return y.wrongCount - x.wrongCount; });
+  /* 미해결 상단 · 해결됨 하단 (같은 미해결 안에서는 미해결 횟수 → 누적 횟수 순) */
+  items.sort(function (x, y) { return compareWrongItems(x.activeCount, x.wrongCount, y.activeCount, y.wrongCount); });
   return items;
 }
 function setStats(setId, words) {
@@ -3190,7 +3203,8 @@ function resolveSet(setId) {
         const hist = getWrongHistory(sid, w.id);
         if (hist.everWrong) words.push(Object.assign({}, w, { _srcSetId: sid, _srcLabel: w._srcLabel || null, _wc: hist.totalWrong, _ac: hist.activeCount }));
       }
-      words.sort(function (x, y) { return y._wc - x._wc; });
+      /* 오답복습(한 DAY·구간·내 단어장): 미해결 상단 · 해결됨 하단 */
+      words.sort(function (x, y) { return compareWrongItems(x._ac, x._wc, y._ac, y._wc); });
       origSetId = base;
       if (orig.dayNum) title = "DAY " + pad2(orig.dayNum) + " 오답복습";
       else if (base.indexOf("block_") === 0) { const bp = base.split("_").map(Number); title = "DAY " + pad2(bp[1]) + "–" + pad2(bp[2]) + " 오답복습"; }
@@ -3208,7 +3222,7 @@ function resolveSet(setId) {
       const hist = getWrongHistory(sid, w.id);
       if (hist.activeCount > 0) words.push(Object.assign({}, w, { _srcSetId: sid, _srcLabel: w._srcLabel || null, _wc: hist.totalWrong, _ac: hist.activeCount }));
     }
-    words.sort(function (x, y) { return y._ac - x._ac || y._wc - x._wc; });
+    words.sort(function (x, y) { return compareWrongItems(x._ac, x._wc, y._ac, y._wc); });
     const short = orig.dayNum ? "DAY " + pad2(orig.dayNum) : orig.title;
     return { id: setId, origSetId: orig.id, title: short + " 오답", isWrongMode: true, isSetWrong: true, words: words };
   }
@@ -4038,7 +4052,7 @@ function renderWrongView() {
               </span>
               <span class="word-back">${esc(it.word.back)}</span>
             </div>
-            <button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">해결</button>
+            <button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">해결</button>
           </div>`;
       }).join("")}
     </div>`;
@@ -4048,7 +4062,16 @@ function renderWrongView() {
 function renderWrongSetView() {
   const s = resolveSet(state.setId);
   if (!s) { state.view = "home"; return renderHome(); }
-  const items = s.words;
+  /* 누적 오답 화면(오답복습 everwrong_* · 4일 누적 bwrong_*)은 미해결을 위로, 해결됨을 아래로 정렬해 보여 준다.
+     resolveSet이 이미 같은 순서로 돌려주지만, 화면에서 한 번 더 보장한다(원본 s.words는 건드리지 않음). */
+  const items = s.words.slice().sort(function (x, y) {
+    const xs = x._srcSetId || s.id, ys = y._srcSetId || s.id;
+    const xa = (typeof x._ac === "number") ? x._ac : getWrongCount(xs, x.id);
+    const ya = (typeof y._ac === "number") ? y._ac : getWrongCount(ys, y.id);
+    const xw = (typeof x._wc === "number") ? x._wc : getWrongHistory(xs, x.id).totalWrong;
+    const yw = (typeof y._wc === "number") ? y._wc : getWrongHistory(ys, y.id).totalWrong;
+    return compareWrongItems(xa, xw, ya, yw);
+  });
   const backId = (s.isEverWrongReview && !s.origSetId) ? "wrong_all" : s.origSetId;
   const back = backId ? "openSet('" + esc(backId) + "')" : "goHome()";
   const unresolved = items.filter(function (w) { return (typeof w._ac === "number" ? w._ac : getWrongCount(w._srcSetId || s.id, w.id)) > 0; }).length;
@@ -4114,7 +4137,7 @@ function renderWrongSetView() {
               </span>
               <span class="word-back">${esc(w.back)}</span>
             </div>
-            ${activeCount > 0 ? `<button class="btn btn-green btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">해결</button>` : `<span class="tag tag-green solved-tag">해결됨</span>`}
+            ${activeCount > 0 ? `<button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">해결</button>` : `<span class="tag tag-green solved-tag">해결됨</span>`}
           </div>`;
       }).join("")}
     </div>`;
