@@ -459,6 +459,9 @@ input:focus, textarea:focus { border-color: var(--accent); }
 input:disabled { opacity: .7; }
 label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); margin: 12px 0 6px; }
 .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+/* 학습 완료 화면의 마지막 버튼 줄: 돌아가기 · 한 번 더 하기 · 홈으로 가기 세 버튼이 360px 폭에서도 한 줄에 들어온다. */
+.done-actions { justify-content: center; }
+.done-actions .btn { flex: 1 1 auto; padding: 0 10px; white-space: nowrap; }
 
 /* 4일 구간 누적 오답 줄: 오답 수와 단어를 한눈에 보고 눌러서 관리 화면으로 */
 .block-wrong {
@@ -5109,9 +5112,10 @@ function renderStudyDone(title, sub, cheer) {
         <button type="button" class="btn btn-soft btn-sm" onclick="playMeow(0.8)" aria-label="야옹 다시 듣기">${icon("sound")} 야옹 다시 듣기</button>
       </div>
       ${rewardCardHtml()}
-      <div class="row-actions" style="justify-content:center">
+      <div class="row-actions done-actions">
         <button class="btn" onclick="openSet('${esc(sid)}')">돌아가기</button>
         ${canAgain ? `<button class="btn btn-key" onclick="startStudy(state.view)">한 번 더 하기</button>` : ""}
+        <button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>
       </div>
     </div>`;
 }
