@@ -366,7 +366,14 @@ label.btn { cursor: pointer; }
 .day-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 .day-count { font-size: 11.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 560px) { .day-name { font-size: 14px; } .day-count { font-size: 12px; } }
-.paw-stamp { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+/* 완료한 DAY 타일의 발바닥 도장(🐾): 테마 강조색과 겹치지 않는 '도장 잉크' 진홍빛.
+   밝은 화면 4테마 모두 타일 그라데이션(--card → --accent-bg) 어느 지점에서도 대비 4.5:1 이상,
+   어두운 화면에서는 밝은 산호빛 빨강(#FF8574)으로 바꾼다. */
+.paw-stamp { width: 16px; height: 16px; color: #BA2F22; flex-shrink: 0; }
+html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-appearance="cream"]) .paw-stamp { color: #FF8574; }
+}
 .bar-track { width: 100%; height: 6px; border-radius: 999px; background: var(--fill-strong); overflow: hidden; display: block; }
 .bar-fill { display: block; height: 100%; border-radius: 999px; background: var(--accent); transition: width 180ms ease-out; }
 
