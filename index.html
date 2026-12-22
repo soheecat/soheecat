@@ -64,6 +64,11 @@
   --ftab-voca-bg: #F7ECDB; --ftab-voca-fg: #5A4A3A; --ftab-voca-line: #E2D0B2;
   --ftab-bw-bg: #FBE4DC; --ftab-bw-fg: #873923; --ftab-bw-line: #EBC4B5; --ftab-bw-dot: #B8553C;
   --ftab-cu-bg: #E3F0E8; --ftab-cu-fg: #265941; --ftab-cu-line: #C4DEC9; --ftab-cu-dot: #3F8A66;
+  /* 암기 카드 별(☆) 단어장 버튼 · 버터 노랑 토스트 (2026-12-22 승인 시안) */
+  --fstar-bg: #FAF5EB; --fstar-line: #DFD2BE; --fstar-ink: #8C735B; --fstar-lbl: #7F6A55;
+  --fstar-on-bg: #FFF3C4; --fstar-on-line: #E5B946; --fstar-on-fill: #D98A00; --fstar-on-stroke: #B87000; --fstar-on-lbl: #8A5800; --fstar-on-glow: rgba(217,138,0,0.22);
+  --fstar-toast-bg: #FFF0B3; --fstar-toast-line: #E3B330; --fstar-toast-fg: #704700; --fstar-toast-shadow: 0 4px 12px rgba(217,138,0,0.22);
+  --fstar-toast-off-bg: #F4EEE4; --fstar-toast-off-line: #D8CBB7; --fstar-toast-off-fg: #5C4B3B;
 }
 /* 테마 2: 분홍 (따뜻한 블러시 크림) */
 html[data-theme="pink"] {
@@ -116,6 +121,10 @@ html[data-appearance="dark"] {
   --ftab-voca-bg: #3A3026; --ftab-voca-fg: #E6D6C2; --ftab-voca-line: #5B4B3C;
   --ftab-bw-bg: #3F2A24; --ftab-bw-fg: #F6C7B5; --ftab-bw-line: #6E4A3F; --ftab-bw-dot: #E58F72;
   --ftab-cu-bg: #24382D; --ftab-cu-fg: #B9E0C7; --ftab-cu-line: #426150; --ftab-cu-dot: #70C79A;
+  --fstar-bg: #2E2721; --fstar-line: #5C4D3E; --fstar-ink: #C9B49A; --fstar-lbl: #E6D2B8;
+  --fstar-on-bg: #4A3B17; --fstar-on-line: #C79A33; --fstar-on-fill: #F5B93A; --fstar-on-stroke: #FFD98A; --fstar-on-lbl: #F5C463; --fstar-on-glow: rgba(245,185,58,0.30);
+  --fstar-toast-bg: #4A3A18; --fstar-toast-line: #C79A33; --fstar-toast-fg: #FFE08A; --fstar-toast-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  --fstar-toast-off-bg: #3A3128; --fstar-toast-off-line: #6B5A48; --fstar-toast-off-fg: #EADDC8;
 }
 html[data-theme="pink"][data-appearance="dark"] {
   --ground: #1D1317; --card: #2B1D23; --fill: #3B2830; --fill-strong: #4C3540;
@@ -176,6 +185,10 @@ html[data-theme="sky"][data-appearance="dark"] {
   --ftab-voca-bg: #3A3026; --ftab-voca-fg: #E6D6C2; --ftab-voca-line: #5B4B3C;
   --ftab-bw-bg: #3F2A24; --ftab-bw-fg: #F6C7B5; --ftab-bw-line: #6E4A3F; --ftab-bw-dot: #E58F72;
   --ftab-cu-bg: #24382D; --ftab-cu-fg: #B9E0C7; --ftab-cu-line: #426150; --ftab-cu-dot: #70C79A;
+  --fstar-bg: #2E2721; --fstar-line: #5C4D3E; --fstar-ink: #C9B49A; --fstar-lbl: #E6D2B8;
+  --fstar-on-bg: #4A3B17; --fstar-on-line: #C79A33; --fstar-on-fill: #F5B93A; --fstar-on-stroke: #FFD98A; --fstar-on-lbl: #F5C463; --fstar-on-glow: rgba(245,185,58,0.30);
+  --fstar-toast-bg: #4A3A18; --fstar-toast-line: #C79A33; --fstar-toast-fg: #FFE08A; --fstar-toast-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  --fstar-toast-off-bg: #3A3128; --fstar-toast-off-line: #6B5A48; --fstar-toast-off-fg: #EADDC8;
   }
   html[data-theme="pink"]:not([data-appearance="cream"]) {
     --ground: #1D1317; --card: #2B1D23; --fill: #3B2830; --fill-strong: #4C3540;
@@ -506,10 +519,45 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 .study-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .study-actions .btn { min-height: 50px; }
 .flash-stage {
-  width: 100%; background: var(--card); border-radius: 24px; padding: 22px 18px 18px; min-height: 290px; margin-bottom: 12px;
+  position: relative; width: 100%; background: var(--card); border-radius: 24px; padding: 76px 18px 18px; min-height: 290px; margin-bottom: 12px;
   display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
   cursor: pointer; user-select: none; box-shadow: var(--shadow);
 }
+/* 암기 카드 위 별(☆) 단어장 버튼 (2026-12-22 승인 시안): 카드 오른쪽 위 모서리에 44×44 버튼 + 아래 '단어장' 캐프션.
+   카드 내용은 위 76px을 비워 두어 360px 좁은 화면에서도 긴 단어·배지와 슬 겹치지 않는다. */
+.card-star-wrap {
+  position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: center; gap: 4px; width: 46px; z-index: 4;
+}
+.flash-star-btn {
+  appearance: none; -webkit-appearance: none; cursor: pointer; width: 44px; height: 44px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; border-radius: 14px;
+  background: var(--fstar-bg); border: 1.5px solid var(--fstar-line); color: var(--fstar-ink);
+  transition: transform 120ms ease-out, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.flash-star-btn:active { transform: scale(.94); }
+.flash-star-btn .fstar-glyph { width: 24px; height: 24px; fill: none; stroke: var(--fstar-ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.flash-star-btn.star-on { background: var(--fstar-on-bg); border-color: var(--fstar-on-line); color: var(--fstar-on-stroke); box-shadow: 0 2px 8px var(--fstar-on-glow); }
+.flash-star-btn.star-on .fstar-glyph { fill: var(--fstar-on-fill); stroke: var(--fstar-on-stroke); stroke-width: 1.6; }
+.flash-star-lbl { width: 100%; text-align: center; font-size: 10.5px; line-height: 1.1; font-weight: 800; color: var(--fstar-lbl); white-space: nowrap; }
+.flash-star-btn.star-on + .flash-star-lbl { color: var(--fstar-on-lbl); }
+/* 별을 누를 때 나오는 버터 노랑 토스트 (담음 · 뺌) — 카드 높이를 밀지 않는 fixed 오버레이, 약 1.5초 뒤 사라진다. */
+.flash-star-toast {
+  position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 60; max-width: calc(100vw - 32px); pointer-events: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--fstar-toast-line);
+  background: var(--fstar-toast-bg); color: var(--fstar-toast-fg); box-shadow: var(--fstar-toast-shadow);
+  font-size: 13px; font-weight: 800; line-height: 1.35; white-space: nowrap;
+  animation: starToastPop 1500ms ease both;
+}
+.flash-star-toast.toast-off { background: var(--fstar-toast-off-bg); border-color: var(--fstar-toast-off-line); color: var(--fstar-toast-off-fg); }
+@keyframes starToastPop {
+  0% { opacity: 0; transform: translateX(-50%) translateY(8px) scale(.96); }
+  12% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  82% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-2px) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .flash-star-toast { animation: none; } }
 .flash-side { font-size: 12px; font-weight: 800; color: var(--accent); background: var(--accent-bg); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
 .flash-word { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
 .flash-back-meaning { font-size: 22px; font-weight: 800; line-height: 1.38; text-wrap: balance; max-width: 520px; }
@@ -617,11 +665,11 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 }
 
 /* ---------- 홈 '누적 오답' 탭 (4일 구간별 누적 오답 테스트 · 2026-12-22) ----------
-   홈 탭 막대는 일별 학습 | 누적 오답 | 내 단어장 세 칩이 390px·360px에서 한 줄에 들어온다.
+   홈 탭 막대는 일별 학습 | 누적 오답 | ☆단어장 세 칩이 390px·360px에서 한 줄에 들어온다.
    누적 오답 테스트 설정 카드는 기존 테스트 설정(.test-config)과 같은 모양을 쓰고, 구간 카드(.bw-card)는
    대상이 없으면 부드러운 회색 바탕(--fill)으로 가라앉힌다. quiet/fill·fill-strong 대비 5.4~8.0:1. */
 /* ---------- 홈 폴더/인덱스 탭 (2026-12-22 · 파스텔 인덱스 탭) ----------
-   홈의 세 탭(일별 학습 · 누적 오답 · 내 단어장)과 열린 탭의 내용을 하나의 폴더/인덱스 상자로 묶는다.
+   홈의 세 탭(일별 학습 · 누적 오답 · ☆단어장)과 열린 탭의 내용을 하나의 폴더/인덱스 상자로 묶는다.
    탭마다 다른 파스텔(크림 · 코랄 · 세이지)로 구분하고, 열린 탭은 좀 더 높이 솟아 아래 .folder-sheet(흰 카드 바탕)와
    이음매 없이 이어진다. 열린 탭에 맞춰 시트의 바깥쪽 모서리와 테두리 색이 따라 바뀐다.
    탭 글씨 대비는 4테마 × 라이트/다크 모두 4.5:1 이상(6.53~11.0:1). */
@@ -678,6 +726,17 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .bw-card-sub { margin-top: 6px; font-size: 12.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); overflow-wrap: anywhere; }
 .bw-card-actions { display: flex; gap: 8px; margin-top: 10px; }
 .bw-card-actions .btn { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 10px; white-space: nowrap; }
+/* ---------- 홈 '☆단어장' 탭(2026-12-22): 별표(☆) 단어 전체 모음 · 별표 단어 암기 시작 · 내 단어장은 그 아래 ----------
+   별표 단어 목록은 DAY 세트와 같은 .word-row(단어 + 34px 발음 버튼 + 뜻 + DAY 배지 + ☆ 해제)를 쓰고,
+   출처 배지(.star-src-tag)는 quiet on fill(6.45~8.0:1), 나머지 글씨·버튼·테두리는 기존 토큰이라 대비 4.5:1 이상이다. */
+.star-voca { margin: 0; }
+.star-voca-head { display: flex; align-items: center; gap: 6px; margin: 0 2px 10px; }
+.star-voca-title { margin: 0; font-size: 16px; color: var(--text); }
+.star-start-btn { min-height: 50px; font-size: 15px; margin-bottom: 10px; }
+.star-list { margin-bottom: 0; }
+.star-src-tag { background: var(--fill); color: var(--quiet); }
+.star-empty { margin-top: 0; }
+.star-empty .cat-bubble { margin-bottom: 0; }
 @media (max-width: 380px) {
   .folder-tabs { gap: 3px; }
   .ftab { font-size: 12.5px; padding-left: 2px; padding-right: 2px; }
@@ -1105,6 +1164,8 @@ html[data-crisp="1"] .history-stat,
 html[data-crisp="1"] .bw-preview {
   border: 2px solid var(--line-crisp);
 }
+html[data-crisp="1"] .flash-star-btn { border: 2px solid var(--line-crisp); }
+html[data-crisp="1"] .flash-star-toast { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .folder-tabs { margin-bottom: -2px; }
 html[data-crisp="1"] .ftab { border: 2px solid var(--line-crisp); border-bottom: none; }
 html[data-crisp="1"] .folder-wrap[data-active-tab] .folder-sheet { border: 2px solid var(--line-crisp); }
@@ -2980,6 +3041,24 @@ function getWordStar(setId, wordId) { return Store.getItem("cc_star_" + setId + 
 function toggleWordStar(setId, wordId) {
   Store.setItem("cc_star_" + setId + "_" + wordId, getWordStar(setId, wordId) ? "0" : "1");
 }
+/* 별(☆) 표시한 단어 전체 (2026-12-22): DAY 01–50 과 내 단어장의 모든 세트에서 getWordStar가 참인 단어를 모은다.
+   홈 '☆단어장' 탭의 목록·개수와 starred_all 암기학습(resolveSet)이 함께 쓴다. */
+function getAllStarredItems() {
+  const items = [];
+  for (let n = 1; n <= 50; n++) {
+    const sid = dayId(n);
+    const label = "DAY " + pad2(n);
+    for (const w of getDayWords(n)) {
+      if (w && w.id && getWordStar(sid, w.id)) items.push({ setId: sid, setLabel: label, word: w });
+    }
+  }
+  for (const s of getCustomSets()) {
+    for (const w of (s.words || [])) {
+      if (w && w.id && getWordStar(s.id, w.id)) items.push({ setId: s.id, setLabel: s.title || "내 단어장", word: w });
+    }
+  }
+  return items;
+}
 function getTodayCount() {
   try {
     const raw = Store.getItem("cc_stats_today");
@@ -3969,6 +4048,8 @@ function findWord(id) {
     if (s) for (const w of s.words) if (w.id === id) return w;
   }
   for (const cs of getCustomSets()) for (const w of (cs.words || [])) if (w.id === id) return w;
+  /* 홈 '☆단어장' 탭처럼 세트 화면 밖에서 부를 때: 직접 고친 DAY 단어(nv_day_*)도 찾아 준다 */
+  for (let n = 1; n <= 50; n++) for (const w of getDayWords(n)) if (w.id === id) return w;
   return null;
 }
 function speakById(id) { const w = findWord(id); if (w) speakWord(w); }
@@ -4192,7 +4273,7 @@ let state = {
   view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker | catroom | history
   homeTab: "voca",   // voca | custom
   setId: null,
-  filter: "all",     // all | unmastered | wrong | starred
+  filter: "all",     // all | unmastered | wrong | everwrong
   deck: [],
   idx: 0,
   flipped: false,
@@ -4243,7 +4324,8 @@ let state = {
   catBubble: "",      // 고양이를 쓰다듬었을 때 나오는 말풍선
   catPetCount: 0,     // 쓰다듬은 횟수
   catPetToken: 0,     // 말풍선 자동으로 지우기 토큰
-  sheet: ""           // 지금 열린 시트 종류: "" | "theme"
+  sheet: "",          // 지금 열린 시트 종류: "" | "theme"
+  starToast: null     // 암기 카드 별(☆) 토스트: null | { kind: "on"|"off", text } (2026-12-22)
 };
 let pendingBackup = null;
 
@@ -4254,6 +4336,12 @@ function resolveSet(setId) {
   if (setId === "wrong_all") {
     const items = getAllWrongItems();
     return { id: "wrong_all", title: "전체 오답노트", isWrongMode: true, words: items.map(wrongListItem) };
+  }
+  if (setId === "starred_all") {
+    /* 홈 '☆단어장' 탭의 '별표 단어 암기 시작': 별표 단어 전체를 하나의 덱으로 (2026-12-22).
+       단어마다 원래 세트(_srcSetId)가 있어 학습 진도·오답은 원래 DAY·내 단어장에 기록된다. */
+    const items = getAllStarredItems();
+    return { id: "starred_all", title: "☆단어장", isStarredAll: true, words: items.map(function (it) { return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel }); }) };
   }
   if (isBwTestSetId(setId)) {
     /* 홈 '누적 오답' 탭의 구간별 누적 오답 테스트 범위(bwt_<a>_<b>_<min>_<status>): 조건에 맞는 단어만 담는다 */
@@ -4385,6 +4473,8 @@ function startEverWrongFlash() {
    오답노트에서 바로 시작한 전체 오답복습(everwrong_all)은 중간 화면 없이 오답노트(wrong_all)로 돌아간다 (2026-12-21). */
 function studyBackSetId(s) {
   const id = s ? s.id : "day_01";
+  /* 별표 단어 암기(starred_all): ×·돌아가기는 홈 '☆단어장' 탭으로 (openSet('__star_tab') → goStarTab) */
+  if (id === "starred_all") return "__star_tab";
   if (id === "everwrong_all") return "wrong_all";
   if (s && s.isHistoryWrong) return "history";
   /* 누적 오답 테스트(bwt_*): 그 구간의 '누적 오답' 관리 화면(bwrong_*)으로 돌아간다 */
@@ -4491,7 +4581,7 @@ function normalizeResumeSession(o) {
     idx: idx,
     correct: correct,
     wrong: wrong,
-    filter: (typeof o.filter === "string" && o.filter) ? o.filter : "all",
+    filter: (typeof o.filter === "string" && o.filter && o.filter !== "starred") ? o.filter : "all",
     wrongIds: (function () {
       const arr = [];
       if (Array.isArray(o.wrongIds)) for (const x of o.wrongIds) if (typeof x === "string" && x && arr.indexOf(x) === -1) arr.push(x);
@@ -4828,7 +4918,7 @@ function restoreStudySnapshot(snap) {
   if (finished) idx = deck.length;
   resetStudyTransient();
   state.setId = snap.setId;
-  state.filter = snap.filter || "all";
+  state.filter = (snap.filter === "starred" || !snap.filter) ? "all" : snap.filter;
   state.deck = deck;
   state.idx = idx;
   state.runCorrect = Math.max(0, Math.floor(Number(snap.runCorrect) || 0));
@@ -4856,7 +4946,7 @@ function applyNavSnapshot(snap) {
   const v = snap.view || "home";
   state.view = v;
   state.setId = (v === "home" || v === "picker" || v === "history" || v === "catroom") ? null : (snap.setId || null);
-  state.filter = snap.filter || "all";
+  state.filter = (snap.filter === "starred" || !snap.filter) ? "all" : snap.filter;
   if (snap.homeTab) state.homeTab = snap.homeTab;
   state.pickDays = new Set(Array.isArray(snap.pickDays) ? snap.pickDays : []);
   if (snap.catTab) state.catTab = snap.catTab === "room" ? "room" : "cat";
@@ -4898,6 +4988,8 @@ function goPickerFromTest(setId) {
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function openSet(setId) {
+  /* 별표 단어 암기(starred_all)의 ×·돌아가기: 홈 '☆단어장' 탭으로 (2026-12-22) */
+  if (setId === "__star_tab") { goStarTab(); return; }
   leaveStudyGuard();
   stopSpeak();
   if (setId === "history") {
@@ -4925,9 +5017,42 @@ function goHome() {
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
+/* 홈 '☆단어장' 탭으로 돌아가기: ☆단어장 탭은 homeTab === "custom" */
+function goStarTab() { state.homeTab = "custom"; goHome(); }
 function setHomeTab(t) { state.homeTab = t; render(); }
-function setFilter(f) { state.filter = f; render(); }
+/* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터는 전체(all)로 안전하게 되돌린다 */
+function setFilter(f) { state.filter = (f === "starred") ? "all" : f; render(); }
 function onToggleStar(sid, wid) { toggleWordStar(sid, wid); render(); }
+/* 암기 카드 위 별(☆) 단어장 버튼 (2026-12-22 승인 시안): 카드를 뒤집지 않고 별표만 토글하고,
+   담으면 '★ 단어장에 담았다냥!' · 빼면 '단어장에서 뺐다냥!' 토스트를 약 1.5초 보여 준다.
+   연달아 누르면 이전 타이머를 지우고 새로 1.5초를 센다(반복 탭해도 깔끔하게 다시 보인다). */
+let flashStarToastTimer = 0;
+let flashStarToastSeq = 0;
+function clearFlashStarToast() {
+  flashStarToastSeq++;
+  if (flashStarToastTimer) { try { clearTimeout(flashStarToastTimer); } catch (e) {} flashStarToastTimer = 0; }
+  state.starToast = null;
+}
+function onToggleFlashStar(sid, wid) {
+  toggleWordStar(sid, wid);
+  const on = getWordStar(sid, wid);
+  flashStarToastSeq++;
+  if (flashStarToastTimer) { try { clearTimeout(flashStarToastTimer); } catch (e) {} flashStarToastTimer = 0; }
+  const seq = flashStarToastSeq;
+  state.starToast = on ? { kind: "on", text: "★ 단어장에 담았다냥!" } : { kind: "off", text: "단어장에서 뺐다냥!" };
+  flashStarToastTimer = setTimeout(function () {
+    flashStarToastTimer = 0;
+    if (seq !== flashStarToastSeq) return;
+    state.starToast = null;
+    if (state.view === "flash") render();
+  }, 1500);
+  render();
+}
+function flashStarToastHtml() {
+  const t = state.starToast;
+  if (!t) return "";
+  return '<div class="flash-star-toast ' + (t.kind === "on" ? "toast-on" : "toast-off") + '" id="flash-star-toast" role="status" aria-live="polite">' + esc(t.text) + '</div>';
+}
 function markWrongSolved(sid, wid) { clearWrong(sid, wid); setWordProg(sid, wid, "known"); render(); }
 
 function showNote(text) {
@@ -4943,6 +5068,7 @@ function showNote(text) {
 /* ---------- 학습 시작 ---------- */
 /* 새 학습을 열 때마다 문제별 임시 상태를 깨끗하게 되돌린다 (startStudy·이어서 하기 공통) */
 function resetStudyTransient() {
+  clearFlashStarToast();
   state.flipped = false;
   state.quizAnswered = null;
   state.quizScore = 0;
@@ -4996,9 +5122,24 @@ function askResumeModal(mode, info) {
     '</div>'
   );
 }
+/* 홈 '☆단어장' 탭의 '별표 단어 암기 시작' (2026-12-22): 별표 단어 전체를 암기 덱(starred_all)으로 연다.
+   단어마다 원래 세트(_srcSetId)가 있어 진도·오답은 원래 DAY·내 단어장에 기록되고, cc_resume도 'starred_all|flash'로
+   남아 홈 '이어서 하기'·이어서 모달·앱 안 뒤로 가기가 그대로 동작한다. */
+function startStarredFlash() {
+  if (!getAllStarredItems().length) { showNote("아직 별(☆) 표시한 단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!"); return; }
+  stopSpeak();
+  state.setId = "starred_all";
+  state.filter = "all";
+  startStudy("flash");
+  /* flash로 들어가지 못했으면('n/m번부터 이어서 할까요?' 모달) 홈 상태 그대로 둔다. 모달의 선택은 resumeAskSetId로 처리된다. */
+  if (state.view !== "flash") state.setId = null;
+}
 function startStudy(mode, overrideFilter, opts) {
   opts = opts || {};
   if (!RESUME_MODES[mode]) mode = "flash";
+  /* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터가 남아 있으면 전체(all)로 되돌린다 */
+  if (state.filter === "starred") state.filter = "all";
+  if (overrideFilter === "starred") overrideFilter = "all";
   /* 다른 모드의 학습에서 바로 넘어올 때: 지금 학습 진행·타이머를 먼저 저장해 둔다 */
   const curMode0 = resumeModeForView(state.view);
   if (curMode0 && curMode0 !== mode) leaveStudyGuard();
@@ -5020,9 +5161,6 @@ function startStudy(mode, overrideFilter, opts) {
   } else if (f === "wrong") {
     pool = pool.filter(function (w) { return getWrongCount(w._srcSetId || s.id, w.id) > 0; });
     if (!pool.length) { showNote("이 세트에는 아직 오답 단어가 없어요. 냥!"); return; }
-  } else if (f === "starred") {
-    pool = pool.filter(function (w) { return getWordStar(w._srcSetId || s.id, w.id); });
-    if (!pool.length) { showNote("중요 표시한 단어가 없어요. 별을 눌러 표시해 보세요, 냥!"); return; }
   }
   /* 이 세트·모드에 이어서 할 중단 기록이 있었는지 (있으면 이어서 하기/처음부터를 이미 골랐거나, 아래에서 지운다) */
   const hadSavedResume = Boolean(resumeInfoByKey(resumeKeyOf(state.setId, mode)));
@@ -5041,7 +5179,7 @@ function startStudy(mode, overrideFilter, opts) {
   state.idx = 0;
   /* 중단 기록 없이 암기학습을 '전체'로 새로 시작할 때(오답 전용 세트 제외):
      앞쪽부터 이미 외운(known) 단어는 건너뛰고 첫 미암기 단어부터 연다. 첫 단어가 미암기이거나 모두 외웠으면 0번 그대로. */
-  if (mode === "flash" && f === "all" && !s.isWrongMode && !hadSavedResume && !opts.fromBeginning && !sampledDeck) {
+  if (mode === "flash" && f === "all" && !s.isWrongMode && !s.isStarredAll && !hadSavedResume && !opts.fromBeginning && !sampledDeck) {
     for (let i = 0; i < pool.length; i++) {
       if (getWordProg(pool[i]._srcSetId || s.id, pool[i].id) !== "known") {
         if (i > 0) state.idx = i;
@@ -5076,7 +5214,7 @@ function resumeFromInfo(info) {
   const sess = info.session, mode = sess.mode;
   stopSpeak();
   state.setId = sess.setId;
-  state.filter = sess.filter || "all";
+  state.filter = (sess.filter === "starred" || !sess.filter) ? "all" : sess.filter;
   state.deck = info.deck;
   state.idx = info.idx;
   resetStudyTransient();
@@ -5201,7 +5339,9 @@ function renderHome() {
   const everWrongCount = getAllEverWrongItems().length;
   const todayCount = getTodayCount();
   const nextDay = days.find(function (d) { return d.words.length > 0 && dayStats[d.num].pct < 100; }) || days[0];
-  const customCount = getCustomSets().length;
+  /* 홈 '☆단어장' 탭: 별표(☆) 표시한 단어 전체 수를 탭 이름 옆에 보여 준다 (2026-12-22) */
+  const starItems = getAllStarredItems();
+  const starCount = starItems.length;
   const blocks = BLOCKS.map(function (b) {
     const slice = days.slice(b.start - 1, b.end);
     return { start: b.start, end: b.end, slice: slice, hasWords: slice.some(function (d) { return d.words.length > 0; }), wrongs: getBlockWrongItems(b.start, b.end) };
@@ -5260,7 +5400,7 @@ function renderHome() {
       <div class="folder-tabs" role="tablist" aria-label="홈 구분">
         <button type="button" class="ftab ftab-voca${state.homeTab === "voca" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "voca"}" data-home-tab="voca" onclick="setHomeTab('voca')"><span class="ftab-dot" aria-hidden="true"></span>일별 학습</button>
         <button type="button" class="ftab ftab-bw${state.homeTab === "bwrong" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "bwrong"}" data-home-tab="bwrong" onclick="setHomeTab('bwrong')"><span class="ftab-dot" aria-hidden="true"></span>누적 오답${bwTotal ? " (" + bwTotal + ")" : ""}</button>
-        <button type="button" class="ftab ftab-cu${state.homeTab === "custom" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "custom"}" data-home-tab="custom" onclick="setHomeTab('custom')"><span class="ftab-dot" aria-hidden="true"></span>내 단어장${customCount ? " (" + customCount + ")" : ""}</button>
+        <button type="button" class="ftab ftab-cu${state.homeTab === "custom" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "custom"}" data-home-tab="custom" onclick="setHomeTab('custom')"><span class="ftab-dot" aria-hidden="true"></span>☆단어장${starCount ? " (" + starCount + ")" : ""}</button>
       </div>
       <div class="folder-sheet" role="tabpanel">
 
@@ -5309,7 +5449,7 @@ function renderHome() {
           </button>`;
           })() : ""}`;
       }).join("")}
-    ` : (state.homeTab === "bwrong" ? renderBwTab(blocks) : renderCustomSetsTab())}
+    ` : (state.homeTab === "bwrong" ? renderBwTab(blocks) : renderCustomSetsTab(starItems))}
       </div>
     </div>
   `;
@@ -5397,7 +5537,45 @@ function renderBwTab(blocks) {
     `<div class="bw-list" id="bw-list">${blocks.map(function (b) { return bwBlockCardHtml(b, pref); }).join("")}</div>`;
 }
 
-function renderCustomSetsTab() {
+/* ---------- 그리기: 홈 '☆단어장' 탭의 별표 단어 모음 (2026-12-22) ----------
+   탭 맨 위에 '☆ 별표 단어 (N개)' 섹션을 두고, N>0이면 '별표 단어 암기 시작' 버튼(startStarredFlash)과
+   단어 줄(단어 + 34px 발음 버튼 + 뜻 + 출처 DAY 배지 + ☆ 해제 버튼)을, N=0이면 빈 안내 카드를 보여 준다.
+   그 아래에는 기존 '새 단어장 만들기'와 사용자가 만든 단어장 목록을 그대로 둔다. */
+function starredTabSectionHtml(starItems) {
+  const items = starItems || getAllStarredItems();
+  const n = items.length;
+  const head = `<div class="star-voca-head"><h2 class="card-title star-voca-title" id="star-voca-title">☆ 별표 단어 (${n}개)</h2></div>`;
+  if (!n) {
+    return `<section class="star-voca" id="star-voca" aria-label="별표 단어">
+      ${head}
+      <div class="card empty-card star-empty" id="star-empty">
+        <div class="done-cat" aria-hidden="true">${catSvg("body")}</div>
+        <div class="cat-bubble star-empty-msg">아직 별(☆) 표시한 단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!</div>
+      </div>
+    </section>`;
+  }
+  const rows = items.map(function (it) {
+    const sid = it.setId, w = it.word;
+    return `<div class="word-row star-row" data-star-set="${esc(sid)}" data-star-word="${esc(w.id)}">
+      <div class="word-main" onclick="speakById('${esc(w.id)}')">
+        <span class="word-front">
+          ${wordHeadHtml(w)}
+          <span class="word-tags"><span class="tag star-src-tag">${esc(it.setLabel)}</span></span>
+        </span>
+        <span class="word-back">${esc(w.back)}</span>
+      </div>
+      <button type="button" class="icon-btn plain star-on star-remove-btn" onclick="onToggleStar('${esc(sid)}','${esc(w.id)}')" aria-label="중요 표시">${icon("star")}</button>
+    </div>`;
+  }).join("");
+  return `<section class="star-voca" id="star-voca" aria-label="별표 단어">
+    ${head}
+    <button type="button" class="btn btn-key btn-block star-start-btn" id="star-start-btn" onclick="startStarredFlash()" aria-label="별표 단어 암기 시작">${icon("play")} 별표 단어 암기 시작</button>
+    <div class="card list-card star-list" id="star-list">${rows}</div>
+  </section>`;
+}
+
+function renderCustomSetsTab(starItems) {
+  const starHtml = starredTabSectionHtml(starItems);
   const custom = getCustomSets();
   const addBtn = `
     <button class="pick-btn" onclick="openCreateSetModal()">
@@ -5409,14 +5587,14 @@ function renderCustomSetsTab() {
       ${icon("chevron-right", "quiet")}
     </button>`;
   if (!custom.length) {
-    return addBtn + `
+    return starHtml + addBtn + `
       <div class="card empty-card">
         <div class="done-cat" aria-hidden="true">${catSvg("body")}</div>
         <div class="cat-bubble">아직 내 단어장이 없어요, 냥</div>
         <p class="quiet small" style="margin:0;line-height:1.55">직접 단어를 넣거나 AI에게 세트를 만들어 달라고 해보세요.</p>
       </div>`;
   }
-  return addBtn + `
+  return starHtml + addBtn + `
     <div class="set-grid" style="margin-top:12px">
       ${custom.map(function (s) {
         const st = setStats(s.id, s.words || []);
@@ -5493,7 +5671,7 @@ function renderWrongView() {
         <div class="done-cat" aria-hidden="true">${catSvg("happy")}</div>
         <div class="cat-bubble">오답이 하나도 없어요! 냥~</div>
         <div class="done-title">완벽해요!</div>
-        <p class="quiet small" style="margin:6px 0 0;line-height:1.55">스펠·뜻 말하기·암기학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
+        <p class="quiet small" style="margin:6px 0 0;line-height:1.55">스펠·뜻 말하기·암기학습에서 틀리거나 “아직 헷갈린다냥”을 누른 단어가 여기에 모여요.</p>
       </div>` + homeBackHtml();
   }
   const summary = `
@@ -5570,7 +5748,7 @@ function renderWrongSetView() {
         <div class="done-cat" aria-hidden="true">${catSvg("happy")}</div>
         <div class="cat-bubble">오답이 하나도 없어요! 냥~</div>
         <div class="done-title">완벽해요!</div>
-        <p class="quiet small" style="margin:6px 0 16px;line-height:1.55">${emptyWhat} 아직 오답 단어가 없어요. 학습에서 틀리거나 “아직 헷갈려요”를 누른 단어가 여기에 모여요.</p>
+        <p class="quiet small" style="margin:6px 0 16px;line-height:1.55">${emptyWhat} 아직 오답 단어가 없어요. 학습에서 틀리거나 “아직 헷갈린다냥”을 누른 단어가 여기에 모여요.</p>
         <button class="btn btn-key" onclick="${back}">돌아가기</button>
       </div>` + homeBackHtml();
   }
@@ -5642,13 +5820,14 @@ function clearWrongScope() {
 function renderSetDetail() {
   const s = resolveSet(state.setId);
   if (!s) { state.view = "home"; return renderHome(); }
+  /* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터가 남아 있으면 전체(all)로 되돌린다 */
+  if (state.filter === "starred") state.filter = "all";
   const st = setStats(s.id, s.words);
   const words = s.words.filter(function (w) {
     const sid = w._srcSetId || s.id;
     if (state.filter === "unmastered") return getWordProg(sid, w.id) !== "known";
     if (state.filter === "wrong") return getWrongCount(sid, w.id) > 0;
     if (state.filter === "everwrong") return getWrongHistory(sid, w.id).everWrong;
-    if (state.filter === "starred") return getWordStar(sid, w.id);
     return true;
   });
   const canEdit = Boolean(s.dayNum || s.isCustom);
@@ -5741,7 +5920,6 @@ function renderSetDetail() {
         ${filterChip("unmastered", "미암기 " + (st.total - st.known))}
         ${filterChip("wrong", "미해결 " + st.wrong)}
         ${filterChip("everwrong", "누적 " + st.everWrong)}
-        ${filterChip("starred", "중요 " + st.starred)}
       </div>
     </div>
 
@@ -5803,7 +5981,6 @@ function renderFlash() {
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
-        <button class="icon-btn plain ${starred ? "star-on" : ""}" onclick="onToggleStar('${esc(sid)}','${esc(w.id)}')" aria-label="중요 표시">${icon("star")}</button>
         <button class="icon-btn" onclick="toggleReverse()" aria-label="앞뒤 전환">${icon("repeat")}</button>
       </div>
     </div>
@@ -5813,6 +5990,12 @@ function renderFlash() {
     </div>
 
     <div class="flash-stage" onclick="flipCard()" role="button" tabindex="0" aria-label="카드 뒤집기">
+      <div class="card-star-wrap" onclick="event.stopPropagation()">
+        <button type="button" class="flash-star-btn${starred ? " star-on" : ""}" id="flash-star-btn" data-flash-star="1" onclick="onToggleFlashStar('${esc(sid)}','${esc(w.id)}')" aria-label="${starred ? "단어장에서 빼기" : "단어장에 담기"}" aria-pressed="${starred ? "true" : "false"}">
+          <svg class="fstar-glyph" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.6 14.9 8.5 21.4 9.4 16.7 14 17.8 20.5 12 17.4 6.2 20.5 7.3 14 2.6 9.4 9.1 8.5 12 2.6"></polygon></svg>
+        </button>
+        <span class="flash-star-lbl" aria-hidden="true">단어장</span>
+      </div>
       ${face}
       ${showBack
         ? (hasEx ? `<button type="button" class="btn btn-accent flash-play" onclick="event.stopPropagation();speakExampleById('${esc(w.id)}')">${icon("play")} 예문 듣기</button>` : "")
@@ -5823,9 +6006,10 @@ function renderFlash() {
     </div>
 
     <div class="study-actions">
-      <button class="btn btn-red" onclick="answerFlash('learning')">${icon("rotate-ccw")} 아직 헷갈려요</button>
-      <button class="btn btn-green" onclick="answerFlash('known')">${icon("check")} 외웠어요</button>
+      <button class="btn btn-red" onclick="answerFlash('learning')">${icon("rotate-ccw")} 아직 헷갈린다냥</button>
+      <button class="btn btn-green" onclick="answerFlash('known')">${icon("check")} 외웠다냥</button>
     </div>
+    ${flashStarToastHtml()}
     ${homeBackHtml()}`;
 }
 
@@ -6992,6 +7176,7 @@ function renderPicker() {
 /* ---------- 그리기: 홈 이벤트 ---------- */
 function flipCard() {
   if (state.flashMeaningListening) stopFlashMeaningRecord(true);
+  clearFlashStarToast();
   state.flipped = !state.flipped;
   const w = state.deck[state.idx];
   render();
@@ -6999,6 +7184,7 @@ function flipCard() {
 }
 function toggleReverse() {
   if (state.flashMeaningListening) stopFlashMeaningRecord(true);
+  clearFlashStarToast();
   state.reverseSide = !state.reverseSide; state.flipped = false;
   state.flashMeaningResult = null;
   state.flashMeaningMarkedWrong = false;
@@ -7023,6 +7209,7 @@ function recordFlashAnswer(prog) {
 /* 암기 카드를 다음 장으로 넘긴다. */
 function advanceFlash() {
   stopSpeak();
+  clearFlashStarToast();
   state.idx++;
   state.flipped = false;
   state.flashMeaningResult = null;
