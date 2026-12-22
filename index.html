@@ -833,12 +833,12 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 
 /* 학습 완료: 고양이 얼굴 도장이 쾅 찍힌다 */
 .done-stamp-row { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 6px 0 18px; }
-.done-stamp { position: relative; width: 112px; height: 112px; margin-bottom: 10px; transform: rotate(-9deg); animation: stampSlam 560ms cubic-bezier(.2,.8,.25,1.25) both; }
+.done-stamp { position: relative; width: 112px; height: 112px; margin-bottom: 26px; transform: rotate(-9deg); animation: stampSlam 560ms cubic-bezier(.2,.8,.25,1.25) both; }
 /* 완료 도장 아래쪽 링에 살짝 걸치는 '참 잘했다냥' (2026-12-22 승인 시안: Bagel Fat One · 연하게 · -5deg · 흰 얇은 그림자) */
 .done-stamp-cheer {
-  position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%) rotate(-5deg);
+  position: absolute; left: 50%; bottom: -11px; transform: translateX(-50%) rotate(-5deg);
   font-family: "Bagel Fat One", Jua, "Arial Rounded MT Bold", "Apple SD Gothic Neo", sans-serif; font-weight: 400;
-  font-size: 25px; line-height: 1; letter-spacing: 0.2px; white-space: nowrap;
+  font-size: 24px; line-height: 1; letter-spacing: 0.2px; white-space: nowrap;
   color: rgba(198, 74, 58, 0.44);
   text-shadow: 0 0 2px rgba(255,255,255,0.9), 0 0 6px rgba(255,255,255,0.75);
   pointer-events: none; z-index: 5;
@@ -865,7 +865,7 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 }
 
 .done-card { background: var(--card); border-radius: 24px; padding: 20px 20px 20px; text-align: center; box-shadow: var(--shadow); overflow: hidden; }
-.done-stamp-row { margin-top: 2px; }
+.done-stamp-row { margin-top: 18px; }
 .done-reset-row { margin-top: 10px; display: flex; justify-content: center; }
 .done-reset-btn { min-height: 44px; font-size: 13px; }
 .done-cat { width: 132px; height: 132px; margin: 0 auto 2px; }
