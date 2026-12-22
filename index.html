@@ -17,6 +17,8 @@
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="소희보카">
+<meta name="application-name" content="소희보카">
 <style>
 /* 이 페이지가 될 수 있는 것 세 가지:
    1) 고양이 발바닥 도장을 찍는 크림색 학습 수첩 — 따뜻한 크림 종이, 코코아 갈색 잉크, 생강고양이 주황 도장
@@ -58,6 +60,7 @@
   --hero-b: #FFDFBD;
   --hero-text: #2B1E12;
   --hero-paw: #E79B54;
+  --date-chip-bg: #F6D7B9; --date-chip-fg: #8F371E;
   /* 또렷하게(data-crisp="1")일 때 쓰는 진한 테두리·글씨 값 */
   --line-crisp: #9C7C50;
   --text-crisp: #17100A;
@@ -81,7 +84,7 @@ html[data-theme="pink"] {
   --accent: #A6335B; --accent-bg: #FBDDE2; --on-accent: #FFFAF9;
   --key: #5B2B3E; --on-key: #FFF7F9;
   --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #FFE8E0; --hero-b: #FDD6C9; --hero-text: #32211D; --hero-paw: #E58FA8;
+  --hero-a: #FFE8E0; --hero-b: #FDD6C9; --hero-text: #32211D; --hero-paw: #E58FA8; --date-chip-bg: #F7C9D3; --date-chip-fg: #8E2348;
   --shadow: 0 2px 0 rgb(91 43 62 / .05);
   --line-crisp: #B27388; --text-crisp: #231216; --quiet-crisp: #46262F; --faint-crisp: #5B3A44;
   --pick-a: #FDE9EC; --pick-b: #FAD4DC; --pick-line: #E9B3C3;
@@ -93,7 +96,7 @@ html[data-theme="green"] {
   --accent: #176B5B; --accent-bg: #D5EFDF; --on-accent: #F7FFFA;
   --key: #254A3D; --on-key: #F2FFF8;
   --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #E3EFD2; --hero-b: #D2E5BC; --hero-text: #1F2E20; --hero-paw: #6BBF9E;
+  --hero-a: #E3EFD2; --hero-b: #D2E5BC; --hero-text: #1F2E20; --hero-paw: #6BBF9E; --date-chip-bg: #C3E3CB; --date-chip-fg: #11584B;
   --shadow: 0 2px 0 rgb(31 52 40 / .05);
   --line-crisp: #5F8F76; --text-crisp: #10201A; --quiet-crisp: #2A4436; --faint-crisp: #3D5A48;
   --pick-a: #E2F4E9; --pick-b: #CDEBD9; --pick-line: #A6D2B9;
@@ -105,7 +108,7 @@ html[data-theme="sky"] {
   --accent: #235C96; --accent-bg: #D5E6F4; --on-accent: #F8FBFF;
   --key: #243A55; --on-key: #F3F8FF;
   --green: #1D7749; --green-bg: #DDF2E3; --red: #AE241C; --red-bg: #FBE1DC; --amber: #855004; --amber-bg: #FCEFC5;
-  --hero-a: #DFEBEF; --hero-b: #CBDFEA; --hero-text: #1C2832; --hero-paw: #7FB0DE;
+  --hero-a: #DFEBEF; --hero-b: #CBDFEA; --hero-text: #1C2832; --hero-paw: #7FB0DE; --date-chip-bg: #C4DBEF; --date-chip-fg: #1D4E80;
   --shadow: 0 2px 0 rgb(30 42 59 / .05);
   --line-crisp: #5F86A8; --text-crisp: #0F1820; --quiet-crisp: #2C3F4D; --faint-crisp: #405566;
   --pick-a: #E0EDF8; --pick-b: #CBDEF1; --pick-line: #A4C3DF;
@@ -119,7 +122,7 @@ html[data-appearance="dark"] {
   --key: #F4A96B; --on-key: #2B190C;
   --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
   --shadow: none;
-  --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54;
+  --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54; --date-chip-bg: #5E3A1F; --date-chip-fg: #FFC08A;
   --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
   --pick-a: #45311F; --pick-b: #3A291B; --pick-line: #6E4E31;
   --ftab-voca-bg: #3A3026; --ftab-voca-fg: #E6D6C2; --ftab-voca-line: #5B4B3C;
@@ -136,7 +139,7 @@ html[data-theme="pink"][data-appearance="dark"] {
   --accent: #FF9EBD; --accent-bg: #4E2838; --on-accent: #36121F;
   --key: #FFA6C2; --on-key: #3A1522;
   --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-  --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8;
+  --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8; --date-chip-bg: #632F47; --date-chip-fg: #FFC0D4;
   --shadow: none;
   --line-crisp: #B08C9B; --text-crisp: #FFFFFF; --quiet-crisp: #F3E2E8; --faint-crisp: #D8C0CA;
   --pick-a: #4B2A38; --pick-b: #3F2330; --pick-line: #7A475C;
@@ -150,7 +153,7 @@ html[data-theme="green"][data-appearance="dark"] {
   --accent: #7EDDBE; --accent-bg: #1E4238; --on-accent: #062A20;
   --key: #86E0C4; --on-key: #06291F;
   --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-  --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA;
+  --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA; --date-chip-bg: #1F5044; --date-chip-fg: #9EEBD2;
   --shadow: none;
   --line-crisp: #7FA795; --text-crisp: #FFFFFF; --quiet-crisp: #D8EEE0; --faint-crisp: #B6CFBF;
   --pick-a: #214438; --pick-b: #1B392F; --pick-line: #3C6B5A;
@@ -164,7 +167,7 @@ html[data-theme="sky"][data-appearance="dark"] {
   --accent: #86C0F5; --accent-bg: #1D3A57; --on-accent: #0A1D31;
   --key: #8CC5F7; --on-key: #0A1D31;
   --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-  --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE;
+  --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE; --date-chip-bg: #264C70; --date-chip-fg: #A9D3FA;
   --shadow: none;
   --line-crisp: #7F9AB4; --text-crisp: #FFFFFF; --quiet-crisp: #D3E2F2; --faint-crisp: #B0C4D8;
   --pick-a: #203D58; --pick-b: #1A3248; --pick-line: #3C5E80;
@@ -183,7 +186,7 @@ html[data-theme="sky"][data-appearance="dark"] {
     --key: #F4A96B; --on-key: #2B190C;
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
     --shadow: none;
-    --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54;
+    --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54; --date-chip-bg: #5E3A1F; --date-chip-fg: #FFC08A;
     --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
     --pick-a: #45311F; --pick-b: #3A291B; --pick-line: #6E4E31;
   --ftab-voca-bg: #3A3026; --ftab-voca-fg: #E6D6C2; --ftab-voca-line: #5B4B3C;
@@ -200,7 +203,7 @@ html[data-theme="sky"][data-appearance="dark"] {
     --accent: #FF9EBD; --accent-bg: #4E2838; --on-accent: #36121F;
     --key: #FFA6C2; --on-key: #3A1522;
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-    --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8;
+    --hero-a: #4E2A3A; --hero-b: #3A1F2C; --hero-text: #FCEFF3; --hero-paw: #E58FA8; --date-chip-bg: #632F47; --date-chip-fg: #FFC0D4;
     --shadow: none;
     --line-crisp: #B08C9B; --text-crisp: #FFFFFF; --quiet-crisp: #F3E2E8; --faint-crisp: #D8C0CA;
     --pick-a: #4B2A38; --pick-b: #3F2330; --pick-line: #7A475C;
@@ -214,7 +217,7 @@ html[data-theme="sky"][data-appearance="dark"] {
     --accent: #7EDDBE; --accent-bg: #1E4238; --on-accent: #062A20;
     --key: #86E0C4; --on-key: #06291F;
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-    --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA;
+    --hero-a: #1E4238; --hero-b: #173229; --hero-text: #EAF7EE; --hero-paw: #6BC7AA; --date-chip-bg: #1F5044; --date-chip-fg: #9EEBD2;
     --shadow: none;
     --line-crisp: #7FA795; --text-crisp: #FFFFFF; --quiet-crisp: #D8EEE0; --faint-crisp: #B6CFBF;
     --pick-a: #214438; --pick-b: #1B392F; --pick-line: #3C6B5A;
@@ -228,7 +231,7 @@ html[data-theme="sky"][data-appearance="dark"] {
     --accent: #86C0F5; --accent-bg: #1D3A57; --on-accent: #0A1D31;
     --key: #8CC5F7; --on-key: #0A1D31;
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
-    --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE;
+    --hero-a: #1D3A57; --hero-b: #142A42; --hero-text: #EBF3FB; --hero-paw: #7FB0DE; --date-chip-bg: #264C70; --date-chip-fg: #A9D3FA;
     --shadow: none;
     --line-crisp: #7F9AB4; --text-crisp: #FFFFFF; --quiet-crisp: #D3E2F2; --faint-crisp: #B0C4D8;
     --pick-a: #203D58; --pick-b: #1A3248; --pick-line: #3C5E80;
@@ -344,7 +347,13 @@ label.btn { cursor: pointer; }
 }
 .hero-top { display: flex; align-items: center; gap: 6px; }
 .hero-text { flex: 1; min-width: 0; position: relative; z-index: 1; }
-.hero-label { font-size: 13px; font-weight: 700; opacity: .8; margin-bottom: 2px; }
+.hero-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.hero-label-text { opacity: .82; }
+.hero-date-badge {
+  display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; line-height: 1.35;
+  background: var(--date-chip-bg); color: var(--date-chip-fg);
+  font-size: 12.5px; font-weight: 800; letter-spacing: -0.2px; white-space: nowrap;
+}
 .hero-num { font-family: Jua, Pretendard, sans-serif; font-size: 40px; line-height: 1.05; }
 .hero-num span { font-size: 18px; margin-left: 4px; opacity: .8; }
 .hero-sub { margin-top: 8px; font-size: 13px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; opacity: .9; }
@@ -1204,6 +1213,7 @@ html[data-crisp="1"] .bw-preview {
 }
 html[data-crisp="1"] .flash-star-btn { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .flash-star-toast { border: 2px solid var(--line-crisp); }
+html[data-crisp="1"] .hero-date-badge { border: 2px solid var(--line-crisp); padding: 1px 8px; }
 html[data-crisp="1"] .folder-tabs { margin-bottom: -2px; }
 html[data-crisp="1"] .ftab { border: 2px solid var(--line-crisp); border-bottom: none; }
 html[data-crisp="1"] .folder-wrap[data-active-tab] .folder-sheet { border: 2px solid var(--line-crisp); }
@@ -1218,6 +1228,7 @@ html[data-crisp="1"] .meaning-full { border-top: 2px dashed var(--line-crisp); }
 html[data-crisp="1"] .pick-bar { border-top: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .history-wrongs { border-top: 2px dashed var(--line-crisp); }
 html[data-crisp="1"] .hero-label,
+html[data-crisp="1"] .hero-label-text,
 html[data-crisp="1"] .hero-sub,
 html[data-crisp="1"] .hero-num span,
 html[data-crisp="1"] .tp-label,
@@ -1367,11 +1378,86 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
       <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
     </g>
-    <g id="cat-face-base"><use href="#cat-base" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
-    <g id="cat-face-base-calico"><use href="#cat-base-calico" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
-    <g id="cat-face-base-black"><use href="#cat-base-black" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
-    <g id="cat-face-base-white"><use href="#cat-base-white" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
-    <g id="cat-face-base-tabby"><use href="#cat-base-tabby" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
+    <g id="cat-head">
+      <!-- 귀 (머리 뒤) -->
+      <path d="M34 37.75 L41.5 16 Q43.75 11.5 46.75 16 L55 28.75 Z" fill="#FFD99A"/>
+      <path d="M85 28.75 L93.25 16 Q96.25 11.5 98.5 16 L106 37.75 Z" fill="#FFD99A"/>
+      <path d="M34.75 29.5 L39.25 18.25 Q40.75 15.25 42.25 18.25 L46 25.75 Z" fill="#FFC2A8"/>
+      <path d="M94 25.75 L97.75 18.25 Q99.25 15.25 100.75 18.25 L105.25 29.5 Z" fill="#FFC2A8"/>
+      <!-- 머리 (넙적한 볼) -->
+      <path d="M22 57.25 C19 34.75 37.75 28 70 28 C102.25 28 121 34.75 118 57.25 C115.75 79 96.25 88 70 88 C43.75 88 24.25 79 22 57.25 Z" fill="#FFD99A"/>
+      <g clip-path="url(#clip-cat-head)"><ellipse cx="70" cy="26.5" rx="16.5" ry="9" fill="#F3BE7A" opacity=".62"/><path d="M64 21.25 L64 31.75 M70 19.75 L70 32.5 M76 21.25 L76 31.75" fill="none" stroke="#D99346" stroke-width="2.3" stroke-linecap="round" opacity=".75"/></g>
+      <!-- 끊어진 도톰한 다크브라운 선 -->
+      <path d="M34 33.25 L41.5 16 Q43.75 12.25 46.75 16 L54.25 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60.25 28 L79.75 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+      <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+    </g>
+    <g id="cat-head-calico">
+      <!-- 귀 (머리 뒤) -->
+      <path d="M34 37.75 L41.5 16 Q43.75 11.5 46.75 16 L55 28.75 Z" fill="#FFF8EC"/>
+      <path d="M85 28.75 L93.25 16 Q96.25 11.5 98.5 16 L106 37.75 Z" fill="#FFF8EC"/>
+      <path d="M34.75 29.5 L39.25 18.25 Q40.75 15.25 42.25 18.25 L46 25.75 Z" fill="#FFC4CB"/>
+      <path d="M94 25.75 L97.75 18.25 Q99.25 15.25 100.75 18.25 L105.25 29.5 Z" fill="#FFC4CB"/>
+      <!-- 머리 (넙적한 볼) -->
+      <path d="M22 57.25 C19 34.75 37.75 28 70 28 C102.25 28 121 34.75 118 57.25 C115.75 79 96.25 88 70 88 C43.75 88 24.25 79 22 57.25 Z" fill="#FFF8EC"/>
+      <g clip-path="url(#clip-cat-head-calico)"><ellipse cx="34" cy="34.75" rx="22.5" ry="16.5" fill="#F2AD6E" opacity=".92"/><ellipse cx="109" cy="36.25" rx="19.5" ry="15" fill="#6A594D" opacity=".88"/></g>
+      <!-- 끊어진 도톰한 다크브라운 선 -->
+      <path d="M34 33.25 L41.5 16 Q43.75 12.25 46.75 16 L54.25 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60.25 28 L79.75 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+      <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+    </g>
+    <g id="cat-head-black">
+      <!-- 귀 (머리 뒤) -->
+      <path d="M34 37.75 L41.5 16 Q43.75 11.5 46.75 16 L55 28.75 Z" fill="#574D49"/>
+      <path d="M85 28.75 L93.25 16 Q96.25 11.5 98.5 16 L106 37.75 Z" fill="#574D49"/>
+      <path d="M34.75 29.5 L39.25 18.25 Q40.75 15.25 42.25 18.25 L46 25.75 Z" fill="#937C7C"/>
+      <path d="M94 25.75 L97.75 18.25 Q99.25 15.25 100.75 18.25 L105.25 29.5 Z" fill="#937C7C"/>
+      <!-- 머리 (넙적한 볼) -->
+      <path d="M22 57.25 C19 34.75 37.75 28 70 28 C102.25 28 121 34.75 118 57.25 C115.75 79 96.25 88 70 88 C43.75 88 24.25 79 22 57.25 Z" fill="#574D49"/>
+      
+      <!-- 끊어진 도톰한 다크브라운 선 -->
+      <path d="M34 33.25 L41.5 16 Q43.75 12.25 46.75 16 L54.25 28" fill="none" stroke="#34281F" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60.25 28 L79.75 28" fill="none" stroke="#34281F" stroke-width="4.1" stroke-linecap="round"/>
+      <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#34281F" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#34281F" stroke-width="4.1" stroke-linecap="round"/>
+    </g>
+    <g id="cat-head-white">
+      <!-- 귀 (머리 뒤) -->
+      <path d="M34 37.75 L41.5 16 Q43.75 11.5 46.75 16 L55 28.75 Z" fill="#FFFDF9"/>
+      <path d="M85 28.75 L93.25 16 Q96.25 11.5 98.5 16 L106 37.75 Z" fill="#FFFDF9"/>
+      <path d="M34.75 29.5 L39.25 18.25 Q40.75 15.25 42.25 18.25 L46 25.75 Z" fill="#FFC3C9"/>
+      <path d="M94 25.75 L97.75 18.25 Q99.25 15.25 100.75 18.25 L105.25 29.5 Z" fill="#FFC3C9"/>
+      <!-- 머리 (넙적한 볼) -->
+      <path d="M22 57.25 C19 34.75 37.75 28 70 28 C102.25 28 121 34.75 118 57.25 C115.75 79 96.25 88 70 88 C43.75 88 24.25 79 22 57.25 Z" fill="#FFFDF9"/>
+      
+      <!-- 끊어진 도톰한 다크브라운 선 -->
+      <path d="M34 33.25 L41.5 16 Q43.75 12.25 46.75 16 L54.25 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60.25 28 L79.75 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+      <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+    </g>
+    <g id="cat-head-tabby">
+      <!-- 귀 (머리 뒤) -->
+      <path d="M34 37.75 L41.5 16 Q43.75 11.5 46.75 16 L55 28.75 Z" fill="#A9B4BF"/>
+      <path d="M85 28.75 L93.25 16 Q96.25 11.5 98.5 16 L106 37.75 Z" fill="#A9B4BF"/>
+      <path d="M34.75 29.5 L39.25 18.25 Q40.75 15.25 42.25 18.25 L46 25.75 Z" fill="#F2B6C0"/>
+      <path d="M94 25.75 L97.75 18.25 Q99.25 15.25 100.75 18.25 L105.25 29.5 Z" fill="#F2B6C0"/>
+      <!-- 머리 (넙적한 볼) -->
+      <path d="M22 57.25 C19 34.75 37.75 28 70 28 C102.25 28 121 34.75 118 57.25 C115.75 79 96.25 88 70 88 C43.75 88 24.25 79 22 57.25 Z" fill="#A9B4BF"/>
+      <g clip-path="url(#clip-cat-head-tabby)"><path d="M64 21.25 L64 31 M70 19.75 L70 32.5 M76 21.25 L76 31" fill="none" stroke="#6B7A88" stroke-width="2.4" stroke-linecap="round"/><path d="M31 43.75 Q37 45.25 40.75 48.25 M109 43.75 Q103 45.25 99.25 48.25" fill="none" stroke="#6B7A88" stroke-width="2.2" stroke-linecap="round"/></g>
+      <!-- 끊어진 도톰한 다크브라운 선 -->
+      <path d="M34 33.25 L41.5 16 Q43.75 12.25 46.75 16 L54.25 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M60.25 28 L79.75 28" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+      <path d="M85.75 28 L93.25 16 Q96.25 12.25 98.5 16 L106 33.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M109 36.25 C116.5 41.5 119.5 49 118.75 58 C116.5 78.25 97.75 87.25 70 87.25 C42.25 87.25 23.5 78.25 21.25 58 C20.5 49 23.5 41.5 31 36.25" fill="none" stroke="#4A392E" stroke-width="4.1" stroke-linecap="round"/>
+    </g>
+    <g id="cat-face-base"><use href="#cat-head" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
+    <g id="cat-face-base-calico"><use href="#cat-head-calico" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
+    <g id="cat-face-base-black"><use href="#cat-head-black" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
+    <g id="cat-face-base-white"><use href="#cat-head-white" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
+    <g id="cat-face-base-tabby"><use href="#cat-head-tabby" transform="translate(32 34.5) scale(0.6) translate(-70 -58)"/></g>
   </defs>
   <!-- 고양이 5종 (2번 컬러 무늬 적용판 + 몸통 · 2026-12-22) -->
   <symbol id="ic-cat" viewBox="0 0 140 140">
@@ -1391,7 +1477,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-face" viewBox="0 0 64 64">
     <g transform="translate(32 34.5) scale(0.6) translate(-70 -58)">
-      <use href="#cat-base"/>
+      <use href="#cat-head"/>
           <line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1428,7 +1514,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-calico-face" viewBox="0 0 64 64">
     <g transform="translate(32 34.5) scale(0.6) translate(-70 -58)">
-      <use href="#cat-base-calico"/>
+      <use href="#cat-head-calico"/>
           <line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1465,7 +1551,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-black-face" viewBox="0 0 64 64">
     <g transform="translate(32 34.5) scale(0.6) translate(-70 -58)">
-      <use href="#cat-base-black"/>
+      <use href="#cat-head-black"/>
           <line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="#FFF3E4" stroke-width="3.4" stroke-linecap="round"/>
       <line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="#FFF3E4" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#FFF3E4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1502,7 +1588,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-white-face" viewBox="0 0 64 64">
     <g transform="translate(32 34.5) scale(0.6) translate(-70 -58)">
-      <use href="#cat-base-white"/>
+      <use href="#cat-head-white"/>
           <line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1539,7 +1625,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-tabby-face" viewBox="0 0 64 64">
     <g transform="translate(32 34.5) scale(0.6) translate(-70 -58)">
-      <use href="#cat-base-tabby"/>
+      <use href="#cat-head-tabby"/>
           <line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1685,6 +1771,15 @@ function todayKey() {
 function todayMonthDay() {
   const d = new Date();
   return (d.getMonth() + 1) + "/" + d.getDate();
+}
+/* 오늘 요일 한 글자: 일·월·화·수·목·금·토 (예: 12/22 (화)) */
+const WEEKDAYS_KO = ["일", "월", "화", "수", "목", "금", "토"];
+function todayWeekdayKo() {
+  const d = new Date();
+  return WEEKDAYS_KO[d.getDay()] || "";
+}
+function todayMonthDayWeek() {
+  return todayMonthDay() + " (" + todayWeekdayKo() + ")";
 }
 function shuffle(arr) {
   const a = arr.slice();
@@ -5310,7 +5405,7 @@ function renderHome() {
       <svg class="hero-paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>
       <div class="hero-top">
         <div class="hero-text">
-          <div class="hero-label">${todayMonthDay()} 오늘 학습한 카드</div>
+          <div class="hero-label"><span class="hero-date-badge" id="hero-date-badge">${todayMonthDayWeek()}</span><span class="hero-label-text">오늘 학습한 카드</span></div>
           <div class="hero-num">${todayCount}<span>장</span></div>
           <div class="hero-sub">
             <span>외운 단어 ${totalKnown.toLocaleString()} / ${totalWords.toLocaleString()}</span>
@@ -6440,6 +6535,7 @@ function meaningExpand(str) {
   } else {
     variants.push(before + after);
     if (attachedBefore || attachedAfter) variants.push(before + inner + after);
+    else if (inner.trim()) variants.push(before + inner + space(inner, after) + after);
   }
   const out = [];
   for (const v of variants) for (const e of meaningExpand(v)) out.push(e);
