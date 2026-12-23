@@ -458,7 +458,8 @@ label.btn { cursor: pointer; }
   background: var(--card); color: var(--text); border-radius: 16px; padding: 9px 8px 11px;
   display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); overflow: hidden;
 }
-.day-tile.done { background: linear-gradient(180deg, var(--card), var(--accent-bg)); }
+/* 2026-12-23 (6차): 완료한 DAY 박스는 그라데이션 없이 'DAY 골라서 누적 테스트' 박스와 같은 계열의 깔끔한 단색(--accent-bg) */
+.day-tile.done { background: var(--accent-bg); }
 .day-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
 .day-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 .day-count { font-size: 11.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -470,7 +471,7 @@ label.btn { cursor: pointer; }
   .day-wrong-badge { right: 3px; padding: 1px 5px; }
 }
 /* 완료한 DAY 타일의 발바닥 도장(🐾): 테마 강조색과 겹치지 않는 '도장 잉크' 진홍빛.
-   밝은 화면 4테마 모두 타일 그라데이션(--card → --accent-bg) 어느 지점에서도 대비 4.5:1 이상,
+   밝은 화면 4테마 모두 완료 타일 단색(--accent-bg) 위에서도 대비 4.5:1 이상,
    어두운 화면에서는 밝은 산호빛 빨강(#FF8574)으로 바꾼다. */
 .paw-stamp { width: 16px; height: 16px; color: #BA2F22; flex-shrink: 0; }
 html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
@@ -505,12 +506,9 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 .mode-tile > span { display: flex; flex-direction: column; }
 .mode-name { font-size: 15px; font-weight: 800; }
 .mode-sub { font-size: 12px; color: var(--quiet); font-weight: 500; margin-top: 1px; }
-/* 오답 학습: 학습 모드 네 칸 아래에 한 줄을 꽉 채워 둔다 */
+/* 한 줄 전체를 채우는 모드 타일(ENABLE_SPEAKING일 때 한글 뜻 암기) */
 .mode-tile.mode-wide { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; min-height: 64px; }
 .mode-tile.mode-wide > span:not(.tag) { flex: 1; min-width: 0; }
-.mode-tile.mode-wrong { background: var(--red-bg); }
-.mode-tile.mode-wrong .glyph { color: var(--red); }
-.mode-tile.mode-wrong .mode-sub { color: var(--red); }
 /* 뜻 말하기(한글): 오답·세트 화면에서 한 줄을 꽉 채워 눈에 띄게 */
 .mode-tile.mode-meaning { background: var(--accent-bg); }
 .mode-tile.mode-meaning .glyph { color: var(--accent); }
@@ -3090,7 +3088,7 @@ function renderCatRoom() {
       <button class="chip ${tab === "room" ? "active" : ""}" id="catroom-tab-room" onclick="setCatRoomTab('room')" aria-pressed="${tab === "room"}">배경 꾸미기</button>
     </div>`;
   const note = state.catRoomNote ? `<div class="catroom-note" role="status">${esc(state.catRoomNote)}</div>` : "";
-  return top + scene + tabs + homeBackHtml() + note + (tab === "room" ? renderCatRoomBgTab() : (tab === "pose" ? renderCatRoomPoseTab() : renderCatRoomCatTab()));
+  return top + scene + tabs + note + (tab === "room" ? renderCatRoomBgTab() : (tab === "pose" ? renderCatRoomPoseTab() : renderCatRoomCatTab()));
 }
 function dressNote(id) {
   const it = dressItemById(id);
@@ -6333,15 +6331,8 @@ function renderSetDetail() {
         ${spellModeTile("스펠학습", "철자 입력", spellRounds, spellProgText)}
         ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true, meaningRounds, meaningProgText)}
         ${ENABLE_SPEAKING ? meaningModeTile() : ""}
-        <button class="mode-tile mode-wide mode-wrong" onclick="openSet('swrong_${esc(s.id)}')">
-          ${icon("paw")}
-          <span><span class="mode-name">오답 학습</span><span class="mode-sub">${st.wrong ? "아직 미암기인 오답 " + st.wrong + "개만 모아서 공부해요" : "아직 미암기 오답 단어가 없어요"}</span></span>
-          ${st.wrong ? `<span class="tag tag-red">${st.wrong}개</span>` : `<span class="tag tag-green">0개</span>`}
-        </button>
       </div>
     </div>
-
-    ${homeBackHtml()}
 
     <div class="filter-bar">
       <div class="chips">
