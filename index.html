@@ -55,6 +55,9 @@
   --red-bg: #FBE1DC;
   --amber: #855004;
   --amber-bg: #FCEFC5;
+  /* 2026-12-23 (5차): 학습 타일 현황 숫자 배지 파스텔 알약 (라이트: 하늘 / 오답복습 버터) */
+  --prog-bg: #C8DCEF; --prog-fg: #2B557D;
+  --prog-amber-bg: #F2DFAA; --prog-amber-fg: #7E5B12;
   --shadow: 0 2px 0 rgb(59 42 30 / .05);
   --hero-a: #FFEACE;
   --hero-b: #FFDFBD;
@@ -121,6 +124,8 @@ html[data-appearance="dark"] {
   --accent: #F7A96B; --accent-bg: #4A3020; --on-accent: #2B190C;
   --key: #F4A96B; --on-key: #2B190C;
   --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+  --prog-bg: #2E4A66; --prog-fg: #D7E8FA;
+  --prog-amber-bg: #4A3D1C; --prog-amber-fg: #F6D68A;
   --shadow: none;
   --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54; --date-chip-bg: #5E3A1F; --date-chip-fg: #FFC08A;
   --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
@@ -185,6 +190,8 @@ html[data-theme="sky"][data-appearance="dark"] {
     --accent: #F7A96B; --accent-bg: #4A3020; --on-accent: #2B190C;
     --key: #F4A96B; --on-key: #2B190C;
     --green: #7FD8A5; --green-bg: #1E3929; --red: #FFA199; --red-bg: #45231F; --amber: #F2C46B; --amber-bg: #3E3116;
+    --prog-bg: #2E4A66; --prog-fg: #D7E8FA;
+    --prog-amber-bg: #4A3D1C; --prog-amber-fg: #F6D68A;
     --shadow: none;
     --hero-a: #4A2F1E; --hero-b: #392416; --hero-text: #FBF1E3; --hero-paw: #E79B54; --date-chip-bg: #5E3A1F; --date-chip-fg: #FFC08A;
     --line-crisp: #967B5F; --text-crisp: #FFFFFF; --quiet-crisp: #E9DCC9; --faint-crisp: #CDBBA5;
@@ -446,6 +453,7 @@ label.btn { cursor: pointer; }
 .day-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 @media (min-width: 560px) { .day-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
 .day-tile {
+  position: relative;
   appearance: none; border: none; cursor: pointer; font-family: inherit; text-align: left; min-width: 0; min-height: 84px;
   background: var(--card); color: var(--text); border-radius: 16px; padding: 9px 8px 11px;
   display: flex; flex-direction: column; gap: 6px; box-shadow: var(--shadow); overflow: hidden;
@@ -455,6 +463,12 @@ label.btn { cursor: pointer; }
 .day-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 .day-count { font-size: 11.5px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 560px) { .day-name { font-size: 14px; } .day-count { font-size: 12px; } }
+/* 5차: DAY 박스 오른쪽 위 미암기 숫자 배지 — 좁은 4칸(360px)에서도 'DAY 02'와 겹치거나 잘리지 않게 절대 배치 */
+.day-wrong-badge { position: absolute; top: 6px; right: 6px; padding: 1px 6px; font-size: 11px; line-height: 1.35; }
+@media (max-width: 380px) {
+  .day-tile .day-name { font-size: 13px; }
+  .day-wrong-badge { right: 3px; padding: 1px 5px; }
+}
 /* 완료한 DAY 타일의 발바닥 도장(🐾): 테마 강조색과 겹치지 않는 '도장 잉크' 진홍빛.
    밝은 화면 4테마 모두 타일 그라데이션(--card → --accent-bg) 어느 지점에서도 대비 4.5:1 이상,
    어두운 화면에서는 밝은 산호빛 빨강(#FF8574)으로 바꾼다. */
@@ -513,8 +527,12 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 /* 2026-12-23: 완료 회차 배지(완료 1회·완료 2회 …) · 진행 중 숫자 배지(8/24) */
 .mode-tile { position: relative; }
 .mode-round-badge.alt { background: var(--key); color: var(--on-key); }
-.mode-prog-badge { background: var(--accent); color: var(--on-accent); }
-.mode-prog-text { color: var(--accent); font-weight: 800; }
+/* 2026-12-23 (5차): 학습 타일 현황 숫자 배지 — 테두리 없는 타일과 같은 계열의 연한 파스텔 알약.
+   라이트 기준 하늘 #C8DCEF / 글자 #2B557D, 오답복습 버터 #F2DFAA / 글자 #7E5B12 (다크는 --prog-* 토큰이 바꾼다). */
+.mode-prog-badge { background: var(--prog-bg); color: var(--prog-fg); }
+.mode-prog-inline { position: static; top: auto; right: auto; margin-left: 4px; vertical-align: middle; background: var(--prog-bg); color: var(--prog-fg); }
+.mode-tile.mode-review .mode-prog-badge,
+.mode-tile.mode-review .mode-prog-inline { background: var(--prog-amber-bg); color: var(--prog-amber-fg); }
 
 .set-prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .filter-bar { margin: 14px 0 10px; min-width: 0; }
@@ -675,6 +693,9 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .test-chips .chip { min-height: 44px; min-width: 44px; padding: 0 12px; font-size: 13px; }
 .chip:disabled { opacity: .42; cursor: default; }
 .test-preview { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--accent-bg); }
+/* 5차: 고른 DAY가 없을 때 요약 박스는 차분한 중립 톤(--fill/--quiet), DAY를 고르면 --accent-bg/--accent 강조형 */
+.test-preview.is-empty { background: var(--fill); }
+.test-preview.is-empty .test-preview-main { color: var(--quiet); }
 .test-preview-main { font-size: 14px; font-weight: 800; line-height: 1.45; color: var(--accent); }
 .test-preview-sub { margin-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
 .history-btn { min-height: 52px; margin-top: 8px; }
@@ -948,6 +969,10 @@ html[data-crisp="1"] .done-time-badge { border-width: 2px; }
   background: var(--card); color: var(--text); font-size: 15px; font-weight: 800;
 }
 .pick-day.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+/* 2026-12-23 (5차): DAY 골라서 테스트 — DAY 미선택이면 테스트 만들기 버튼을 차분한 중립 톤, 선택하면 테마 강조색으로
+   선택된 DAY 번호 · 요약 박스(--accent-bg/--accent)와 함께 활성화 */
+.pick-make-btn { background: var(--accent); color: var(--on-accent); }
+.pick-make-btn:disabled { background: var(--fill); color: var(--quiet); opacity: 1; }
 .pick-bar {
   position: sticky; bottom: 0; z-index: 5; margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   background: var(--ground); border-top: 1px solid var(--line); display: flex; align-items: center; gap: 10px;
@@ -1065,14 +1090,15 @@ html[data-crisp="1"] .test-link-box { border: 2px solid var(--line-crisp); }
 /* 2026-12-23 (4차): 오답 현황 한 줄 압축 — 미암기 N · 1회 이상 오답 N · 🗑 누적 기록 지우기 */
 .wrong-summary.wrong-summary-compact { padding: 5px 10px; border-radius: 16px; }
 .wrong-mini-row { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
-.wrong-mini-stat { display: inline-flex; align-items: baseline; gap: 3px; min-height: 44px; padding: 0 5px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--quiet); flex: 0 0 auto; }
+.wrong-mini-stat { display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 0 5px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--quiet); flex: 0 0 auto; }
 .wrong-mini-btn { appearance: none; border: 1.5px solid var(--line); background: var(--fill); cursor: pointer; font-family: inherit; align-items: center; }
 .wrong-mini-btn.is-empty { opacity: .72; }
 .wrong-mini-label { color: var(--quiet); font-weight: 700; }
 .wrong-mini-num { font-family: Jua, Pretendard, sans-serif; font-size: 16px; line-height: 1; }
 .wrong-mini-num.red { color: var(--red); }
 .wrong-mini-num.amber { color: var(--amber); }
-.wrong-mini-sep { color: var(--faint); font-weight: 800; flex: 0 0 auto; }
+/* 5차: 가운데 점(·)이 텍스트·버튼과 같은 높이(수직 정중앙)에 오도록 44px 상자 안에 정가운데 정렬 */
+.wrong-mini-sep { display: inline-flex; align-items: center; justify-content: center; align-self: center; height: 44px; line-height: 1; color: var(--faint); font-weight: 800; flex: 0 0 auto; }
 .wrong-mini-reset { margin-left: auto; min-height: 44px; padding: 0 8px; gap: 3px; font-size: 11.5px; border-radius: 12px; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
 .wrong-mini-reset .glyph { width: 14px; height: 14px; }
 .wrong-mini-reset span { overflow: hidden; text-overflow: ellipsis; }
@@ -3861,7 +3887,7 @@ function testSamplePlan(pool, cfg, fallbackSetId) {
 function testPreviewLines(pool, cfg, fallbackSetId) {
   const total = (pool || []).length;
   const c = normalizeTestConfig(cfg);
-  if (!total) return { main: "고른 DAY에 단어가 없어요", sub: "DAY를 고르면 낼 수 있는 문항 수와 비율을 미리 보여 드려요." };
+  if (!total) return { main: "고른 DAY에 단어가 없어요", sub: "DAY를 고르면 낼 수 있는 문항 수와 비율을 미리 보여 드려요.", empty: true };
   const plan = testSamplePlan(pool, c, fallbackSetId);
   if (!plan.split) {
     const main = "총 " + plan.target + "문항 · 랜덤 출제";
@@ -4111,7 +4137,7 @@ function testConfigCardHtml(pool, opts) {
         ${TEST_RATIOS.map(testRatioChipHtml).join("")}
       </div>
     </div>
-    <div class="test-preview" id="test-preview" aria-live="polite">
+    <div class="test-preview${lines.empty ? " is-empty" : ""}" id="test-preview" aria-live="polite">
       <div class="test-preview-main">${esc(lines.main)}</div>
       <div class="test-preview-sub">${esc(lines.sub)}</div>
     </div>
@@ -4611,7 +4637,7 @@ function resolveSet(setId) {
     /* 홈 '☆단어장' 탭의 '별표 단어 암기 시작': 별표 단어 전체를 하나의 덱으로 (2026-12-22).
        단어마다 원래 세트(_srcSetId)가 있어 학습 진도·오답은 원래 DAY·내 단어장에 기록된다. */
     const items = getAllStarredItems();
-    return { id: "starred_all", title: "☆단어장", isStarredAll: true, words: items.map(function (it) { return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel }); }) };
+    return { id: "starred_all", title: "☆미암기단어", isStarredAll: true, words: items.map(function (it) { return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel }); }) };
   }
   if (isBwTestSetId(setId)) {
     /* 홈 '누적 오답' 탭의 구간별 누적 오답 테스트 범위(bwt_<a>_<b>_<min>_<status>): 조건에 맞는 단어만 담는다 */
@@ -5480,7 +5506,7 @@ function askResumeModal(mode, info) {
    단어마다 원래 세트(_srcSetId)가 있어 진도·오답은 원래 DAY·내 단어장에 기록되고, cc_resume도 'starred_all|flash'로
    남아 홈 '이어서 하기'·이어서 모달·앱 안 뒤로 가기가 그대로 동작한다. */
 function startStarredFlash() {
-  if (!getAllStarredItems().length) { showNote("아직 별(☆) 표시한 단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!"); return; }
+  if (!getAllStarredItems().length) { showNote("아직 미암기단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!"); return; }
   stopSpeak();
   state.setId = "starred_all";
   state.filter = "all";
@@ -5788,7 +5814,7 @@ function renderHome() {
       <div class="folder-tabs" role="tablist" aria-label="홈 구분">
         <button type="button" class="ftab ftab-voca${state.homeTab === "voca" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "voca"}" data-home-tab="voca" onclick="setHomeTab('voca')"><span class="ftab-dot" aria-hidden="true"></span>일별 학습</button>
         <button type="button" class="ftab ftab-bw${state.homeTab === "bwrong" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "bwrong"}" data-home-tab="bwrong" onclick="setHomeTab('bwrong')"><span class="ftab-dot" aria-hidden="true"></span>누적 오답${bwTotal ? " (" + bwTotal + ")" : ""}</button>
-        <button type="button" class="ftab ftab-cu${state.homeTab === "custom" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "custom"}" data-home-tab="custom" onclick="setHomeTab('custom')"><span class="ftab-dot" aria-hidden="true"></span>☆단어장${starCount ? " (" + starCount + ")" : ""}</button>
+        <button type="button" class="ftab ftab-cu${state.homeTab === "custom" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "custom"}" data-home-tab="custom" onclick="setHomeTab('custom')"><span class="ftab-dot" aria-hidden="true"></span>☆미암기단어${starCount ? " (" + starCount + ")" : ""}</button>
       </div>
       <div class="folder-sheet" role="tabpanel">
 
@@ -5809,12 +5835,15 @@ function renderHome() {
           <div class="day-grid">
             ${b.slice.map(function (d) {
               const st = dayStats[d.num];
-              const done = st.total > 0 && st.known === st.total;
+              /* 5차: 암기학습을 1회 이상 완료(완료 회차 >= 1)했거나 24/24 다 외운 DAY는 연한 완료 배경.
+                 미암기 오답 0개면 발바닥(🐾) 도장, 1개 이상이면 완료 배경은 그대로 두고 오른쪽 위에 미암기 숫자 배지. */
+              const flashDone = getDoneRounds(d.id, "flash") >= 1;
+              const done = st.total > 0 && (st.known === st.total || flashDone);
               return `
                 <button class="day-tile ${done ? "done" : ""}" onclick="openSet('${d.id}')">
                   <span class="day-top">
                     <span class="day-name">${d.title}</span>
-                    ${st.wrong > 0 ? `<span class="tag tag-red">${st.wrong}</span>` : (done ? `<svg class="paw-stamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>` : "")}
+                    ${st.wrong > 0 ? `<span class="tag tag-red day-wrong-badge" aria-label="미암기 오답 ${st.wrong}개">${st.wrong}</span>` : (done ? `<svg class="paw-stamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>` : "")}
                   </span>
                   <span class="day-count">${st.total > 0 ? st.known + "/" + st.total + "단어" : "비어 있음"}</span>
                   <span class="bar-track"><span class="bar-fill" style="width:${st.pct}%"></span></span>
@@ -5931,13 +5960,13 @@ function renderBwTab(blocks) {
 function starredTabSectionHtml(starItems) {
   const items = starItems || getAllStarredItems();
   const n = items.length;
-  const head = `<div class="star-voca-head"><h2 class="card-title star-voca-title" id="star-voca-title">☆ 별표 단어 (${n}개)</h2></div>`;
+  const head = `<div class="star-voca-head"><h2 class="card-title star-voca-title" id="star-voca-title">☆ 미암기단어 (${n}개)</h2></div>`;
   if (!n) {
-    return `<section class="star-voca" id="star-voca" aria-label="별표 단어">
+    return `<section class="star-voca" id="star-voca" aria-label="미암기단어">
       ${head}
       <div class="card empty-card star-empty" id="star-empty">
         <div class="done-cat" aria-hidden="true">${catSvg("body")}</div>
-        <div class="cat-bubble star-empty-msg">아직 별(☆) 표시한 단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!</div>
+        <div class="cat-bubble star-empty-msg">아직 미암기단어가 없어요. 단어 목록이나 학습 화면에서 별을 누르면 여기에 모여요, 냥!</div>
       </div>
     </section>`;
   }
@@ -5954,9 +5983,9 @@ function starredTabSectionHtml(starItems) {
       <button type="button" class="icon-btn plain star-on star-remove-btn" onclick="onToggleStar('${esc(sid)}','${esc(w.id)}')" aria-label="중요 표시">${icon("star")}</button>
     </div>`;
   }).join("");
-  return `<section class="star-voca" id="star-voca" aria-label="별표 단어">
+  return `<section class="star-voca" id="star-voca" aria-label="미암기단어">
     ${head}
-    <button type="button" class="btn btn-key btn-block star-start-btn" id="star-start-btn" onclick="startStarredFlash()" aria-label="별표 단어 암기 시작">${icon("play")} 별표 단어 암기 시작</button>
+    <button type="button" class="btn btn-key btn-block star-start-btn" id="star-start-btn" onclick="startStarredFlash()" aria-label="미암기단어 암기 시작">${icon("play")} 미암기단어 암기 시작</button>
     <div class="card list-card star-list" id="star-list">${rows}</div>
   </section>`;
 }
@@ -5975,9 +6004,9 @@ function modeRoundBadgeHtml(rounds, alt) {
   if (r < 1) return "";
   return '<span class="mode-done-badge mode-round-badge' + (alt ? " alt" : "") + '">' + esc(doneRoundLabel(r)) + '</span>';
 }
-/* 2026-12-23 (4차): 진행 중인 학습 타일의 '공부한 수/전체 수' 숫자
-   - 중단 세션(cc_resume)이 있으면 그 위치(idx+1/total), 없으면 실제 외운(known) 수가 0 < n < 전체일 때 n/total.
-   - 완료(전체)면 숫자를 붙이지 않고 기존 완료 회차 배지(완료 N회)를 그대로 둔다. */
+/* 2026-12-23 (5차): 학습 타일 '공부한 수/전체 수' 숫자 — 모든 학습 타일(암기학습·스펠학습·한글 뜻 암기·오답복습)에 항상 표시.
+   - 중단 세션(cc_resume)이 있으면 그 위치(idx+1/total), 없으면 지금까지 외운(known) 수 n/total (0/24·24/24 포함).
+   - 완료 회차 배지(완료 N회)와 함께일 때: 완료 배지는 지금 스타일 그대로 오른쪽 위에 두고 숫자는 설명 줄에 파스텔 알약으로 붙인다. */
 function tileProgressText(setId, mode, words, fallbackKnown) {
   const list = words || [];
   const total = list.length;
@@ -5988,14 +6017,20 @@ function tileProgressText(setId, mode, words, fallbackKnown) {
   if (typeof fallbackKnown !== "number") {
     for (const w of list) if (getWordProg(w._srcSetId || setId, w.id) === "known") known++;
   }
-  return (known > 0 && known < total) ? (known + "/" + total) : "";
+  known = Math.max(0, Math.min(total, known));
+  return known + "/" + total;
+}
+function modeProgBadgeHtml(prog, inline) {
+  if (!prog) return "";
+  return '<span class="mode-done-badge mode-prog-badge' + (inline ? " mode-prog-inline" : "") + '">' + esc(prog) + '</span>';
 }
 function modeTileProgParts(rounds, sub, prog, alt) {
   const roundBadge = modeRoundBadgeHtml(rounds, alt);
-  const progBadge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
+  const progBadge = modeProgBadgeHtml(prog, false);
+  const both = Boolean(roundBadge && progBadge);
   return {
     badge: roundBadge || progBadge,
-    subHtml: (roundBadge && prog) ? (sub + ' · <span class="mode-prog-text">' + esc(prog) + '</span>') : sub
+    subHtml: both ? (sub + ' ' + modeProgBadgeHtml(prog, true)) : sub
   };
 }
 function meaningModeTile(compact, rounds, prog) {
@@ -6040,7 +6075,7 @@ function wrongReviewTile(scopeId) {
     const revSet = resolveSet(revId);
     if (revSet) prog = tileProgressText(revId, "flash", revSet.words);
   }
-  const badge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
+  const badge = modeProgBadgeHtml(prog, false);
   return `<button class="mode-tile mode-review${badge ? " has-badge" : ""}" onclick="openEverWrongReview('${esc(scopeId)}')">
     ${badge}${icon("repeat")}
     <span><span class="mode-name">오답복습</span><span class="mode-sub">${sub}</span></span>
@@ -7650,7 +7685,7 @@ function renderPicker() {
         <div class="quiet small">${chosen.length ? chosen.map(function (n) { return "DAY " + pad2(n); }).join(", ") : "DAY를 눌러 선택해 주세요"}</div>
       </div>
       <div class="pick-bar-actions">
-        <button type="button" class="btn btn-key" ${chosen.length ? "" : "disabled"} onclick="startPickSet()">테스트 만들기 ${icon("arrow-right")}</button>
+        <button type="button" class="btn btn-key pick-make-btn" ${chosen.length ? "" : "disabled"} onclick="startPickSet()">테스트 만들기 ${icon("arrow-right")}</button>
       </div>
     </div>`;
 }
