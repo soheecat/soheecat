@@ -1062,6 +1062,20 @@ html[data-crisp="1"] .test-link-box { border: 2px solid var(--line-crisp); }
 .mode-grid.cols-3 .mode-name { font-size: 14.5px; }
 .mode-grid.cols-3 .mode-sub { font-size: 11.5px; }
 .wrong-summary { padding: 14px 16px; }
+/* 2026-12-23 (4차): 오답 현황 한 줄 압축 — 미암기 N · 1회 이상 오답 N · 🗑 누적 기록 지우기 */
+.wrong-summary.wrong-summary-compact { padding: 5px 10px; border-radius: 16px; }
+.wrong-mini-row { display: flex; align-items: center; gap: 4px; min-width: 0; white-space: nowrap; }
+.wrong-mini-stat { display: inline-flex; align-items: baseline; gap: 3px; min-height: 44px; padding: 0 5px; border-radius: 10px; font-size: 12px; font-weight: 700; color: var(--quiet); flex: 0 0 auto; }
+.wrong-mini-btn { appearance: none; border: 1.5px solid var(--line); background: var(--fill); cursor: pointer; font-family: inherit; align-items: center; }
+.wrong-mini-btn.is-empty { opacity: .72; }
+.wrong-mini-label { color: var(--quiet); font-weight: 700; }
+.wrong-mini-num { font-family: Jua, Pretendard, sans-serif; font-size: 16px; line-height: 1; }
+.wrong-mini-num.red { color: var(--red); }
+.wrong-mini-num.amber { color: var(--amber); }
+.wrong-mini-sep { color: var(--faint); font-weight: 800; flex: 0 0 auto; }
+.wrong-mini-reset { margin-left: auto; min-height: 44px; padding: 0 8px; gap: 3px; font-size: 11.5px; border-radius: 12px; flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+.wrong-mini-reset .glyph { width: 14px; height: 14px; }
+.wrong-mini-reset span { overflow: hidden; text-overflow: ellipsis; }
 .wrong-stat-row { display: flex; gap: 8px; }
 .wrong-stat { flex: 1; min-width: 0; background: var(--fill); border-radius: 14px; padding: 10px 12px; }
 .wrong-stat-num { font-family: Jua, Pretendard, sans-serif; font-size: 24px; line-height: 1.1; }
@@ -1263,6 +1277,7 @@ html[data-crisp="1"] .speak-mic,
 html[data-crisp="1"] .hero-btn,
 html[data-crisp="1"] .resume-dismiss,
 html[data-crisp="1"] .wrong-stat,
+html[data-crisp="1"] .wrong-mini-btn,
 html[data-crisp="1"] .meaning-hint-box,
 html[data-crisp="1"] .dress-note,
 html[data-crisp="1"] .flash-voice-note,
@@ -3286,7 +3301,7 @@ function wrongBadgesHtml(setId, wordId) {
   const hist = getWrongHistory(setId, wordId);
   let out = "";
   if (hist.everWrong && hist.totalWrong > 0) out += '<span class="tag tag-amber" title="한 번이라도 틀린 횟수">누적 ' + hist.totalWrong + '회</span>';
-  if (hist.activeCount > 0) out += '<span class="tag tag-red">미해결' + (hist.activeCount > 1 ? " ×" + hist.activeCount : "") + '</span>';
+  if (hist.activeCount > 0) out += '<span class="tag tag-red">미암기' + (hist.activeCount > 1 ? " ×" + hist.activeCount : "") + '</span>';
   return out;
 }
 function getWordStar(setId, wordId) { return Store.getItem("cc_star_" + setId + "_" + wordId) === "1"; }
@@ -3528,7 +3543,7 @@ const BW_PREF_KEY = "cc_bwrong_pref";
 const BW_MINS = [1, 2, 3, 5];
 const BW_STATUSES = [
   { key: "all", label: "전체" },
-  { key: "unres", label: "미해결만" }
+  { key: "unres", label: "미암기만" }
 ];
 function normalizeBwMin(n) { n = Number(n); return BW_MINS.indexOf(n) !== -1 ? n : 1; }
 function normalizeBwStatus(s) { return s === "unres" ? "unres" : "all"; }
@@ -3555,7 +3570,7 @@ function setBwStatus(s) { const p = getBwPref(); p.status = normalizeBwStatus(s)
 function setBwCount(n) { const p = getBwPref(); p.count = normalizeTestCount(n); saveBwPref(p); render(); }
 function bwRoundLabel(minWrong) { const m = normalizeBwMin(minWrong); return m === 1 ? "1회+" : m + "회+"; }
 function bwRoundChipLabel(minWrong) { const m = normalizeBwMin(minWrong); return m === 1 ? "전체 (1회+)" : m + "회 이상"; }
-function bwStatusLabel(status) { return normalizeBwStatus(status) === "unres" ? "미해결만" : "전체"; }
+function bwStatusLabel(status) { return normalizeBwStatus(status) === "unres" ? "미암기만" : "전체"; }
 function bwItemTotal(x) { return (x && typeof x.wrongCount === "number") ? x.wrongCount : (x && typeof x._wc === "number" ? x._wc : 0); }
 function bwItemActive(x) { return (x && typeof x.activeCount === "number") ? x.activeCount : (x && typeof x._ac === "number" ? x._ac : 0); }
 /* 누적 회차(minWrong: totalWrong >= m)와 풀이 상태(unres: 미해결만)로 거른다 */
@@ -3588,7 +3603,7 @@ function bwRoundBreakdown(items) {
 }
 function bwScopeLabel(a, b) { return (!a || !b) ? "전체 구간" : ("DAY " + pad2(a) + "–" + pad2(b)); }
 function bwRangeLabel(bp) {
-  return bwScopeLabel(bp.all ? 0 : bp.a, bp.all ? 0 : bp.b) + " (" + bwRoundLabel(bp.minWrong) + (bp.status === "unres" ? " · 미해결만" : "") + ")";
+  return bwScopeLabel(bp.all ? 0 : bp.a, bp.all ? 0 : bp.b) + " (" + bwRoundLabel(bp.minWrong) + (bp.status === "unres" ? " · 미암기만" : "") + ")";
 }
 function bwTestSetId(a, b, minWrong, status) {
   const all = (!a || !b);
@@ -4525,7 +4540,8 @@ let state = {
   view: "home",      // home | wrong | wrongset | set | flash | quiz | spell | speaking | meaning | picker | catroom | history
   homeTab: "voca",   // voca | custom
   setId: null,
-  filter: "all",     // all | unmastered | wrong | everwrong
+  filter: "all",     // all | unmastered | wrong | everwrong (목록 필터)
+  runFilter: null,   // 이번 학습 덱을 실제로 고른 필터(목록 필터가 '미암기'여도 학습 덱은 전체로 시작)
   deck: [],
   idx: 0,
   flipped: false,
@@ -4743,22 +4759,25 @@ function studyBackSetId(s) {
    opts.clickable = true면 두 칸이 버튼이 된다 (오답노트 화면):
    - 아직 미해결 → startStudy('flash')로 미해결 오답만 암기학습 (미해결 0개면 startStudy가 안내 문구만 보여 준다)
    - 한 번이라도 틀린 단어 → startEverWrongFlash()로 중간 전체 오답복습 화면 없이 오답 암기(flash)를 바로 시작 (2026-12-21) */
+/* 2026-12-23 (4차): 오답 현황 한 줄 압축 — 미암기 N · 1회 이상 오답 N · 🗑 누적 기록 지우기
+   opts.clickable = true(오답노트): 미암기·1회 이상 오답 칸이 각각 오답 암기(startStudy flash) · 오답복습(startEverWrongFlash) 버튼이 된다.
+   opts.resetAttr = 'onclick="..."' 이면 같은 줄 끝에 누적 기록 지우기 버튼을 붙인다. */
 function wrongSummaryLineHtml(activeCount, everCount, opts) {
   opts = opts || {};
-  const activeInner = '<div class="wrong-stat-num red">' + activeCount + '</div><div class="wrong-stat-label">아직 미해결</div>';
-  const everInner = '<div class="wrong-stat-num amber">' + everCount + '</div><div class="wrong-stat-label">한 번이라도 틀린 단어</div>';
-  if (!opts.clickable) {
-    return '<div class="wrong-stat-row">' +
-      '<div class="wrong-stat">' + activeInner + '</div>' +
-      '<div class="wrong-stat">' + everInner + '</div>' +
-      '</div>';
+  const activeInner = '<span class="wrong-mini-label">미암기</span><span class="wrong-mini-num red">' + activeCount + '</span>';
+  const everInner = '<span class="wrong-mini-label">1회 이상 오답</span><span class="wrong-mini-num amber">' + everCount + '</span>';
+  let activeHtml, everHtml;
+  if (opts.clickable) {
+    activeHtml = '<button type="button" class="wrong-mini-stat wrong-mini-btn' + (activeCount ? '' : ' is-empty') + '" id="wrong-stat-active" onclick="startStudy(\'flash\')" aria-label="미암기 ' + activeCount + '개, ' + (activeCount ? '눌러서 오답 암기' : '미암기 오답 없음') + '">' + activeInner + '</button>';
+    everHtml = '<button type="button" class="wrong-mini-stat wrong-mini-btn' + (everCount ? '' : ' is-empty') + '" id="wrong-stat-ever" onclick="startEverWrongFlash()" aria-label="1회 이상 오답 ' + everCount + '개, ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '">' + everInner + '</button>';
+  } else {
+    activeHtml = '<span class="wrong-mini-stat" id="wrong-stat-active">' + activeInner + '</span>';
+    everHtml = '<span class="wrong-mini-stat" id="wrong-stat-ever">' + everInner + '</span>';
   }
-  return '<div class="wrong-stat-row">' +
-    '<button type="button" class="wrong-stat wrong-stat-btn' + (activeCount ? '' : ' is-empty') + '" id="wrong-stat-active" onclick="startStudy(\'flash\')" aria-label="아직 미해결 오답 ' + activeCount + '개, ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '">' +
-      activeInner + '<span class="wrong-stat-go">▶ ' + (activeCount ? '눌러서 오답 암기' : '미해결 오답 없음') + '</span></button>' +
-    '<button type="button" class="wrong-stat wrong-stat-btn' + (everCount ? '' : ' is-empty') + '" id="wrong-stat-ever" onclick="startEverWrongFlash()" aria-label="한 번이라도 틀린 단어 ' + everCount + '개, ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '">' +
-      everInner + '<span class="wrong-stat-go">▶ ' + (everCount ? '눌러서 오답복습' : '아직 없어요') + '</span></button>' +
-    '</div>';
+  const resetHtml = opts.resetAttr
+    ? ' <span class="wrong-mini-sep" aria-hidden="true">·</span> <button type="button" class="btn btn-red wrong-mini-reset" id="' + (opts.resetId || 'wrong-mini-reset') + '" ' + opts.resetAttr + '>' + icon("trash") + '<span>누적 기록 지우기</span></button>'
+    : "";
+  return '<div class="wrong-mini-row">' + activeHtml + ' <span class="wrong-mini-sep" aria-hidden="true">·</span> ' + everHtml + resetHtml + '</div>';
 }
 function resetWrongScopeHistory() {
   const s = resolveSet(state.setId);
@@ -4770,7 +4789,7 @@ function resetWrongScopeHistoryConfirm() {
   if (!s) return;
   showModal(
     '<h3>누적 오답 기록을 지울까요?</h3>' +
-    '<p class="backup-note">' + esc(s.title) + '의 미해결 오답과 누적 오답 기록(' + s.words.length + '단어)을 모두 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
+    '<p class="backup-note">' + esc(s.title) + '의 미암기 오답과 누적 오답 기록(' + s.words.length + '단어)을 모두 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
       '<button class="btn btn-red" style="flex:1" onclick="resetWrongScopeHistory();closeModal();render()">지우기</button>' +
@@ -5101,7 +5120,7 @@ function saveResumeProgress(idxOverride) {
     idx: idx,
     correct: correct,
     wrong: wrong,
-    filter: state.filter || "all",
+    filter: (state.runFilter || state.filter || "all"),
     wrongIds: (state.runWrongIds || []).slice(),
     testConfig: state.runTestConfig ? normalizeTestConfig(state.runTestConfig) : null,
     elapsedMs: (testRun || mode === "flash") ? testElapsedMsNow() : 0,
@@ -5171,7 +5190,7 @@ function navSnapshot() {
   const snap = {
     view: state.view || "home",
     setId: state.setId || null,
-    filter: state.filter || "all",
+    filter: (RESUME_MODES[state.view] ? (state.runFilter || state.filter) : state.filter) || "all",
     homeTab: state.homeTab || "voca",
     pickDays: state.pickDays ? Array.from(state.pickDays).filter(function (n) { return n >= 1 && n <= 50; }).sort(function (a, b) { return a - b; }) : [],
     catTab: normalizeCatTab(state.catTab)
@@ -5249,6 +5268,7 @@ function restoreStudySnapshot(snap) {
   resetStudyTransient();
   state.setId = snap.setId;
   state.filter = (snap.filter === "starred" || !snap.filter) ? "all" : snap.filter;
+  state.runFilter = state.filter;
   state.deck = deck;
   state.idx = idx;
   state.runCorrect = Math.max(0, Math.floor(Number(snap.runCorrect) || 0));
@@ -5330,9 +5350,11 @@ function openSet(setId) {
     return;
   }
   const view = setId === "wrong_all" ? "wrong" : (isWrongStudyId(setId) ? "wrongset" : "set");
-  const same = state.view === view && state.setId === setId && state.filter === "all";
+  /* 4차: DAY/단어장 상세 화면은 '미암기' 필터가 기본 선택 (누적 테스트·오답 범위는 전체) */
+  const defFilter = (view === "set" && !isTestSetId(setId)) ? "unmastered" : "all";
+  const same = state.view === view && state.setId === setId && state.filter === defFilter;
   state.setId = setId;
-  state.filter = "all";
+  state.filter = defFilter;
   state.view = view;
   if (!same) navPushCurrent();
   render();
@@ -5351,7 +5373,7 @@ function goHome() {
 function goStarTab() { state.homeTab = "custom"; goHome(); }
 function setHomeTab(t) { state.homeTab = t; render(); }
 /* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터는 전체(all)로 안전하게 되돌린다 */
-function setFilter(f) { state.filter = (f === "starred") ? "all" : f; render(); }
+function setFilter(f) { state.filter = (f === "starred" || f === "wrong") ? "unmastered" : f; render(); }
 function onToggleStar(sid, wid) { toggleWordStar(sid, wid); render(); }
 /* 암기 카드 위 별(☆) 단어장 버튼 (2026-12-22 승인 시안): 카드를 뒤집지 않고 별표만 토글하고,
    담으면 '★ 단어장에 담았다냥!' · 빼면 '단어장에서 뺐다냥!' 토스트를 약 1.5초 보여 준다.
@@ -5485,7 +5507,10 @@ function startStudy(mode, overrideFilter, opts) {
     if (s && s.isWrongMode) showNote("이 범위에는 아직 오답 단어가 없어요. 냥!");
     return;
   }
-  const f = overrideFilter || state.filter;
+  /* 4차: DAY 상세의 목록 필터(미암기 기본 · 반복오답)는 목록만 거르는 표시용 — 학습 타일은 전체 덱으로 시작한다.
+     (미암기만 골라 공부하려면 startStudy(mode, 'unmastered')처럼 명시적으로 넘긴다) */
+  const f = overrideFilter || ((state.filter === "unmastered" || state.filter === "everwrong") ? "all" : state.filter);
+  state.runFilter = f;
   let pool = s.words.slice();
   if (f === "unmastered") {
     const sub = pool.filter(function (w) { return getWordProg(w._srcSetId || s.id, w.id) !== "known"; });
@@ -5547,6 +5572,7 @@ function resumeFromInfo(info) {
   stopSpeak();
   state.setId = sess.setId;
   state.filter = (sess.filter === "starred" || !sess.filter) ? "all" : sess.filter;
+  state.runFilter = state.filter;
   state.deck = info.deck;
   state.idx = info.idx;
   resetStudyTransient();
@@ -5667,14 +5693,23 @@ function studyTopbarTitle(mode, s) {
   if (mode === "speaking") return wrong ? "오답 스피킹" : "스피킹학습";
   return "학습";
 }
+/* 2026-12-23 (4차): 완료 화면 제목을 실제 진입한 카테고리에 맞춘다.
+   - 누적오답 범위(4일 누적 오답 bwrong_* · 누적 오답 테스트 bwt_* · 오답복습 everwrong_*): 누적오답 암기/스펠 완료
+   - 그냥 오답 범위(오답 학습 swrong_* · 틀린 단어 다시 풀기 thistory_*): 오답 암기/스펠 완료
+   - 일반 DAY·단어장: 암기학습/스펠학습/한글 뜻 암기 완료
+   - 오답노트에서 바로 연 오답복습(directReview): 오답복습 완료 */
 function studyDoneTitle(mode, s, directReview) {
   if (directReview) return "오답복습 완료";
-  const wrong = isWrongStudyScope(s);
-  if (mode === "flash") return wrong ? "오답 암기 완료" : "암기학습 완료";
-  if (mode === "spell") return wrong ? "오답 스펠 완료" : "스펠학습 완료";
+  const modeWord = { flash: "암기", spell: "스펠", quiz: "리콜", speaking: "스피킹", meaning: "한글 뜻 암기" }[mode];
+  if (!modeWord) return "학습 완료";
+  const cumulative = Boolean(s && (s.isBlockWrong || s.isBwTest || s.isEverWrongReview));
+  if (cumulative) return "누적오답 " + modeWord + " 완료";
+  if (isWrongStudyScope(s)) return "오답 " + modeWord + " 완료";
+  if (mode === "flash") return "암기학습 완료";
+  if (mode === "spell") return "스펠학습 완료";
   if (mode === "meaning") return "한글 뜻 암기 완료";
-  if (mode === "quiz") return wrong ? "오답 리콜 완료" : "리콜학습 완료";
-  if (mode === "speaking") return wrong ? "오답 스피킹 완료" : "스피킹학습 완료";
+  if (mode === "quiz") return "리콜학습 완료";
+  if (mode === "speaking") return "스피킹학습 완료";
   return "학습 완료";
 }
 
@@ -5742,8 +5777,8 @@ function renderHome() {
       <span class="wrong-left">
         ${paw("paw-mark")}
         <span class="wrong-text">
-          <span class="wrong-title">오답노트 <span class="tag ${wrongItems.length ? "tag-red" : "tag-green"}">미해결 ${wrongItems.length}개</span>${everWrongCount ? `<span class="tag tag-amber">누적 ${everWrongCount}개</span>` : ""}</span>
-          <span class="wrong-sub">${wrongItems.length ? "가장 많이 틀린 단어: " + esc(wrongItems.slice(0, 3).map(function (x) { return x.word.front; }).join(", ")) : (everWrongCount ? "미해결 오답은 없어요. 한 번 틀린 단어는 오답복습에서 다시 봐요, 냥!" : "틀린 단어가 없어요. 완벽해요, 냥!")}</span>
+          <span class="wrong-title">오답노트 <span class="tag ${wrongItems.length ? "tag-red" : "tag-green"}">미암기 ${wrongItems.length}개</span>${everWrongCount ? `<span class="tag tag-amber">누적 ${everWrongCount}개</span>` : ""}</span>
+          <span class="wrong-sub">${wrongItems.length ? "가장 많이 틀린 단어: " + esc(wrongItems.slice(0, 3).map(function (x) { return x.word.front; }).join(", ")) : (everWrongCount ? "미암기 오답은 없어요. 한 번 틀린 단어는 오답복습에서 다시 봐요, 냥!" : "틀린 단어가 없어요. 완벽해요, 냥!")}</span>
         </span>
       </span>
       ${icon("chevron-right", "quiet")}
@@ -5766,7 +5801,6 @@ function renderHome() {
         </span>
         ${icon("chevron-right", "quiet")}
       </button>
-      ${historyEntryHtml()}
       ${blocks.map(function (b) {
         return `
           <div class="block-head">
@@ -5789,12 +5823,12 @@ function renderHome() {
           </div>
           ${b.hasWords || b.wrongs.length ? (function () {
             const bUnres = b.wrongs.filter(function (x) { return x.activeCount > 0; }).length;
-            return `<button class="block-wrong ${b.wrongs.length ? "" : "zero"}" onclick="openSet('bwrong_${b.start}_${b.end}')" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 ${b.wrongs.length}개, 미해결 ${bUnres}개 관리">
+            return `<button class="block-wrong ${b.wrongs.length ? "" : "zero"}" onclick="openSet('bwrong_${b.start}_${b.end}')" aria-label="DAY ${pad2(b.start)} ~ ${pad2(b.end)} 누적 오답 ${b.wrongs.length}개, 미암기 ${bUnres}개 관리">
             ${paw("paw-mark")}
             <span class="block-wrong-text">
               <span class="block-wrong-title">
                 <span>누적 오답</span>
-                ${b.wrongs.length ? `<span class="tag tag-amber">${b.wrongs.length}개</span><span class="tag tag-red">미해결 ${bUnres}개</span>` : `<span class="tag tag-green">0개</span>`}
+                ${b.wrongs.length ? `<span class="tag tag-amber">${b.wrongs.length}개</span><span class="tag tag-red">미암기 ${bUnres}개</span>` : `<span class="tag tag-green">0개</span>`}
               </span>
               <span class="block-wrong-sub">${b.wrongs.length ? esc(b.wrongs.slice(0, 4).map(function (x) { return x.word.front; }).join(" · ")) + (b.wrongs.length > 4 ? " 외 " + (b.wrongs.length - 4) + "개" : "") : "이 구간에는 오답이 없어요"}</span>
             </span>
@@ -5866,7 +5900,7 @@ function bwBlockCardHtml(b, pref) {
       ${empty ? `<span class="tag bw-none-tag bw-match-tag">대상 0개</span>` : `<span class="tag tag-amber bw-match-tag">대상 ${match}개</span>`}
     </div>
     <div class="bw-card-tags">
-      ${total ? `<span class="tag tag-amber">누적 ${total}개</span><span class="tag ${unres ? "tag-red" : "tag-green"}">미해결 ${unres}개</span>` : `<span class="tag tag-green">누적 0개</span>`}
+      ${total ? `<span class="tag tag-amber">누적 ${total}개</span><span class="tag ${unres ? "tag-red" : "tag-green"}">미암기 ${unres}개</span>` : `<span class="tag tag-green">누적 0개</span>`}
     </div>
     <div class="bw-card-sub">${esc(sub)}</div>
     <div class="bw-card-actions">
@@ -5941,18 +5975,39 @@ function modeRoundBadgeHtml(rounds, alt) {
   if (r < 1) return "";
   return '<span class="mode-done-badge mode-round-badge' + (alt ? " alt" : "") + '">' + esc(doneRoundLabel(r)) + '</span>';
 }
-function meaningModeTile(compact, rounds) {
-  return `<button class="mode-tile ${compact ? "" : "mode-wide "}mode-meaning" onclick="startStudy('meaning')">
-    ${modeRoundBadgeHtml(rounds, true)}${icon("mic")}
-    <span><span class="mode-name">한글 뜻 암기</span><span class="mode-sub">말하거나 써서 맞혀요</span></span>
+/* 2026-12-23 (4차): 진행 중인 학습 타일의 '공부한 수/전체 수' 숫자
+   - 중단 세션(cc_resume)이 있으면 그 위치(idx+1/total), 없으면 실제 외운(known) 수가 0 < n < 전체일 때 n/total.
+   - 완료(전체)면 숫자를 붙이지 않고 기존 완료 회차 배지(완료 N회)를 그대로 둔다. */
+function tileProgressText(setId, mode, words, fallbackKnown) {
+  const list = words || [];
+  const total = list.length;
+  if (!total) return "";
+  const info = modeEnabled(mode) ? resumeInfoByKey(resumeKeyOf(setId, mode)) : null;
+  if (info && info.total > 0) return Math.min(info.total, info.idx + 1) + "/" + info.total;
+  let known = (typeof fallbackKnown === "number") ? fallbackKnown : 0;
+  if (typeof fallbackKnown !== "number") {
+    for (const w of list) if (getWordProg(w._srcSetId || setId, w.id) === "known") known++;
+  }
+  return (known > 0 && known < total) ? (known + "/" + total) : "";
+}
+function modeTileProgParts(rounds, sub, prog, alt) {
+  const roundBadge = modeRoundBadgeHtml(rounds, alt);
+  const progBadge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
+  return {
+    badge: roundBadge || progBadge,
+    subHtml: (roundBadge && prog) ? (sub + ' · <span class="mode-prog-text">' + esc(prog) + '</span>') : sub
+  };
+}
+function meaningModeTile(compact, rounds, prog) {
+  const p = modeTileProgParts(rounds, "말하거나 써서 맞혀요", prog, true);
+  return `<button class="mode-tile ${compact ? "" : "mode-wide "}mode-meaning${p.badge ? " has-badge" : ""}" onclick="startStudy('meaning')">
+    ${p.badge}${icon("mic")}
+    <span><span class="mode-name">한글 뜻 암기</span><span class="mode-sub">${p.subHtml}</span></span>
   </button>`;
 }
 function flashModeTile(name, sub, rounds, prog) {
-  const roundBadge = modeRoundBadgeHtml(rounds, false);
-  const progBadge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
-  const badge = roundBadge || progBadge;
-  const subHtml = (roundBadge && prog) ? (sub + ' · <span class="mode-prog-text">' + esc(prog) + '</span>') : sub;
-  return `<button class="mode-tile${badge ? " has-badge" : ""}" onclick="startStudy('flash')">${badge}${icon("book")}<span><span class="mode-name">${name}</span><span class="mode-sub">${subHtml}</span></span></button>`;
+  const p = modeTileProgParts(rounds, sub, prog, false);
+  return `<button class="mode-tile${p.badge ? " has-badge" : ""}" onclick="startStudy('flash')">${p.badge}${icon("book")}<span><span class="mode-name">${name}</span><span class="mode-sub">${p.subHtml}</span></span></button>`;
 }
 /* 2026-12-22: 100% 다 외운 DAY의 암기학습 타일 — '완료 1회' 배지가 붙고 누르면 완료 화면이 바로 열린다 */
 function flashDoneModeTile(rounds) {
@@ -5962,8 +6017,9 @@ function flashDoneModeTile(rounds) {
 function quizModeTile(name, sub) {
   return `<button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
 }
-function spellModeTile(name, sub, rounds) {
-  return `<button class="mode-tile" onclick="startStudy('spell')">${modeRoundBadgeHtml(rounds, true)}${icon("pencil")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+function spellModeTile(name, sub, rounds, prog) {
+  const p = modeTileProgParts(rounds, sub, prog, true);
+  return `<button class="mode-tile${p.badge ? " has-badge" : ""}" onclick="startStudy('spell')">${p.badge}${icon("pencil")}<span><span class="mode-name">${name}</span><span class="mode-sub">${p.subHtml}</span></span></button>`;
 }
 function speakingModeTile(name, sub) {
   return `<button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
@@ -5978,8 +6034,15 @@ function wordHeadHtml(w) {
 function wrongReviewTile(scopeId) {
   const n = everWrongCountFor(scopeId);
   const sub = n ? "한 번이라도 틀린 " + n + "개" : "아직 없어요";
-  return `<button class="mode-tile mode-review" onclick="openEverWrongReview('${esc(scopeId)}')">
-    ${icon("repeat")}
+  let prog = "";
+  if (n > 0) {
+    const revId = everWrongReviewIdFor(scopeId);
+    const revSet = resolveSet(revId);
+    if (revSet) prog = tileProgressText(revId, "flash", revSet.words);
+  }
+  const badge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
+  return `<button class="mode-tile mode-review${badge ? " has-badge" : ""}" onclick="openEverWrongReview('${esc(scopeId)}')">
+    ${badge}${icon("repeat")}
     <span><span class="mode-name">오답복습</span><span class="mode-sub">${sub}</span></span>
   </button>`;
 }
@@ -6007,19 +6070,13 @@ function renderWrongView() {
       </div>` + homeBackHtml();
   }
   const summary = `
-    <div class="card wrong-summary" id="wrong-summary">
-      <div class="card-title" style="margin:0 0 10px">오답 현황</div>
-      ${wrongSummaryLineHtml(items.length, everCount, { clickable: true })}
-      <div class="row-actions">
-        <button class="btn btn-key" onclick="startEverWrongFlash()">${icon("repeat")} 오답복습 열기</button>
-        <button class="btn btn-red" onclick="clearAllWrongHistoryConfirm()">누적 기록 지우기</button>
-      </div>
-      <p class="quiet small" style="margin:10px 2px 0;line-height:1.55">한 번 틀린 단어는 해결해도 누적 기록에 남아 오답복습과 4일 누적 오답 테스트에 나와요.</p>
+    <div class="card wrong-summary wrong-summary-compact" id="wrong-summary" aria-label="오답 현황">
+      ${wrongSummaryLineHtml(items.length, everCount, { clickable: true, resetId: "wrong-reset-all-btn", resetAttr: 'onclick="clearAllWrongHistoryConfirm()" aria-label="누적 오답 기록 지우기"' })}
     </div>`;
   if (!items.length) {
     return top + resumePromptHtml(state.setId) + summary + `
       <div class="card">
-        <div class="cat-bubble" style="margin:0 0 6px">미해결 오답은 없어요! 냥~</div>
+        <div class="cat-bubble" style="margin:0 0 6px">미암기 오답은 없어요! 냥~</div>
         <p class="quiet small" style="margin:0;line-height:1.55">한 번이라도 틀린 단어는 오답복습에서 다시 볼 수 있어요.</p>
       </div>` + homeBackHtml();
   }
@@ -6038,7 +6095,7 @@ function renderWrongView() {
               </span>
               <span class="word-back">${esc(it.word.back)}</span>
             </div>
-            <button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">해결</button>
+            <button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">암기</button>
           </div>`;
       }).join("")}
     </div>`;
@@ -6070,7 +6127,7 @@ function renderWrongSetView() {
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
-        ${unresolved ? `<button class="btn btn-soft" onclick="clearWrongScopeConfirm()">전체 해결</button>` : ""}
+        ${unresolved ? `<button class="btn btn-soft" onclick="clearWrongScopeConfirm()">전체 암기</button>` : ""}
       </div>
     </div>`;
   if (!items.length) {
@@ -6089,22 +6146,19 @@ function renderWrongSetView() {
   const reviewTile = ENABLE_QUIZ ? quizModeTile("오답 리콜", "4지선다") : (showReviewTile ? wrongReviewTile(state.setId) : "");
   const smallCount = 2 + (reviewTile ? 1 : 0) + (ENABLE_SPEAKING ? 1 : 0);
   const gridCls = smallCount === 3 ? "cols-3" : (smallCount === 2 ? "cols-2" : "");
+  /* 4차: 진행 중인 모든 학습 타일에 공부한 수/전체 수 (오답 범위는 이 범위의 단어 중 외운 수, 중단 세션이 있으면 그 위치) */
+  const wrongFlashProg = tileProgressText(s.id, "flash", items);
+  const wrongSpellProg = tileProgressText(s.id, "spell", items);
   return top + resumePromptHtml(state.setId) + `
-    <div class="card wrong-summary" id="wrong-summary">
-      <div class="card-title" style="margin:0 0 10px">오답 현황</div>
-      ${wrongSummaryLineHtml(unresolved, everCount)}
-      <div class="row-actions">
-        ${unresolved ? `<button class="btn btn-green" onclick="clearWrongScopeConfirm()">${icon("check")} 미해결 모두 해결</button>` : ""}
-        <button class="btn btn-red" onclick="resetWrongScopeHistoryConfirm()">${icon("trash")} 누적 기록 지우기</button>
-      </div>
-      <p class="quiet small" style="margin:10px 2px 0;line-height:1.55">${(s.isSetWrong && everCount > items.length) ? "해결한 단어까지 모두 보려면 아래 오답복습을 눌러 보세요." : "한 번 틀린 단어는 해결해도 누적 기록에 남아 여기와 4일 누적 오답 테스트에 나와요."}</p>
+    <div class="card wrong-summary wrong-summary-compact" id="wrong-summary" aria-label="오답 현황">
+      ${wrongSummaryLineHtml(unresolved, everCount, { resetId: "wrong-reset-scope-btn", resetAttr: 'onclick="resetWrongScopeHistoryConfirm()" aria-label="누적 오답 기록 지우기"' })}
     </div>
     <div class="card">
-      <div class="card-title">오답 집중 복습 · ${items.length}단어${unresolved && unresolved !== items.length ? " (미해결 " + unresolved + ")" : ""}</div>
+      <div class="card-title">오답 집중 복습 · ${items.length}단어${unresolved && unresolved !== items.length ? " (미암기 " + unresolved + ")" : ""}</div>
       <div class="mode-grid ${gridCls}">
-        ${flashModeTile("오답 암기", "카드 뒤집기", 0, "")}
+        ${flashModeTile("오답 암기", "카드 뒤집기", 0, wrongFlashProg)}
         ${reviewTile}
-        ${spellModeTile("오답 스펠", "철자 입력")}
+        ${spellModeTile("오답 스펠", "철자 입력", 0, wrongSpellProg)}
         ${ENABLE_SPEAKING ? speakingModeTile("오답 스피킹", "따라 말하기") : ""}
       </div>
     </div>
@@ -6123,7 +6177,7 @@ function renderWrongSetView() {
               </span>
               <span class="word-back">${esc(w.back)}</span>
             </div>
-            ${activeCount > 0 ? `<button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">해결</button>` : `<span class="tag tag-green solved-tag">해결됨</span>`}
+            ${activeCount > 0 ? `<button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(sid)}','${esc(w.id)}')">암기</button>` : `<span class="tag tag-green solved-tag">암기됨</span>`}
           </div>`;
       }).join("")}
     </div>`;
@@ -6133,11 +6187,11 @@ function clearWrongScopeConfirm() {
   if (!s) return;
   const activeN = s.words.filter(function (w) { return getWrongCount(w._srcSetId || s.id, w.id) > 0; }).length;
   showModal(
-    '<h3>미해결 오답을 모두 해결할까요?</h3>' +
-    '<p class="backup-note">' + esc(s.title) + '의 미해결 오답 ' + activeN + '단어를 해결 처리해요. 한 번이라도 틀린 누적 기록은 그대로 남아요.</p>' +
+    '<h3>미암기 오답을 모두 암기할까요?</h3>' +
+    '<p class="backup-note">' + esc(s.title) + '의 미암기 오답 ' + activeN + '단어를 암기 처리해요. 한 번이라도 틀린 누적 기록은 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
-      '<button class="btn btn-green" style="flex:1" onclick="clearWrongScope();closeModal();render()">모두 해결</button>' +
+      '<button class="btn btn-green" style="flex:1" onclick="clearWrongScope();closeModal();render()">모두 암기</button>' +
     '</div>'
   );
 }
@@ -6151,8 +6205,8 @@ function clearWrongScope() {
 function renderSetDetail() {
   const s = resolveSet(state.setId);
   if (!s) { state.view = "home"; return renderHome(); }
-  /* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터가 남아 있으면 전체(all)로 되돌린다 */
-  if (state.filter === "starred") state.filter = "all";
+  /* 2026-12-23 (4차): DAY 상세 필터는 미암기(기본) → 반복오답 → 전체. 예전 starred·wrong 값은 미암기로 되돌린다 */
+  if (state.filter !== "unmastered" && state.filter !== "everwrong" && state.filter !== "all") state.filter = "unmastered";
   const st = setStats(s.id, s.words);
   const words = s.words.filter(function (w) {
     const sid = w._srcSetId || s.id;
@@ -6226,8 +6280,10 @@ function renderSetDetail() {
   const flashRounds = Math.max(getDoneRounds(s.id, "flash"), flashDoneDay ? 1 : 0);
   const spellRounds = getDoneRounds(s.id, "spell");
   const meaningRounds = getDoneRounds(s.id, "meaning");
-  const flashResumeInfo = flashDoneDay ? null : resumeInfoByKey(resumeKeyOf(s.id, "flash"));
-  const flashProgText = flashResumeInfo ? ((flashResumeInfo.idx + 1) + "/" + flashResumeInfo.total) : "";
+  /* 4차: 진행 중인 모든 학습 타일에 공부한 수/전체 수 (중단 세션 위치 → 없으면 외운 수, 0 < n < 전체) */
+  const flashProgText = flashDoneDay ? "" : tileProgressText(s.id, "flash", s.words, st.known);
+  const spellProgText = tileProgressText(s.id, "spell", s.words, st.known);
+  const meaningProgText = tileProgressText(s.id, "meaning", s.words, st.known);
   return top + resumePromptHtml(s.id) + (isTestSetId(s.id) ? testConfigCardHtml(s.words) : "") + `
     <div class="card">
       <div class="set-prog-head">
@@ -6235,16 +6291,16 @@ function renderSetDetail() {
         <span class="set-prog-right">${flashRounds ? `<span class="done-round-chip" id="set-round-chip">${esc(doneRoundLabel(flashRounds))}</span>` : ""}<span class="quiet small">${st.known} / ${st.total} 외움 · ${st.pct}%</span></span>
       </div>
       <div class="bar-track" style="margin:10px 0 8px"><div class="bar-fill" style="width:${st.pct}%"></div></div>
-      <div class="set-stat-line quiet small">미해결 오답 ${st.wrong}개 · 한 번이라도 틀린 단어 ${st.everWrong}개</div>
+      <div class="set-stat-line quiet small">미암기 오답 ${st.wrong}개 · 한 번이라도 틀린 단어 ${st.everWrong}개</div>
       <div class="mode-grid">
         ${flashDoneDay ? flashDoneModeTile(flashRounds) : flashModeTile("암기학습", "카드 뒤집기", flashRounds, flashProgText)}
         ${ENABLE_QUIZ ? quizModeTile("리콜학습", "4지선다 퀴즈") : wrongReviewTile(s.id)}
-        ${spellModeTile("스펠학습", "철자 입력", spellRounds)}
-        ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true, meaningRounds)}
+        ${spellModeTile("스펠학습", "철자 입력", spellRounds, spellProgText)}
+        ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true, meaningRounds, meaningProgText)}
         ${ENABLE_SPEAKING ? meaningModeTile() : ""}
         <button class="mode-tile mode-wide mode-wrong" onclick="openSet('swrong_${esc(s.id)}')">
           ${icon("paw")}
-          <span><span class="mode-name">오답 학습</span><span class="mode-sub">${st.wrong ? "아직 미해결인 오답 " + st.wrong + "개만 모아서 공부해요" : "아직 미해결 오답 단어가 없어요"}</span></span>
+          <span><span class="mode-name">오답 학습</span><span class="mode-sub">${st.wrong ? "아직 미암기인 오답 " + st.wrong + "개만 모아서 공부해요" : "아직 미암기 오답 단어가 없어요"}</span></span>
           ${st.wrong ? `<span class="tag tag-red">${st.wrong}개</span>` : `<span class="tag tag-green">0개</span>`}
         </button>
       </div>
@@ -6254,10 +6310,9 @@ function renderSetDetail() {
 
     <div class="filter-bar">
       <div class="chips">
-        ${filterChip("all", "전체 " + st.total)}
         ${filterChip("unmastered", "미암기 " + (st.total - st.known))}
-        ${filterChip("wrong", "미해결 " + st.wrong)}
-        ${filterChip("everwrong", "누적 " + st.everWrong)}
+        ${filterChip("everwrong", "반복오답 " + st.everWrong)}
+        ${filterChip("all", "전체 " + st.total)}
       </div>
     </div>
 
@@ -7467,8 +7522,8 @@ function renderStudyDone(title, sub, cheer, opts) {
       </div>` : ""}
       <div class="row-actions done-actions${flashDayScreen ? " done-actions-flash" : ""}">
         ${flashDayScreen
-          ? `<button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>
-             <button type="button" class="btn btn-soft done-reset-btn" id="done-reset-btn" onclick="askFlashReset()" aria-label="이 DAY의 암기학습 진행을 리셋하고 처음부터 다시">${icon("rotate-ccw")} 리셋 · 처음부터 다시</button>`
+          ? `<button type="button" class="btn btn-soft done-reset-btn" id="done-reset-btn" onclick="askFlashReset()" aria-label="이 DAY의 암기학습 진행을 리셋하고 처음부터 다시">${icon("rotate-ccw")} 리셋 · 처음부터 다시</button>
+             <button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>`
           : `<button class="btn" onclick="openSet('${esc(sid)}')">돌아가기</button>
              <button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>`}
       </div>
@@ -7586,6 +7641,7 @@ function renderPicker() {
     </div>
     <p class="pick-help quiet">연습할 DAY를 골라 보세요. 여러 날을 한데 모아 누적 테스트를 만들 수 있어요. 냥!</p>
     ${testConfigCardHtml(pool)}
+    ${historyEntryHtml()}
     ${homeBackHtml()}
     ${blocks.join("")}
     <div class="pick-bar">
@@ -7595,7 +7651,6 @@ function renderPicker() {
       </div>
       <div class="pick-bar-actions">
         <button type="button" class="btn btn-key" ${chosen.length ? "" : "disabled"} onclick="startPickSet()">테스트 만들기 ${icon("arrow-right")}</button>
-        <button type="button" class="btn btn-soft pick-copy-link" id="picker-copy-link-btn" ${chosen.length ? "" : "disabled"} onclick="copyTestLink()" aria-label="테스트 링크 복사">${icon("link")} 테스트 링크 복사</button>
       </div>
     </div>`;
 }
@@ -7866,8 +7921,8 @@ function openThemeSheet() {
 }
 function clearAllWrongConfirm() {
   showModal(
-    '<h3>미해결 오답을 모두 비울까요?</h3>' +
-    '<p class="backup-note">기록된 미해결 오답을 모두 해결 처리해요. 한 번이라도 틀린 누적 기록은 오답복습·누적 오답 테스트에 그대로 남아요.</p>' +
+    '<h3>미암기 오답을 모두 비울까요?</h3>' +
+    '<p class="backup-note">기록된 미암기 오답을 모두 암기 처리해요. 한 번이라도 틀린 누적 기록은 오답복습·누적 오답 테스트에 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
       '<button class="btn btn-red" style="flex:1" onclick="clearAllWrong();closeModal();render()">비우기</button>' +
@@ -7880,7 +7935,7 @@ function clearAllWrong() {
 function clearAllWrongHistoryConfirm() {
   showModal(
     '<h3>누적 오답 기록을 모두 지울까요?</h3>' +
-    '<p class="backup-note">모든 미해결 오답과 한 번이라도 틀린 누적 오답 기록을 함께 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
+    '<p class="backup-note">모든 미암기 오답과 한 번이라도 틀린 누적 오답 기록을 함께 지워요. 외운 단어 진도는 그대로 남아요.</p>' +
     '<div class="row-actions">' +
       '<button class="btn" onclick="closeModal()">취소</button>' +
       '<button class="btn btn-red" style="flex:1" onclick="resetAllWrongRecords();closeModal();render()">지우기</button>' +
