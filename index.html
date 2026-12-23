@@ -356,7 +356,12 @@ label.btn { cursor: pointer; }
 }
 .hero-num { font-family: Jua, Pretendard, sans-serif; font-size: 40px; line-height: 1.05; }
 .hero-num span { font-size: 18px; margin-left: 4px; opacity: .8; }
-.hero-sub { margin-top: 8px; font-size: 13px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; opacity: .9; }
+.hero-sub { margin-top: 8px; font-size: 13px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; opacity: 1; }
+/* 홈 외운 단어·완료 DAY 강조(2026-12-23): 라벨은 살짝 굵게, 앞 숫자는 더 굵고 크게, 뒤 / 전체는 일반 톤 */
+.hero-stat { display: inline-flex; align-items: baseline; white-space: nowrap; }
+.hero-stat-label { font-weight: 700; color: var(--hero-text); opacity: .86; }
+.hero-stat-num { font-weight: 900; font-size: 16.5px; line-height: 1; color: var(--hero-text); margin-left: 5px; letter-spacing: -0.01em; }
+.hero-stat-rest { font-weight: 500; color: var(--hero-text); opacity: .76; margin-left: 4px; }
 .hero-btn {
   position: relative; z-index: 1; margin-top: 12px; width: 100%; appearance: none; border: none; cursor: pointer; min-height: 46px; padding: 0 16px; border-radius: 999px;
   background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -505,6 +510,11 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
   padding: 2px 8px; border-radius: 999px; background: var(--green); color: var(--on-accent);
   font-size: 11px; font-weight: 800; line-height: 1.35; white-space: nowrap;
 }
+/* 2026-12-23: 완료 회차 배지(완료 1회·완료 2회 …) · 진행 중 숫자 배지(8/24) */
+.mode-tile { position: relative; }
+.mode-round-badge.alt { background: var(--key); color: var(--on-key); }
+.mode-prog-badge { background: var(--accent); color: var(--on-accent); }
+.mode-prog-text { color: var(--accent); font-weight: 800; }
 
 .set-prog-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .filter-bar { margin: 14px 0 10px; min-width: 0; }
@@ -581,6 +591,11 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 @media (prefers-reduced-motion: reduce) { .flash-star-toast { animation: none; } }
 .flash-side { font-size: 12px; font-weight: 800; color: var(--accent); background: var(--accent-bg); padding: 4px 11px; border-radius: 999px; margin-bottom: 14px; }
 .flash-word { font-family: Jua, Pretendard, "Apple SD Gothic Neo", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
+/* 2026-12-23: 암기 카드 앞면 영단어 옆 작은 스피커 버튼(큰 발음 듣기 버튼 대신) */
+.flash-word-row { display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+.flash-word-row .flash-word { min-width: 0; }
+.flash-word-say { width: 38px; height: 38px; min-width: 38px; border-radius: 12px; }
+.flash-word-say .glyph { width: 22px; height: 22px; }
 .flash-back-meaning { font-size: 22px; font-weight: 800; line-height: 1.38; text-wrap: balance; max-width: 520px; }
 .flash-hint { margin-top: 14px; }
 .flash-example { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 15px; line-height: 1.5; max-width: 480px; font-weight: 500; }
@@ -590,7 +605,7 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 .flash-example-ko { margin-top: 3px; font-size: 14px; color: var(--quiet); line-height: 1.5; font-weight: 400; }
 .flash-play { margin-top: 16px; }
 /* 암기 카드 앞면: '발음 듣기'(왼쪽, 테라코타)와 '한글 뜻 말하기'(오른쪽, 초록)를 같은 한 줄에 나란히 */
-.flash-tools-row { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; max-width: 330px; margin-top: 14px; }
+.flash-tools-row { display: flex; align-items: stretch; justify-content: center; gap: 8px; width: 100%; max-width: 228px; margin-top: 14px; }
 .flash-tools-row .flash-listen-btn { flex: 1 1 0; min-width: 0; margin-top: 0; min-height: 52px; padding: 0 8px; font-size: 14px; gap: 6px; }
 .flash-tools-row .flash-listen-btn .glyph { width: 18px; height: 18px; }
 .flash-tools-row .flash-mic-btn { flex: 1 1 0; width: auto; min-width: 0; max-width: none; min-height: 52px; padding: 0 8px; font-size: 14px; gap: 6px; background: var(--green); color: var(--on-accent); }
@@ -616,6 +631,12 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 .feedback.ok { background: var(--green-bg); color: var(--green); }
 .feedback.no { background: var(--red-bg); color: var(--red); }
 .feedback-ex { display: block; margin-top: 6px; font-weight: 500; font-size: 14px; color: var(--text); }
+/* 2026-12-23: 스펠 오답/정답 박스 안 예문 + 옆 스피커 버튼 */
+.feedback-ex-line { display: flex; align-items: flex-start; gap: 6px; margin-top: 4px; }
+.feedback-ex-line .feedback-ex { flex: 1; min-width: 0; margin-top: 2px; }
+.feedback-ex-say { width: 34px; height: 34px; min-width: 34px; border-radius: 11px; background: var(--card); }
+.spell-verdict { font-size: 17px; font-weight: 900; line-height: 1.4; }
+.spell-verdict-wrong { font-size: 17px; font-weight: 900; color: var(--red); }
 .feedback-ex-ko { display: block; font-size: 13px; color: var(--quiet); font-weight: 400; }
 
 .spell-hint { font-size: 14px; color: var(--quiet); margin-bottom: 10px; letter-spacing: .04em; }
@@ -809,7 +830,23 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .speak-heard.quiet { font-weight: 500; }
 /* 뜻 말하기(한글): 영어 단어만 보여 주고 한글 뜻은 가려 둔다 */
 .meaning-card .speak-word { margin-top: 4px; }
-.meaning-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.meaning-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 14px; }
+/* 2026-12-23: 한글 뜻 암기 화면 간결화 — 버튼·입력칸을 암기학습 카드처럼 좁게(228px) 가운데 정렬 */
+.meaning-actions > .btn, .meaning-actions > .speak-mic, .meaning-actions > .meaning-type { width: 100%; max-width: 228px; margin-left: auto; margin-right: auto; }
+.meaning-actions > .speak-mic { min-height: 52px; padding: 0 10px; font-size: 15px; }
+/* 2026-12-23: '한글 뜻 보기' 가림 토글(점선 테두리 알약) */
+.meaning-hint-toggle { width: 100%; border: 1.5px dashed var(--line-crisp, var(--line)); }
+html[data-crisp="1"] .meaning-hint-toggle { border-width: 2px; }
+.meaning-hint-box { width: 100%; max-width: 228px; margin: 10px auto 0; text-align: center; }
+.meaning-word-say { width: 40px; height: 40px; min-width: 40px; border-radius: 13px; margin-left: 4px; }
+.meaning-word-say .glyph { width: 22px; height: 22px; }
+/* 한글 뜻 암기 하단 2버튼(좀 더 외운다냥/다 외웠다냥) — 암기학습처럼 나란히 */
+.meaning-study-actions { margin-top: 14px; }
+.meaning-card .meaning-type-form input { padding: 11px 10px; font-size: 15px; }
+.meaning-card .meaning-type-form .btn { padding: 0 14px; }
+.meaning-quick-actions { margin-top: 12px; }
+/* 한글 뜻 암기 입력 아래 '메인으로 돌아가기' */
+.meaning-back-btn { margin-top: 10px; }
 .meaning-hint-box { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--fill); text-align: left; }
 .meaning-hint-label { font-size: 12px; font-weight: 700; color: var(--quiet); }
 .meaning-hint-text { margin-top: 3px; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--text); }
@@ -848,6 +885,14 @@ input::placeholder { color: var(--quiet); opacity: 1; }
 .done-stamp:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 /* 암기학습 완료 화면 맨 위의 총 걸린 시간 알약 배지 (2026-12-22): 4테마 × 라이트/다크 모두 --accent on --accent-bg 대비 5.04~6.86:1 */
 .done-time-badge { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.3; margin: 0 0 12px; color: var(--accent); background: var(--accent-bg); border: 1.5px solid var(--accent); }
+/* 2026-12-23: 완료 화면 배지 줄(⏱ 총 걸린 시간 + ✓ 완료 N회) */
+.done-badge-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.done-badge-row .done-time-badge { margin: 0; }
+.done-round-badge { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 6px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--on-accent); background: var(--green); }
+.done-round-badge .glyph { width: 15px; height: 15px; stroke-width: 2.6; }
+/* 세트 화면 학습 진도 옆 완료 회차 칩 */
+.set-prog-right { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.done-round-chip { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
 html[data-crisp="1"] .done-time-badge { border-width: 2px; }
 /* 완료 도장 아래쪽 링에 살짝 걸치는 '참 잘했다냥' (2026-12-22 승인 시안: Bagel Fat One · 연하게 · -5deg · 흰 얇은 그림자) */
 .done-stamp-cheer {
@@ -1143,6 +1188,19 @@ html[data-crisp="1"] .test-link-box { border: 2px solid var(--line-crisp); }
 .catroom-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 10px; flex-wrap: wrap; max-width: 560px; margin: 0 auto; padding: 0 4px 2px; }
 .catroom-name { font-family: Jua, Pretendard, sans-serif; font-size: 19px; line-height: 1.25; }
 .catroom-tabs { margin: 2px 0 12px; }
+/* 2026-12-23: 고양이 포즈 탭 */
+.pose-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pose-opt { appearance: none; cursor: pointer; font-family: inherit; position: relative; border: 2px solid var(--line); background: var(--card); color: var(--text); border-radius: 18px; padding: 10px 8px 9px; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; text-align: center; }
+.pose-opt.selected { border-color: var(--accent); background: var(--accent-bg); }
+.pose-opt:active { transform: scale(.97); }
+.pose-opt-pic { width: 100%; max-width: 120px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.pose-opt-pic svg { width: 100%; height: 100%; display: block; }
+.pose-opt-name { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+.pose-opt.selected .pose-opt-name { color: var(--accent); }
+.pose-opt-sub { font-size: 11.5px; color: var(--quiet); font-weight: 500; line-height: 1.35; }
+.pose-opt-on { position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 800; line-height: 1.35; white-space: nowrap; }
+.pose-note { margin: 0 2px 8px; line-height: 1.5; }
+.cat-zzz { font-family: Jua, Pretendard, sans-serif; font-weight: 800; fill: #A88E72; }
 .catroom-time-chips { flex-wrap: wrap; overflow-x: visible; row-gap: 8px; }
 .catroom-note { margin: 8px 2px 10px; padding: 10px 12px; border-radius: 14px; background: var(--amber-bg); color: var(--amber); font-size: 13px; font-weight: 700; line-height: 1.5; }
 .cat-name-form { display: flex; gap: 8px; align-items: stretch; }
@@ -1479,10 +1537,9 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-happy" viewBox="0 0 140 140">
     <use href="#cat-base"/>
-        <path d="M48.25 55.75 Q53.5 50.12 58.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M81.25 55.75 Q86.5 50.12 91.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M61.75 66.25 Q70 67.75 78.25 66.25 Q77.5 74.5 70 75.62 Q62.5 74.5 61.75 66.25 Z" fill="#7A2E3A" stroke="#4A392E" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M64.75 72.62 Q70 70.75 75.25 72.62 Q73.75 75.62 70 76 Q66.25 75.62 64.75 72.62 Z" fill="#FF8FA3"/>
+        <circle cx="53.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <circle cx="86.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z" fill="#FF8A9B" stroke="#4A392E" stroke-width="2.3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="ic-cat-face" viewBox="0 0 64 64">
@@ -1516,10 +1573,9 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-calico-happy" viewBox="0 0 140 140">
     <use href="#cat-base-calico"/>
-        <path d="M48.25 55.75 Q53.5 50.12 58.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M81.25 55.75 Q86.5 50.12 91.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M61.75 66.25 Q70 67.75 78.25 66.25 Q77.5 74.5 70 75.62 Q62.5 74.5 61.75 66.25 Z" fill="#7A2E3A" stroke="#4A392E" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M64.75 72.62 Q70 70.75 75.25 72.62 Q73.75 75.62 70 76 Q66.25 75.62 64.75 72.62 Z" fill="#FF8FA3"/>
+        <circle cx="53.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <circle cx="86.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z" fill="#FF8A9B" stroke="#4A392E" stroke-width="2.3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="ic-cat-calico-face" viewBox="0 0 64 64">
@@ -1553,10 +1609,9 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-black-happy" viewBox="0 0 140 140">
     <use href="#cat-base-black"/>
-        <path d="M48.25 55.75 Q53.5 50.12 58.75 55.75" fill="none" stroke="#FFF3E4" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M81.25 55.75 Q86.5 50.12 91.75 55.75" fill="none" stroke="#FFF3E4" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M61.75 66.25 Q70 67.75 78.25 66.25 Q77.5 74.5 70 75.62 Q62.5 74.5 61.75 66.25 Z" fill="#7A2E3A" stroke="#34281F" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M64.75 72.62 Q70 70.75 75.25 72.62 Q73.75 75.62 70 76 Q66.25 75.62 64.75 72.62 Z" fill="#FF8FA3"/>
+        <circle cx="53.5" cy="53.2" r="3.6" fill="#FFF3E4"/>
+    <circle cx="86.5" cy="53.2" r="3.6" fill="#FFF3E4"/>
+    <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#FFF3E4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z" fill="#FFB0BF" stroke="#34281F" stroke-width="2.3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="ic-cat-black-face" viewBox="0 0 64 64">
@@ -1590,10 +1645,9 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-white-happy" viewBox="0 0 140 140">
     <use href="#cat-base-white"/>
-        <path d="M48.25 55.75 Q53.5 50.12 58.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M81.25 55.75 Q86.5 50.12 91.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M61.75 66.25 Q70 67.75 78.25 66.25 Q77.5 74.5 70 75.62 Q62.5 74.5 61.75 66.25 Z" fill="#7A2E3A" stroke="#4A392E" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M64.75 72.62 Q70 70.75 75.25 72.62 Q73.75 75.62 70 76 Q66.25 75.62 64.75 72.62 Z" fill="#FF8FA3"/>
+        <circle cx="53.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <circle cx="86.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z" fill="#FF8A9B" stroke="#4A392E" stroke-width="2.3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="ic-cat-white-face" viewBox="0 0 64 64">
@@ -1627,10 +1681,9 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   </symbol>
   <symbol id="ic-cat-tabby-happy" viewBox="0 0 140 140">
     <use href="#cat-base-tabby"/>
-        <path d="M48.25 55.75 Q53.5 50.12 58.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M81.25 55.75 Q86.5 50.12 91.75 55.75" fill="none" stroke="#4A392E" stroke-width="3.4" stroke-linecap="round"/>
-    <path d="M61.75 66.25 Q70 67.75 78.25 66.25 Q77.5 74.5 70 75.62 Q62.5 74.5 61.75 66.25 Z" fill="#7A2E3A" stroke="#4A392E" stroke-width="1.9" stroke-linejoin="round"/>
-    <path d="M64.75 72.62 Q70 70.75 75.25 72.62 Q73.75 75.62 70 76 Q66.25 75.62 64.75 72.62 Z" fill="#FF8FA3"/>
+        <circle cx="53.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <circle cx="86.5" cy="53.2" r="3.6" fill="#4A392E"/>
+    <path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="#4A392E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z" fill="#FF8A9B" stroke="#4A392E" stroke-width="2.3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="ic-cat-tabby-face" viewBox="0 0 64 64">
@@ -1690,6 +1743,7 @@ html[data-crisp="1"] .tp-num span { opacity: 1; }
   <symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.4 4 5v13c3-.6 6 0 8 1.5 2-1.5 5-2.1 8-1.5V5c-3-.6-6 0-8 1.5z"/><path d="M12 6.5v13"/></symbol>
   <symbol id="ic-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.7 2.7 4.9-5.3"/></symbol>
   <symbol id="ic-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.66 0l3-3a4 4 0 00-5.66-5.66l-1.5 1.5"/><path d="M14 10a4 4 0 00-5.66 0l-3 3a4 4 0 005.66 5.66l1.5-1.5"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2.5 12c2.9-5.3 6.6-8 9.5-8s6.6 2.7 9.5 8c-2.9 5.3-6.6 8-9.5 8s-6.6-2.7-9.5-8Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3.5 11.5L12 4l8.5 7.5"/><path d="M6 10.2V20h12v-9.8"/><path d="M10 20v-5.2h4V20"/></symbol>
 </svg>
 
@@ -1762,6 +1816,18 @@ const Store = (function () {
 })();
 
 /* ---------- 작은 도우미 ---------- */
+/* 2026-12-23: 모든 메뉴·화면 전환 시 스크롤을 맨 위로 고정한다(뷰·세트·홈 탭·고양이 방 탭 같은
+   주요 route 키가 바뀔 때만 — 별표 토글·칩 등 같은 화면 안의 잔변화에는 스크롤이 튀지 않는다). */
+function forceScrollTop() {
+  try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, 0); } catch (e) {}
+  try { if (typeof document !== "undefined" && document.documentElement) document.documentElement.scrollTop = 0; } catch (e) {}
+  try { if (typeof document !== "undefined" && document.body) document.body.scrollTop = 0; } catch (e) {}
+  try { if (typeof document !== "undefined" && document.scrollingElement) document.scrollingElement.scrollTop = 0; } catch (e) {}
+}
+let lastRouteKey = null;
+function routeKeyNow() {
+  return [state.view, state.setId || "", state.homeTab || "", state.catTab || ""].join("|");
+}
 function icon(name, cls) {
   return '<svg class="glyph ' + (cls || "") + '" aria-hidden="true"><use href="#ic-' + name + '"></use></svg>';
 }
@@ -1874,7 +1940,114 @@ function catSymbol(key, kind) {
   if (key === "cheese") return kind === "body" ? "ic-cat" : (kind === "face" ? "ic-cat-face" : (kind === "face-love" ? "ic-cat-face-love" : "ic-cat-happy"));
   return "ic-cat-" + key + (kind === "body" ? "" : (kind === "face" ? "-face" : (kind === "face-love" ? "-face-love" : "-happy")));
 }
+/* ---------- 고양이 포즈 4종 (2026-12-23) ----------
+   기본 앉기 · 식빵 굽는 자세(loaf) · 꼬리 바짝 세운 자세(tailup) · 누운 자세(lying, 쿨쿨) — 신규 3종은 처음부터 잠금 없이 열려 있다.
+   포즈 그림은 5종 고양이 모두 실제 앱의 뾰족 귀 머리(#cat-head*)를 그대로 재사용하고,
+   다크브라운 손그림 선(#4A392E) + 그 고양이의 파스텔 몸 색으로 몸통·꼬리·앞발을 그린다.
+   포즈를 고르면 장식 아이템(cc_cat_equip 선택값)은 적용하지 않고, 기본 앉기로 돌아오면 그대로 다시 착용된다. */
+const CAT_POSE_KEY = "cc_cat_pose";
+const CAT_POSES = [
+  { id: "sit", name: "기본 앉기", sub: "포근하게 앉아 있어요" },
+  { id: "loaf", name: "식빵 굽는 자세", sub: "포즈 적용 시 소품 미착용" },
+  { id: "tailup", name: "꼬리 바짝 세운 자세", sub: "포즈 적용 시 소품 미착용" },
+  { id: "lying", name: "누운 자세 (쿨쿨)", sub: "포즈 적용 시 소품 미착용" }
+];
+function normalizeCatPose(p) { return CAT_POSES.some(function (x) { return x.id === p; }) ? p : "sit"; }
+function getCatPose() { try { return normalizeCatPose(Store.getItem(CAT_POSE_KEY)); } catch (e) { return "sit"; } }
+function catPoseName(id) { const p = CAT_POSES.find(function (x) { return x.id === id; }); return p ? p.name : CAT_POSES[0].name; }
+const CAT_POSE_PALETTES = {
+  cheese: { fill: "#FFD99A", belly: "#FFF4DC", patchA: "#F3BE7A", patchB: "#F3BE7A", patchOpA: ".55", patchOpB: ".45", stripe: "#D99346", tail: "#FFD99A", line: "#4A392E", eye: "#4A392E", inner: "#FFC2A8", cheek: "#FF8A9B", cheekLine: "#4A392E" },
+  calico: { fill: "#FFF8EC", belly: "#FFFFFF", patchA: "#F2AD6E", patchB: "#6A594D", patchOpA: ".9", patchOpB: ".85", stripe: "", tail: "#6A594D", line: "#4A392E", eye: "#4A392E", inner: "#FFC4CB", cheek: "#FF8A9B", cheekLine: "#4A392E" },
+  black: { fill: "#574D49", belly: "#746862", patchA: "#574D49", patchB: "#574D49", patchOpA: "0", patchOpB: "0", stripe: "", tail: "#574D49", line: "#34281F", eye: "#FFF3E4", inner: "#937C7C", cheek: "#FFB0BF", cheekLine: "#34281F" },
+  white: { fill: "#FFFDF9", belly: "#F6EEE3", patchA: "#F6EEE3", patchB: "#F6EEE3", patchOpA: ".6", patchOpB: ".6", stripe: "", tail: "#FFFDF9", line: "#4A392E", eye: "#4A392E", inner: "#FFC3C9", cheek: "#FF8A9B", cheekLine: "#4A392E" },
+  tabby: { fill: "#A9B4BF", belly: "#EDF2F6", patchA: "#A9B4BF", patchB: "#A9B4BF", patchOpA: "0", patchOpB: "0", stripe: "#6B7A88", tail: "#A9B4BF", line: "#4A392E", eye: "#4A392E", inner: "#F2B6C0", cheek: "#FF8A9B", cheekLine: "#4A392E" }
+};
+function catHeadRef(key) { return key === "cheese" ? "#cat-head" : "#cat-head-" + key; }
+const CAT_HEART_PATH = "M102.25 64.75 C102.25 64.75 96.62 60.85 96.62 57.25 C96.62 54.93 98.5 53.65 100.3 53.65 C101.43 53.65 102.02 54.32 102.25 55 C102.48 54.32 103.07 53.65 104.2 53.65 C106 53.65 107.88 54.93 107.88 57.25 C107.88 60.85 102.25 64.75 102.25 64.75 Z";
+/* 포즈 공통 얼굴: 기본 앉기와 같은 반달 점선 눈(- -) + ω 입 + 볼 하트. 누운 자세는 감은 눈(⌣ ⌣). */
+function catPoseFaceSvg(pal, sleeping) {
+  const eyes = sleeping
+    ? '<path d="M46.5 55.5 Q51 61 55.5 55.5" fill="none" stroke="' + pal.eye + '" stroke-width="3.4" stroke-linecap="round"/><path d="M84.5 55.5 Q89 61 93.5 55.5" fill="none" stroke="' + pal.eye + '" stroke-width="3.4" stroke-linecap="round"/>'
+    : '<line x1="51.3" y1="54.3" x2="55.8" y2="51.3" stroke="' + pal.eye + '" stroke-width="3.4" stroke-linecap="round"/><line x1="84.3" y1="51.3" x2="88.8" y2="54.3" stroke="' + pal.eye + '" stroke-width="3.4" stroke-linecap="round"/>';
+  return eyes +
+    '<path d="M62.5 63.25 Q65.88 68.5 70 63.25 Q74.12 68.5 77.5 63.25" fill="none" stroke="' + pal.eye + '" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="' + CAT_HEART_PATH + '" fill="' + pal.cheek + '" stroke="' + pal.cheekLine + '" stroke-width="2.3" stroke-linejoin="round"/>';
+}
+function catPoseStripes(pal, d1, d2, d3) {
+  if (!pal.stripe) return "";
+  let out = "";
+  [d1, d2, d3].forEach(function (d) { if (d) out += '<path d="' + d + '" fill="none" stroke="' + pal.stripe + '" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'; });
+  return out;
+}
+/* 식빵 굽는 자세: 앞발을 모으고 납작 엎드린 둥근 식빵 몸통 + 작게 말린 꼬리 */
+function catPoseLoafSvg(pal, key) {
+  return `
+      <path d="M104 111 C120 111 130 102 125 93 C122 88.5 115.5 89 114.5 94" fill="none" stroke="${pal.line}" stroke-width="8.6" stroke-linecap="round"/>
+      <path d="M104 111 C120 111 130 102 125 93 C122 88.5 115.5 89 114.5 94" fill="none" stroke="${pal.tail}" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M32 94 C25 105 26 121 44 127 C58 131 82 131 96 127 C114 121 115 105 108 94 C100 87 40 87 32 94 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
+      <ellipse cx="92" cy="111" rx="12" ry="8" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="44" cy="117" rx="9" ry="6.5" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M37 99 Q45 103 49 111", "M103 99 Q95 103 91 111", "")}
+      <ellipse cx="70" cy="114" rx="19" ry="10" fill="${pal.belly}" opacity=".78"/>
+      <rect x="54.3" y="112" width="12" height="15" rx="6" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3"/>
+      <rect x="73.8" y="112" width="12" height="15" rx="6" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3"/>
+      <use href="${catHeadRef(key)}"/>
+      ${catPoseFaceSvg(pal, false)}`;
+}
+/* 꼬리 바짝 세운 자세: 네 다리로 선 몸통 + 머리 옆까지 높이 세워 끝을 말아 올린 긴 꼬리 */
+function catPoseTailupSvg(pal, key) {
+  return `
+      <path d="M94 116 C112 116 125 108 125 90 L125 50 C125 34 118 24 109 25 C101 26 99 35 105 40" fill="none" stroke="${pal.line}" stroke-width="8.2" stroke-linecap="round"/>
+      <path d="M94 116 C112 116 125 108 125 90 L125 50 C125 34 118 24 109 25 C101 26 99 35 105 40" fill="none" stroke="${pal.tail}" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M46 86 L46 116 Q46 126 51 126 Q56 126 56 116 L56 108 L59 108 L59 116 Q59 126 64 126 Q69 126 69 116 L69 108 L71 108 L71 116 Q71 126 76 126 Q81 126 81 116 L81 108 L84 108 L84 116 Q84 126 89 126 Q94 126 94 116 L94 86 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.6" stroke-linejoin="round"/>
+      <ellipse cx="92" cy="99" rx="8" ry="7" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="49" cy="100" rx="6" ry="6" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M47 94 Q53 96 56 100", "M93 94 Q87 96 84 100", "")}
+      <ellipse cx="70" cy="103" rx="15" ry="10" fill="${pal.belly}" opacity=".78"/>
+      <use href="${catHeadRef(key)}"/>
+      ${catPoseFaceSvg(pal, false)}`;
+}
+/* 누운 자세 (쿨쿨): 머리를 살짝 기울여 왼쪽에 두고 몸을 길게 오른쪽으로 늘인 모습 + 잠든 눈 + Z z */
+function catPoseLyingSvg(pal, key) {
+  return `
+      <text class="cat-zzz" x="103" y="41" font-size="23">Z</text>
+      <text class="cat-zzz" x="108" y="59" font-size="14">z</text>
+      <path d="M116 104 C128 102 133 112 127 118 C123 122 117 120 117 115" fill="none" stroke="${pal.line}" stroke-width="8" stroke-linecap="round"/>
+      <path d="M116 104 C128 102 133 112 127 118 C123 122 117 120 117 115" fill="none" stroke="${pal.tail}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M40 104 C40 90 56 84 78 84 C100 84 121 90 121 104 C121 116 108 124 82 124 C56 124 38 118 40 104 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
+      <ellipse cx="102" cy="105" rx="13" ry="9" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="62" cy="117" rx="9" ry="6" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M58 88 Q60 96 58 102", "M104 88 Q102 96 104 102", "")}
+      <ellipse cx="86" cy="112" rx="20" ry="8" fill="${pal.belly}" opacity=".72"/>
+      <ellipse cx="46" cy="118" rx="11" ry="6.5" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3"/>
+      <g transform="rotate(-10 70 62) translate(-14 8)">
+        <use href="${catHeadRef(key)}"/>
+        ${catPoseFaceSvg(pal, true)}
+      </g>`;
+}
+function catPoseSvgFor(pose, key, cls) {
+  const k = normalizeCat(key);
+  const pal = CAT_POSE_PALETTES[k] || CAT_POSE_PALETTES.cheese;
+  let inner = "";
+  if (pose === "loaf") inner = catPoseLoafSvg(pal, k);
+  else if (pose === "tailup") inner = catPoseTailupSvg(pal, k);
+  else if (pose === "lying") inner = catPoseLyingSvg(pal, k);
+  else return "";
+  return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' viewBox="0 -12 140 152" aria-hidden="true" data-pose="' + pose + '">' + inner + '</svg>';
+}
+function catPoseThumbSvg(poseId, key) {
+  if (poseId === "sit") return '<svg class="pose-thumb-svg" viewBox="0 -12 140 152" aria-hidden="true" data-pose="sit"><use href="#' + catSymbol(key, "body") + '" width="140" height="140"></use></svg>';
+  return catPoseSvgFor(poseId, key, "pose-thumb-svg");
+}
 function catSvgFor(kind, key, cls) {
+  /* 포즈(식빵·꼬리 세움·누운 자세)를 고른 동안에는 몸 그림을 포즈 그림으로 바꾸고 장식 아이템은 적용하지 않는다 */
+  if (kind === "body") {
+    const pose = getCatPose();
+    if (pose !== "sit") {
+      const posed = catPoseSvgFor(pose, key, cls);
+      if (posed) return posed;
+    }
+  }
   /* 모자·머리띠가 고양이 머리 위로 올라가도 잘리지 않게 위쪽에 여유(viewBox y < 0)를 둔다.
      <use width height>로 원래 140x140·64x64 좌표(0..140·0..64)를 그대로 쓰므로 아이템 좌표계는 바뀌지 않는다. */
   const isFace = kind === "face" || kind === "face-love";
@@ -2124,6 +2297,8 @@ function itemBodyTransform(it) {
 const FACE_ITEM_MAP = "translate(32 34.5) scale(0.6) translate(-70 -58)";
 const FACE_HEAD_MAP = "translate(32 34.5) scale(0.6) translate(-70 -58)";
 function catItemsLayer(kind) {
+  /* 포즈(식빵·꼬리 세움·누운 자세) 착용 중에는 장식 아이템을 얹지 않는다 — 착용 선택값(cc_cat_equip)은 그대로 보존 */
+  if (getCatPose() !== "sit") return "";
   const eq = getEquipped();
   const isFace = kind === "face" || kind === "face-love";
   const order = isFace ? ["face", "head"] : ["neck", "face", "head", "prop"];
@@ -2707,12 +2882,13 @@ function rerenderCatRoomKeepingScroll() {
   render();
   try { if (typeof window !== "undefined" && window.scrollTo) window.scrollTo(0, y); } catch (e) {}
 }
+function normalizeCatTab(tab) { return (tab === "room" || tab === "pose") ? tab : "cat"; }
 function openCatRoom(tab) {
   leaveStudyGuard();
   stopSpeak();
   state.view = "catroom";
   state.setId = null;
-  state.catTab = (tab === "room") ? "room" : "cat";
+  state.catTab = normalizeCatTab(tab);
   state.catRoomNote = "";
   state.catBubble = "";
   syncRoomBgUnlocks();
@@ -2721,7 +2897,7 @@ function openCatRoom(tab) {
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function setCatRoomTab(tab) {
-  state.catTab = (tab === "room") ? "room" : "cat";
+  state.catTab = normalizeCatTab(tab);
   state.catRoomNote = "";
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -2732,6 +2908,8 @@ function renderCatRoomCatTab() {
   const owned = getOwnedItems();
   const xmasCount = DRESS_ITEMS.filter(function (it) { return it.season === "christmas"; }).length;
   const xmasNote = (xmasCount && isChristmasSeason()) ? " · 🎄 성탄 시즌 아이템 " + xmasCount + "개가 열려 있어요!" : "";
+  const poseNow = getCatPose();
+  const poseItemNote = poseNow !== "sit" ? " 지금은 ‘" + catPoseName(poseNow) + "’ 포즈라 장식 아이템이 보이지 않아요(선택은 그대로 남아 있어요)." : "";
   return `
     <div class="card">
       <div class="card-title">고양이 이름</div>
@@ -2754,9 +2932,35 @@ function renderCatRoomCatTab() {
     </div>
     <div class="card" id="catroom-items">
       <div class="card-title">꾸미기 아이템 <span class="quiet small">· 모은 아이템 ${owned.length} / ${DRESS_ITEMS.length}</span></div>
-      <p class="quiet small" style="margin:0 2px 4px;line-height:1.5">가진 아이템을 눌러 입거나 벗겨요. 학습을 한 번 마치면 새 아이템이 하나씩 열려요${xmasNote}</p>
+      <p class="quiet small" style="margin:0 2px 4px;line-height:1.5">가진 아이템을 눌러 입거나 벗겨요. 학습을 한 번 마치면 새 아이템이 하나씩 열려요${xmasNote}${poseItemNote}</p>
       ${dressSlotsHtml()}
     </div>`;
+}
+/* 2026-12-23: 포즈 탭 — 기본 앉기 / 식빵 굽는 자세 / 꼬리 바짝 세운 자세 / 누운 자세 (신규 3종 처음부터 오픈) */
+function renderCatRoomPoseTab() {
+  const cur = getCatPose();
+  return `
+    <div class="card" id="catroom-poses">
+      <div class="card-title">고양이 포즈 <span class="quiet small">· 지금 ${esc(catPoseName(cur))}</span></div>
+      <p class="quiet small pose-note">고양이가 앉는 자세를 골라요. 식빵·꼬리 세움·누운 자세는 처음부터 바로 쓸 수 있어요.</p>
+      <div class="pose-grid">
+        ${CAT_POSES.map(function (p) {
+          const on = p.id === cur;
+          return '<button type="button" class="pose-opt' + (on ? " selected" : "") + '" id="pose-opt-' + p.id + '" aria-pressed="' + on + '" aria-label="' + esc(p.name) + '" onclick="setCatPose(\'' + p.id + '\')">' +
+            (on ? '<span class="pose-opt-on">선택 중</span>' : "") +
+            '<span class="pose-opt-pic" aria-hidden="true">' + catPoseThumbSvg(p.id, currentCat) + '</span>' +
+            '<span class="pose-opt-name">' + esc(p.name) + '</span>' +
+            '<span class="pose-opt-sub">' + esc(p.sub) + '</span></button>';
+        }).join("")}
+      </div>
+      <p class="quiet small" style="margin:10px 2px 0;line-height:1.5">포즈를 고르면 꾸미기 아이템(모자·목걸이·소품)은 잠시 보이지 않아요. ‘기본 앉기’로 돌아오면 착용했던 아이템이 그대로 다시 보여요.</p>
+    </div>`;
+}
+function setCatPose(p) {
+  const id = normalizeCatPose(p);
+  Store.setItem(CAT_POSE_KEY, id);
+  state.catRoomNote = "";
+  rerenderCatRoomKeepingScroll();
 }
 function renderCatRoomBgTab() {
   const unlocked = getUnlockedBgs();
@@ -2809,14 +3013,14 @@ function renderCatRoom() {
   const bgId = getCatBgId();
   const bg = roomBgById(bgId) || ROOM_BGS[0];
   const name = getCatName();
-  const tab = state.catTab === "room" ? "room" : "cat";
+  const tab = normalizeCatTab(state.catTab);
   const bubble = state.catBubble || "";
   const ct = currentCatTime();
   const top = `
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="goHome()" aria-label="뒤로">${icon("chevron-left")}</button>
-        <h1 class="page-title display">고양이 방</h1>
+        <h1 class="page-title display">${esc(getCatName())} 방</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -2840,11 +3044,12 @@ function renderCatRoom() {
     </div>`;
   const tabs = `
     <div class="chips catroom-tabs">
-      <button class="chip ${tab === "cat" ? "active" : ""}" onclick="setCatRoomTab('cat')" aria-pressed="${tab === "cat"}">고양이 꾸미기</button>
-      <button class="chip ${tab === "room" ? "active" : ""}" onclick="setCatRoomTab('room')" aria-pressed="${tab === "room"}">배경 꾸미기</button>
+      <button class="chip ${tab === "cat" ? "active" : ""}" id="catroom-tab-cat" onclick="setCatRoomTab('cat')" aria-pressed="${tab === "cat"}">고양이 꾸미기</button>
+      <button class="chip ${tab === "pose" ? "active" : ""}" id="catroom-tab-pose" onclick="setCatRoomTab('pose')" aria-pressed="${tab === "pose"}">포즈</button>
+      <button class="chip ${tab === "room" ? "active" : ""}" id="catroom-tab-room" onclick="setCatRoomTab('room')" aria-pressed="${tab === "room"}">배경 꾸미기</button>
     </div>`;
   const note = state.catRoomNote ? `<div class="catroom-note" role="status">${esc(state.catRoomNote)}</div>` : "";
-  return top + scene + tabs + homeBackHtml() + note + (tab === "room" ? renderCatRoomBgTab() : renderCatRoomCatTab());
+  return top + scene + tabs + homeBackHtml() + note + (tab === "room" ? renderCatRoomBgTab() : (tab === "pose" ? renderCatRoomPoseTab() : renderCatRoomCatTab()));
 }
 function dressNote(id) {
   const it = dressItemById(id);
@@ -4366,15 +4571,17 @@ let state = {
   rewardToken: null,  // 그 아이템을 받은 완료 화면 토큰
   rewardBgs: [],      // 이번 완료 화면에서 새로 열린 방 배경 id 목록
   dressNote: "",      // 꾸미기 옷장 안내 문구 (예전 이름)
-  catTab: "cat",      // 고양이 방 탭: "cat"(고양이 꾸미기) | "room"(배경 꾸미기)
+  catTab: "cat",      // 고양이 방 탭: "cat"(고양이 꾸미기) | "pose"(포즈) | "room"(배경 꾸미기)
   catRoomNote: "",    // 고양이 방 안내 문구 (잠긴 배경·이름 저장 등)
   catBubble: "",      // 고양이를 쓰다듬었을 때 나오는 말풍선
   catPetCount: 0,     // 쓰다듬은 횟수
   catPetToken: 0,     // 말풍선 자동으로 지우기 토큰
   sheet: "",          // 지금 열린 시트 종류: "" | "theme"
-  starToast: null     // 암기 카드 별(☆) 토스트: null | { kind: "on"|"off", text } (2026-12-22)
+  starToast: null,    // 암기 카드 별(☆) 토스트: null | { kind: "on"|"off", text } (2026-12-22)
+  reviewDirect: false // 오답노트 '오답복습 열기'로 바로 들어온 오답복습(완료 제목 '오답복습 완료') (2026-12-23)
 };
 let pendingBackup = null;
+let lastRouteKeyInit = true;
 
 function wrongListItem(it) {
   return Object.assign({}, it.word, { _srcSetId: it.setId, _srcLabel: it.setLabel, _wc: it.wrongCount, _ac: it.activeCount });
@@ -4514,7 +4721,8 @@ function startEverWrongFlash() {
   startStudy("flash");
   /* flash로 들어가지 못했으면(오답 0개 안내 모달 · 이어서 하기 확인 모달) 오답노트 상태 그대로 둔다.
      이어서 하기 확인 모달의 선택은 resumeAskSetId(everwrong_all)로 처리된다. */
-  if (state.view !== "flash") state.setId = "wrong_all";
+  if (state.view === "flash") state.reviewDirect = true;
+  else state.setId = "wrong_all";
 }
 /* 학습 화면의 × · 완료 화면의 돌아가기/뒤로가기가 갈 세트 ID.
    오답노트에서 바로 시작한 전체 오답복습(everwrong_all)은 중간 화면 없이 오답노트(wrong_all)로 돌아간다 (2026-12-21). */
@@ -4827,6 +5035,39 @@ function clearFlashTime(setId) {
   delete map[String(setId)];
   saveFlashTimeMap(map);
 }
+/* ---------- 학습 완료 회차 (2026-12-23) ----------
+   cc_done_rounds = { "<setId>|<mode>": n } — 학습을 끝까지 마칠 때마다 그 세트·모드의 완료 회차가 +1 된다.
+   cc_ 접두사라 JSON 백업·복원에 자동 포함되고, 리셋(처음부터 다시)을 해도 회차는 지워지지 않는다. */
+const DONE_ROUNDS_KEY = "cc_done_rounds";
+function loadDoneRoundsMap() {
+  let m = null;
+  try { m = JSON.parse(Store.getItem(DONE_ROUNDS_KEY) || "null"); } catch (e) { m = null; }
+  if (!m || typeof m !== "object" || Array.isArray(m)) return {};
+  const out = {};
+  for (const k of Object.keys(m)) {
+    const v = Math.floor(Number(m[k]));
+    if (isFinite(v) && v > 0) out[k] = v;
+  }
+  return out;
+}
+function saveDoneRoundsMap(map) {
+  if (!map || !Object.keys(map).length) { try { Store.removeItem(DONE_ROUNDS_KEY); } catch (e) {} return; }
+  Store.setItem(DONE_ROUNDS_KEY, JSON.stringify(map));
+}
+function doneRoundKey(setId, mode) { return String(setId || "") + "|" + String(mode || ""); }
+function getDoneRounds(setId, mode) {
+  if (!setId || !mode) return 0;
+  return loadDoneRoundsMap()[doneRoundKey(setId, mode)] || 0;
+}
+function bumpDoneRound(setId, mode) {
+  if (!setId || !mode) return 0;
+  const map = loadDoneRoundsMap();
+  const k = doneRoundKey(setId, mode);
+  map[k] = (map[k] || 0) + 1;
+  saveDoneRoundsMap(map);
+  return map[k];
+}
+function doneRoundLabel(n) { return "완료 " + Math.max(1, Math.floor(Number(n) || 1)) + "회"; }
 /* 암기학습 타이머를 재는 대상: 누적 테스트(기존 durationSec) 또는 일반 암기학습(flash) */
 function runTimerApplies(setId, mode) { return Boolean(isTestSetId(setId) || mode === "flash"); }
 /* 학습 중 진행 상태를 저장한다. idxOverride를 주면 그 위치를 현재 위치로 저장한다(예: 리콜에서 답하고 다음을 누르기 전 = idx+1).
@@ -4924,7 +5165,7 @@ function navHistoryWrite(method, st) {
   } catch (e) {}
 }
 function navHomeSnapshot() {
-  return { view: "home", setId: null, filter: "all", homeTab: state.homeTab || "voca", pickDays: [], catTab: state.catTab === "room" ? "room" : "cat" };
+  return { view: "home", setId: null, filter: "all", homeTab: state.homeTab || "voca", pickDays: [], catTab: normalizeCatTab(state.catTab) };
 }
 function navSnapshot() {
   const snap = {
@@ -4933,7 +5174,7 @@ function navSnapshot() {
     filter: state.filter || "all",
     homeTab: state.homeTab || "voca",
     pickDays: state.pickDays ? Array.from(state.pickDays).filter(function (n) { return n >= 1 && n <= 50; }).sort(function (a, b) { return a - b; }) : [],
-    catTab: state.catTab === "room" ? "room" : "cat"
+    catTab: normalizeCatTab(state.catTab)
   };
   if (RESUME_MODES[state.view] && state.deck && state.deck.length) {
     snap.deckIds = state.deck.map(function (w) { return w.id; });
@@ -5038,7 +5279,7 @@ function applyNavSnapshot(snap) {
   state.filter = (snap.filter === "starred" || !snap.filter) ? "all" : snap.filter;
   if (snap.homeTab) state.homeTab = snap.homeTab;
   state.pickDays = new Set(Array.isArray(snap.pickDays) ? snap.pickDays : []);
-  if (snap.catTab) state.catTab = snap.catTab === "room" ? "room" : "cat";
+  if (snap.catTab) state.catTab = normalizeCatTab(snap.catTab);
   if (v === "set" || v === "wrong" || v === "wrongset") { if (!state.setId) state.view = "home"; }
   /* 학습 스낵샷을 덱까지 되살리지 못했으면(단어가 사라진 경우) 세트 화면으로 안전하게 */
   if (RESUME_MODES[v]) state.view = "set";
@@ -5189,6 +5430,8 @@ function resetStudyTransient() {
   state.runElapsedMs = 0;
   state.runTimerStart = 0;
   flashNextWait = null;
+  spellNextWait = null;
+  state.reviewDirect = false;
   state.sessionNo = (state.sessionNo || 0) + 1;
 }
 /* 같은 세트·모드에 중단 기록이 있을 때 모드 타일을 누르면 "n/m번부터 이어서 할까요?" 선택을 띄운다 */
@@ -5412,6 +5655,29 @@ function pickCheer(kind) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+/* 2026-12-23: 학습 화면 상단 제목·완료 화면 제목을 '누른 메뉴 이름'과 맞춘다.
+   오답 학습(swrong)·오답복습(everwrong)·누적 오답(bwrong) 범위에서는 오답 암기 / 오답 스펠 …, 일반 DAY에서는 암기학습 / 스펠학습 … */
+function isWrongStudyScope(s) { return Boolean(s && (s.isWrongMode || s.isEverWrongReview || s.isBlockWrong)); }
+function studyTopbarTitle(mode, s) {
+  const wrong = isWrongStudyScope(s);
+  if (mode === "flash") return wrong ? "오답 암기" : "암기학습";
+  if (mode === "spell") return wrong ? "오답 스펠" : "스펠학습";
+  if (mode === "meaning") return wrong ? "한글 뜻 암기" : "뜻 말하기";
+  if (mode === "quiz") return wrong ? "오답 리콜" : "리콜학습";
+  if (mode === "speaking") return wrong ? "오답 스피킹" : "스피킹학습";
+  return "학습";
+}
+function studyDoneTitle(mode, s, directReview) {
+  if (directReview) return "오답복습 완료";
+  const wrong = isWrongStudyScope(s);
+  if (mode === "flash") return wrong ? "오답 암기 완료" : "암기학습 완료";
+  if (mode === "spell") return wrong ? "오답 스펠 완료" : "스펠학습 완료";
+  if (mode === "meaning") return "한글 뜻 암기 완료";
+  if (mode === "quiz") return wrong ? "오답 리콜 완료" : "리콜학습 완료";
+  if (mode === "speaking") return wrong ? "오답 스피킹 완료" : "스피킹학습 완료";
+  return "학습 완료";
+}
+
 /* ---------- 그리기: 홈 ---------- */
 function renderHome() {
   const days = getAllDays();
@@ -5460,8 +5726,8 @@ function renderHome() {
           <div class="hero-label"><span class="hero-date-badge" id="hero-date-badge">${todayMonthDayWeek()}</span><span class="hero-label-text">오늘 학습한 카드</span></div>
           <div class="hero-num">${todayCount}<span>장</span></div>
           <div class="hero-sub">
-            <span>외운 단어 ${totalKnown.toLocaleString()} / ${totalWords.toLocaleString()}</span>
-            <span>완료 DAY ${completedDays} / 50</span>
+            <span class="hero-stat"><span class="hero-stat-label">외운 단어</span><span class="hero-stat-num">${totalKnown.toLocaleString()}</span><span class="hero-stat-rest">/ ${totalWords.toLocaleString()}</span></span>
+            <span class="hero-stat"><span class="hero-stat-label">완료 DAY</span><span class="hero-stat-num">${completedDays}</span><span class="hero-stat-rest">/ 50</span></span>
           </div>
         </div>
         <button class="hero-cat hero-cat-btn" type="button" onclick="openCatRoom()" aria-label="${esc(getCatName())} 고양이 방 열기">
@@ -5669,24 +5935,35 @@ function renderCustomSetsTab(starItems) {
 
 /* ---------- 그리기: 오답노트 ---------- */
 /* “한글 뜻 암기” 학습 모드 타일. compact=true면 암기·오답복습·스펠과 같은 네모 타일로, 아니면 한 줄을 꽉 채운다. */
-function meaningModeTile(compact) {
+/* 2026-12-23: 완료 회차 배지(완료 1회·완료 2회 …) — 암기학습은 초록, 다른 모드는 네이비 */
+function modeRoundBadgeHtml(rounds, alt) {
+  const r = Math.floor(Number(rounds) || 0);
+  if (r < 1) return "";
+  return '<span class="mode-done-badge mode-round-badge' + (alt ? " alt" : "") + '">' + esc(doneRoundLabel(r)) + '</span>';
+}
+function meaningModeTile(compact, rounds) {
   return `<button class="mode-tile ${compact ? "" : "mode-wide "}mode-meaning" onclick="startStudy('meaning')">
-    ${icon("mic")}
+    ${modeRoundBadgeHtml(rounds, true)}${icon("mic")}
     <span><span class="mode-name">한글 뜻 암기</span><span class="mode-sub">말하거나 써서 맞혀요</span></span>
   </button>`;
 }
-function flashModeTile(name, sub) {
-  return `<button class="mode-tile" onclick="startStudy('flash')">${icon("book")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+function flashModeTile(name, sub, rounds, prog) {
+  const roundBadge = modeRoundBadgeHtml(rounds, false);
+  const progBadge = prog ? '<span class="mode-done-badge mode-prog-badge">' + esc(prog) + '</span>' : "";
+  const badge = roundBadge || progBadge;
+  const subHtml = (roundBadge && prog) ? (sub + ' · <span class="mode-prog-text">' + esc(prog) + '</span>') : sub;
+  return `<button class="mode-tile${badge ? " has-badge" : ""}" onclick="startStudy('flash')">${badge}${icon("book")}<span><span class="mode-name">${name}</span><span class="mode-sub">${subHtml}</span></span></button>`;
 }
-/* 2026-12-22: 100% 다 외운 DAY의 암기학습 타일 — '완료' 배지가 붙고 누르면 완료 화면이 바로 열린다 */
-function flashDoneModeTile() {
-  return `<button class="mode-tile mode-flash-done" id="flash-done-tile" onclick="openFlashDone()" aria-label="암기학습 완료 — 완료 화면 보기"><span class="mode-done-badge">완료</span>${icon("check-circle")}<span><span class="mode-name">암기학습</span><span class="mode-sub">모두 외웠어요 · 완료 화면 보기</span></span></button>`;
+/* 2026-12-22: 100% 다 외운 DAY의 암기학습 타일 — '완료 1회' 배지가 붙고 누르면 완료 화면이 바로 열린다 */
+function flashDoneModeTile(rounds) {
+  const r = Math.max(1, Math.floor(Number(rounds) || 1));
+  return `<button class="mode-tile mode-flash-done" id="flash-done-tile" onclick="openFlashDone()" aria-label="암기학습 완료 — 완료 화면 보기">${modeRoundBadgeHtml(r, false)}${icon("check-circle")}<span><span class="mode-name">암기학습</span><span class="mode-sub">모두 외웠어요 · 완료 화면 보기</span></span></button>`;
 }
 function quizModeTile(name, sub) {
   return `<button class="mode-tile" onclick="startStudy('quiz')">${icon("check-circle")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
 }
-function spellModeTile(name, sub) {
-  return `<button class="mode-tile" onclick="startStudy('spell')">${icon("pencil")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
+function spellModeTile(name, sub, rounds) {
+  return `<button class="mode-tile" onclick="startStudy('spell')">${modeRoundBadgeHtml(rounds, true)}${icon("pencil")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
 }
 function speakingModeTile(name, sub) {
   return `<button class="mode-tile" onclick="startStudy('speaking')">${icon("mic")}<span><span class="mode-name">${name}</span><span class="mode-sub">${sub}</span></span></button>`;
@@ -5825,8 +6102,7 @@ function renderWrongSetView() {
     <div class="card">
       <div class="card-title">오답 집중 복습 · ${items.length}단어${unresolved && unresolved !== items.length ? " (미해결 " + unresolved + ")" : ""}</div>
       <div class="mode-grid ${gridCls}">
-        ${meaningModeTile()}
-        ${flashModeTile("오답 암기", "카드 뒤집기")}
+        ${flashModeTile("오답 암기", "카드 뒤집기", 0, "")}
         ${reviewTile}
         ${spellModeTile("오답 스펠", "철자 입력")}
         ${ENABLE_SPEAKING ? speakingModeTile("오답 스피킹", "따라 말하기") : ""}
@@ -5946,19 +6222,25 @@ function renderSetDetail() {
     return `<button class="chip ${state.filter === key ? "active" : ""}" onclick="setFilter('${key}')">${label}</button>`;
   }
   const flashDoneDay = Boolean(s.dayNum) && st.total > 0 && st.known === st.total;
+  /* 2026-12-23: 완료 회차(암기학습은 100% 완료된 예전 DAY도 최소 완료 1회) + 중단 중인 암기학습 진행 숫자(예: 8/24) */
+  const flashRounds = Math.max(getDoneRounds(s.id, "flash"), flashDoneDay ? 1 : 0);
+  const spellRounds = getDoneRounds(s.id, "spell");
+  const meaningRounds = getDoneRounds(s.id, "meaning");
+  const flashResumeInfo = flashDoneDay ? null : resumeInfoByKey(resumeKeyOf(s.id, "flash"));
+  const flashProgText = flashResumeInfo ? ((flashResumeInfo.idx + 1) + "/" + flashResumeInfo.total) : "";
   return top + resumePromptHtml(s.id) + (isTestSetId(s.id) ? testConfigCardHtml(s.words) : "") + `
     <div class="card">
       <div class="set-prog-head">
         <span class="card-title" style="margin:0">학습 진도</span>
-        <span class="quiet small">${st.known} / ${st.total} 외움 · ${st.pct}%</span>
+        <span class="set-prog-right">${flashRounds ? `<span class="done-round-chip" id="set-round-chip">${esc(doneRoundLabel(flashRounds))}</span>` : ""}<span class="quiet small">${st.known} / ${st.total} 외움 · ${st.pct}%</span></span>
       </div>
       <div class="bar-track" style="margin:10px 0 8px"><div class="bar-fill" style="width:${st.pct}%"></div></div>
       <div class="set-stat-line quiet small">미해결 오답 ${st.wrong}개 · 한 번이라도 틀린 단어 ${st.everWrong}개</div>
       <div class="mode-grid">
-        ${flashDoneDay ? flashDoneModeTile() : flashModeTile("암기학습", "카드 뒤집기")}
+        ${flashDoneDay ? flashDoneModeTile(flashRounds) : flashModeTile("암기학습", "카드 뒤집기", flashRounds, flashProgText)}
         ${ENABLE_QUIZ ? quizModeTile("리콜학습", "4지선다 퀴즈") : wrongReviewTile(s.id)}
-        ${spellModeTile("스펠학습", "철자 입력")}
-        ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true)}
+        ${spellModeTile("스펠학습", "철자 입력", spellRounds)}
+        ${ENABLE_SPEAKING ? speakingModeTile("스피킹학습", "듣고 따라 말하기") : meaningModeTile(true, meaningRounds)}
         ${ENABLE_SPEAKING ? meaningModeTile() : ""}
         <button class="mode-tile mode-wide mode-wrong" onclick="openSet('swrong_${esc(s.id)}')">
           ${icon("paw")}
@@ -6006,7 +6288,7 @@ function renderSetDetail() {
 function renderFlash() {
   const s = resolveSet(state.setId);
   if (state.idx >= state.deck.length) {
-    return renderStudyDone("암기학습 완료", state.deck.length + "장의 카드를 모두 확인했어요.", pickCheer("flash"));
+    return renderStudyDone(studyDoneTitle("flash", s, state.reviewDirect), state.deck.length + "장의 카드를 모두 확인했어요.", pickCheer("flash"));
   }
   const w = state.deck[state.idx];
   const sid = w._srcSetId || s.id;
@@ -6019,7 +6301,7 @@ function renderFlash() {
   if (!showBack) {
     face = rev
       ? `<span class="flash-side">뜻</span><div class="flash-back-meaning">${esc(w.back)}</div><div class="flash-hint quiet small">탭해서 단어 보기</div>`
-      : `<span class="flash-side">단어</span><div class="flash-word">${esc(w.front)}</div><div class="flash-hint quiet small">탭해서 뜻 보기</div>`;
+      : `<span class="flash-side">단어</span><div class="flash-word-row"><div class="flash-word">${esc(w.front)}</div><button type="button" class="word-say flash-word-say" id="flash-word-say" onclick="event.stopPropagation();speakById('${esc(w.id)}')" aria-label="발음 듣기" title="발음 듣기">${icon("volume")}</button></div>`;
   } else {
     const exLine = (w.example && String(w.example).trim())
       ? `<div class="flash-example"><div class="flash-ex-line"><span class="flash-ex-text">${esc(w.example)}</span><button type="button" class="word-say flash-ex-say" id="flash-ex-say" onclick="event.stopPropagation();speakExampleById('${esc(w.id)}')" aria-label="예문 듣기" title="예문 듣기">${icon("volume")}</button></div>${w.exampleKo ? `<div class="flash-example-ko">${esc(w.exampleKo)}</div>` : ""}</div>`
@@ -6037,7 +6319,7 @@ function renderFlash() {
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
-        <h1 class="page-title display">암기학습 · ${state.idx + 1}/${state.deck.length}</h1>
+        <h1 class="page-title display">${esc(studyTopbarTitle("flash", s))} · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -6076,7 +6358,7 @@ function renderQuiz() {
   if (state.idx >= state.deck.length) {
     const total = state.deck.length, score = state.quizScore;
     const cheer = score === total ? pickCheer("quizPerfect") : (score >= Math.ceil(total * 0.7) ? pickCheer("quizGood") : pickCheer("quizTry"));
-    return renderStudyDone("리콜학습 완료", total + "문제 중 " + score + "문제를 맞혔어요.", cheer);
+    return renderStudyDone(studyDoneTitle("quiz", s, state.reviewDirect), total + "문제 중 " + score + "문제를 맞혔어요.", cheer);
   }
   const w = state.deck[state.idx];
   const answered = state.quizAnswered;
@@ -6085,7 +6367,7 @@ function renderQuiz() {
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
-        <h1 class="page-title display">리콜학습 · ${state.idx + 1}/${state.deck.length}</h1>
+        <h1 class="page-title display">${esc(studyTopbarTitle("quiz", s))} · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -6143,15 +6425,16 @@ function normSpell(x) {
 function renderSpell() {
   const s = resolveSet(state.setId);
   if (state.idx >= state.deck.length) {
-    return renderStudyDone("스펠학습 완료", state.deck.length + "개의 철자를 연습했어요.", pickCheer("spell"));
+    return renderStudyDone(studyDoneTitle("spell", s, state.reviewDirect), state.deck.length + "개의 철자를 연습했어요.", pickCheer("spell"));
   }
   const w = state.deck[state.idx];
   const res = state.spellResult;
+  const spellNextBusy = spellExampleNextBusy(w);
   return `
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
-        <h1 class="page-title display">스펠학습 · ${state.idx + 1}/${state.deck.length}</h1>
+        <h1 class="page-title display">${esc(studyTopbarTitle("spell", s))} · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">${sfxMuteBtnHtml()}</div>
     </div>
@@ -6167,8 +6450,8 @@ function renderSpell() {
       <form onsubmit="submitSpell(event)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
         <!-- 모바일 자판의 자동완성·예측·첫글자 대문자·오타수정을 막는다: 이름을 매번 바꾸고 표준 속성을 빼지 않는다 -->
         <input id="spell-field" name="${esc(state.spellFieldName)}" type="text" inputmode="text" lang="en" enterkeyhint="done"
-          autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-          data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-autocomplete="none"
+          autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+          data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lpignore="true" data-lpignore1password="true" data-1p-ignore="true" data-form-type="other" aria-autocomplete="none"
           placeholder="철자를 입력하세요" value="${esc(state.spellInput)}" oninput="state.spellInput=this.value" ${res ? "disabled" : ""}>
         ${!res ? `
           <div class="row-actions">
@@ -6176,10 +6459,10 @@ function renderSpell() {
             <button type="submit" class="btn btn-key" style="flex:1">확인</button>
           </div>` : `
           <div class="feedback ${res.ok ? "ok" : "no"}" style="margin-top:12px">
-            ${res.ok ? "정확해요! 냥~" : `아쉬워요! 정답은 “${esc(res.expected)}” (오답노트에 기록했어요)`}
-            ${w.example ? `<span class="feedback-ex">${esc(w.example)}${w.exampleKo ? `<span class="feedback-ex-ko">${esc(w.exampleKo)}</span>` : ""}</span>` : ""}
+            ${res.ok ? `<div class="spell-verdict">정답</div>` : `<div class="spell-verdict-wrong">정답 ${esc(res.expected)}</div>`}
+            ${spellExampleHtml(w)}
           </div>
-          <button type="button" class="btn btn-key btn-block" style="margin-top:12px" onclick="nextSpell()">다음 단어 ${icon("arrow-right")}</button>`}
+          <button type="button" class="btn btn-green btn-block spell-next-btn" id="spell-next-btn" style="margin-top:12px"${spellNextBusy ? ` disabled aria-disabled="true"` : ` onclick="spellNextAfterExample()"`}>${icon("sound")} ${spellNextBusy ? "예문 듣는 중…" : "예문 듣고 다음 카드로"}</button>`}
       </form>
     </div>
     ${homeBackHtml()}`;
@@ -6445,7 +6728,7 @@ function renderSpeaking() {
     const total = state.deck.length;
     const ratio = total ? state.speakPassed / total : 0;
     const cheer = ratio >= 0.8 ? pickCheer("speaking") : "괜찮아요! 다시 말해 보면 점점 좋아진다냥!";
-    return renderStudyDone("스피킹학습 완료", total + "단어 중 " + state.speakPassed + "개를 통과했어요.", cheer);
+    return renderStudyDone(studyDoneTitle("speaking", s, state.reviewDirect), total + "단어 중 " + state.speakPassed + "개를 통과했어요.", cheer);
   }
   const w = state.deck[state.idx];
   const res = state.speakResult;
@@ -6486,7 +6769,7 @@ function renderSpeaking() {
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
-        <h1 class="page-title display">스피킹학습 · ${state.idx + 1}/${state.deck.length}</h1>
+        <h1 class="page-title display">${esc(studyTopbarTitle("speaking", s))} · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -6774,11 +7057,31 @@ function meaningTypeFormHtml(id, stateKey, fieldName, submitFn, placeholder) {
   const ph = placeholder || "한글 뜻을 직접 써 보세요";
   return `<form class="meaning-type-form" onsubmit="${submitFn}(event)" onclick="event.stopPropagation()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <input id="${id}" name="${esc(fieldName)}" type="text" lang="ko" inputmode="text" enterkeyhint="done"
-      autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" aria-autocomplete="none"
+      autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+      data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other" aria-autocomplete="none"
       aria-label="한글 뜻 직접 입력" placeholder="${esc(ph)}" value="${esc(state[stateKey])}" oninput="state.${stateKey}=this.value" onclick="event.stopPropagation()">
     <button type="submit" class="btn btn-key" onclick="event.stopPropagation()">확인</button>
   </form>`;
+}
+/* 2026-12-23: 한글 뜻 암기 하단 2버튼 — 암기학습의 '좀 더 외운다냥'/'다 외웠다냥'과 같은 진도·오답 처리 */
+function answerMeaning(prog) {
+  const s = resolveSet(state.setId);
+  const w = state.deck[state.idx];
+  if (!s || !w) return;
+  const sid = w._srcSetId || s.id;
+  const alreadyPass = Boolean(state.meaningResult && state.meaningResult.pass);
+  if (prog === "learning") {
+    setWordProg(sid, w.id, "learning");
+    addWrong(sid, w.id);
+    state.runWrong = (state.runWrong || 0) + 1;
+    noteRunWrong(w);
+  } else {
+    setWordProg(sid, w.id, "known");
+    if (s.isWrongMode) clearWrong(sid, w.id);
+    if (!state.meaningPassCounted) { state.meaningPassed++; state.meaningPassCounted = true; state.runCorrect = (state.runCorrect || 0) + 1; }
+    if (!alreadyPass) playDingdong();
+  }
+  nextMeaning();
 }
 function nextMeaning() {
   stopSpeak();
@@ -6801,7 +7104,7 @@ function renderMeaning() {
     const total = state.deck.length;
     const ratio = total ? state.meaningPassed / total : 0;
     const cheer = ratio >= 0.8 ? pickCheer("meaning") : "괜찮아요! 다시 말해 보면 점점 좋아진다냥!";
-    return renderStudyDone("뜻 말하기 완료", total + "단어 중 " + state.meaningPassed + "개를 맞혔어요.", cheer);
+    return renderStudyDone(studyDoneTitle("meaning", s, state.reviewDirect), total + "단어 중 " + state.meaningPassed + "개를 맞혔어요.", cheer);
   }
   const w = state.deck[state.idx];
   const res = state.meaningResult;
@@ -6840,21 +7143,25 @@ function renderMeaning() {
         <button type="button" class="btn btn-soft btn-block" style="margin-top:8px" onclick="nextMeaning()">오답으로 넘어가기 ${icon("arrow-right")}</button>`;
     }
   }
+  /* 2026-12-23 간결화: 단어 옆 작은 스피커 · '한글 뜻 보기' 가림 토글 · 긴 안내 문구 삭제 ·
+     버튼/입력칸 228px 아담한 폭 가운데 정렬 · 하단에 암기학습처럼 2버튼(좀 더 외운다냥/다 외웠다냥) */
   const showType = !listening && !(res && res.pass);
   const typeHtml = showType
     ? `<div class="meaning-type">
-        <div class="meaning-type-label">${supported && !res ? "또는 한글 뜻을 직접 입력해 보세요" : "한글 뜻을 직접 입력해 보세요"}</div>
-        ${meaningTypeFormHtml("meaning-field", "meaningInput", state.meaningFieldName, "submitMeaningText")}
+        ${meaningTypeFormHtml("meaning-field", "meaningInput", state.meaningFieldName, "submitMeaningText", "한글 뜻 입력")}
       </div>`
     : "";
   const hintHtml = state.meaningHint
-    ? `<div class="meaning-hint-box"><div class="meaning-hint-label">뜻 힌트</div><div class="meaning-hint-text">${esc(w.back)}</div></div>`
-    : `<button type="button" class="btn btn-soft btn-sm" onclick="state.meaningHint=true;render()">${icon("book")} 뜻 힌트 보기</button>`;
+    ? `<div class="meaning-hint-box" id="meaning-hint-box"><div class="meaning-hint-text">${esc(w.back)}</div></div>`
+    : "";
+  const hintToggleHtml = (!res && !listening)
+    ? `<button type="button" class="btn btn-soft btn-block meaning-hint-toggle" id="meaning-hint-toggle" aria-pressed="${state.meaningHint ? "true" : "false"}" onclick="state.meaningHint=!state.meaningHint;render()">${icon("eye")} ${state.meaningHint ? "한글 뜻 가리기" : "한글 뜻 보기"}</button>${hintHtml}`
+    : "";
   return `
     <div class="topbar">
       <div class="topbar-left">
         <button class="icon-btn" onclick="openSet('${esc(studyBackSetId(s))}')" aria-label="학습 종료">${icon("x")}</button>
-        <h1 class="page-title display">뜻 말하기 · ${state.idx + 1}/${state.deck.length}</h1>
+        <h1 class="page-title display">${esc(studyTopbarTitle("meaning", s))} · ${state.idx + 1}/${state.deck.length}</h1>
       </div>
       <div class="topbar-actions">
         ${sfxMuteBtnHtml()}
@@ -6868,17 +7175,19 @@ function renderMeaning() {
 
     <div class="card speak-card meaning-card">
       <div class="quiet small" style="margin-bottom:6px">영어 단어를 보고 한글 뜻을 말하거나 직접 써 보세요</div>
-      <div class="speak-word"><span lang="en">${esc(w.front)}</span></div>
-      ${!res && !listening ? hintHtml : ""}
+      <div class="speak-word"><span lang="en">${esc(w.front)}</span><button type="button" class="word-say meaning-word-say" id="meaning-word-say" onclick="speakById('${esc(w.id)}')" aria-label="발음 듣기" title="발음 듣기">${icon("volume")}</button></div>
       <div class="meaning-actions">
-        <button type="button" class="btn btn-soft btn-block speak-listen" onclick="speakById('${esc(w.id)}')">${icon("sound")} 발음 듣기</button>
+        ${hintToggleHtml}
         ${supported ? (listening
           ? `<button type="button" class="speak-mic recording" onclick="stopMeaningRecord(false)">${icon("mic")} 듣는 중… 다 말했으면 여기를 눌러요</button>`
           : (res ? "" : `<button type="button" class="speak-mic" onclick="startMeaningRecord()">${icon("mic")} 한글 뜻 말하기</button>`)) : `<button type="button" class="speak-mic" disabled aria-disabled="true">${icon("mic")} 음성인식 사용 불가</button>`}
-        ${supported && !listening && !res ? `<div class="speak-hint">처음 한 번은 마이크 사용을 허용해 주세요. 버튼을 누르고 한글 뜻을 말하면 맞았는지 알려 드려요.</div>` : ""}
         ${typeHtml}
       </div>
       ${resultHtml}
+    </div>
+    <div class="study-actions meaning-study-actions" id="meaning-study-actions">
+      <button type="button" class="btn btn-red" onclick="answerMeaning('learning')">${icon("rotate-ccw")} 좀 더 외운다냥</button>
+      <button type="button" class="btn btn-green" onclick="answerMeaning('known')">${icon("check")} 다 외웠다냥</button>
     </div>
     ${homeBackHtml()}`;
 }
@@ -7022,27 +7331,21 @@ function flashVoiceHtml(w) {
   const listening = state.flashMeaningListening;
   const isText = Boolean(res && res.via === "text");
   const showType = !listening && !(res && res.pass);
-  const listenBtn = `<button type="button" class="btn btn-accent flash-play flash-listen-btn" onclick="speakById('${esc(w.id)}')">${icon("play")} 발음 듣기</button>`;
   let tools = "", fb = "", type = "";
-  /* 2026-12-22: '발음 듣기'(왼쪽·테라코타색)와 '한글 뜻 말하기'(오른쪽·초록색)를 같은 한 줄에 나란히 */
+  /* 2026-12-23: 큰 '발음 듣기' 버튼 삭제 — 단어 옆 작은 스피커 버튼(.flash-word-say)으로 듣는다 */
   if (!supported) {
     tools = `<div class="flash-tools-row">
-      ${listenBtn}
       <button type="button" class="speak-mic flash-voice-btn flash-mic-btn" disabled aria-disabled="true">${icon("mic")} 음성인식 사용 불가</button>
     </div>
     <div class="flash-voice-note">${icon("mic")}${MEANING_UNSUPPORTED}<small>카드를 탭하면 뜻을 볼 수 있어요. 한글 뜻은 직접 입력해도 돼요. 음성인식은 Chrome 또는 Safari의 HTTPS 환경에서 동작해요.</small></div>`;
   } else if (listening) {
     tools = `<div class="flash-tools-row">
-      ${listenBtn}
       <button type="button" class="speak-mic flash-voice-btn flash-mic-btn recording" onclick="stopFlashMeaningRecord(false)">${icon("mic")} 듣는 중… 멈추기</button>
     </div>`;
   } else if (!res) {
     tools = `<div class="flash-tools-row">
-      ${listenBtn}
       <button type="button" class="speak-mic flash-voice-btn flash-mic-btn" onclick="startFlashMeaningRecord()">${icon("mic")} 한글 뜻 말하기</button>
     </div>`;
-  } else if (!state.flipped) {
-    tools = `<div class="flash-tools-row">${listenBtn}</div>`;
   }
   if (showType) {
     /* 입력칸 위 '또는 한글 뜻을 직접 입력해 보세요' 안내 문구는 뺐다 (2026-12-22) */
@@ -7062,14 +7365,13 @@ function flashVoiceHtml(w) {
       /* 정답 피드백 + '예문 듣고 다음 카드로' (카드 앞면으로 되돌렸을 때 여기에 보인다) */
       fb = flashPassFeedbackHtml(res) + flashNextBtnHtml(w);
     } else if (!state.flipped) {
+      /* 2026-12-23 초간결: '아쉬워요' 한 마디만 (설명·들은 말·모르겠어요 버튼 삭제) */
       fb = `<div class="feedback no speak-result">
-          <div class="speak-score-row"><span class="speak-score">아쉬워요</span><span>${isText ? "다른 뜻으로 다시 써 보거나 카드를 뒤집어 확인해요." : "다른 뜻으로 다시 말하거나 카드를 뒤집어 확인해요."}</span></div>
-          <div class="speak-heard">${isText ? "입력한 말" : "들은 말"}: “${esc(res.heard)}”</div>
+          <div class="speak-score-row"><span class="speak-score">아쉬워요</span></div>
         </div>
         <div class="flash-voice-btns">
           ${supported ? `<button type="button" class="btn btn-key" onclick="startFlashMeaningRecord()">${icon("mic")} 다시 말하기</button>` : ""}
           <button type="button" class="btn btn-soft" onclick="flipCard()">${icon("book")} 카드 뒤집어 뜻 보기</button>
-          <button type="button" class="btn btn-red" onclick="answerFlash('learning')">${icon("rotate-ccw")} 모르겠어요</button>
         </div>`;
     }
   }
@@ -7092,14 +7394,10 @@ function rewardCardHtml() {
       <div class="reward-all">아이템을 모두 모았어요! 냥!</div>
       <div class="reward-slot">모은 아이템 ${owned} / ${total}</div>
       ${bgHtml}
-      <div class="row-actions">
-        <button class="btn btn-key" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장 열기</button>
-      </div>
     </div>`;
   }
   const it = dressItemById(state.rewardItem);
   if (!it) return "";
-  const equippedNow = getEquipped()[it.slot] === it.id;
   return `<div class="reward-card" id="reward-card">
     <div class="reward-kicker">고양이 아이템 획득!</div>
     <div class="reward-row">
@@ -7110,10 +7408,6 @@ function rewardCardHtml() {
       </div>
     </div>
     ${bgHtml}
-    <div class="row-actions">
-      <button class="btn ${equippedNow ? "btn-green" : "btn-key"}" id="reward-equip-btn" aria-pressed="${equippedNow}" onclick="equipReward('${esc(it.id)}')">${icon("check")} ${equippedNow ? "착용 중" : "바로 꾸미기"}</button>
-      <button class="btn" onclick="openDressUpSheet()">${icon("star")} 꾸미기 옷장</button>
-    </div>
   </div>`;
 }
 function renderStudyDone(title, sub, cheer, opts) {
@@ -7124,8 +7418,6 @@ function renderStudyDone(title, sub, cheer, opts) {
   if (doneMode && state.setId) clearResumeSession(state.setId, doneMode);
   const s = resolveSet(state.setId);
   const sid = s ? studyBackSetId(s) : "day_01";
-  const canAgain = !(s && s.isWrongMode && !s.words.length);
-  const againView = fromDoneTile ? "flash" : state.view;
   /* 2026-12-22: 일반 DAY 암기학습 완료 화면(방금 끝낸 flash · 완료 타일에서 연 flashdone)은 버튼을 더 단순하게
      '홈으로 가기' + '리셋 · 처음부터 다시' 두 개만 한 줄에 둔다. 누적 테스트·오답복습·별표·내 단어장·다른 모드는 기존 그대로. */
   const flashDayScreen = Boolean(s && s.dayNum) && (state.view === "flash" || state.view === "flashdone");
@@ -7134,6 +7426,15 @@ function renderStudyDone(title, sub, cheer, opts) {
   const flashTimeHtml = flashTimeSec > 0
     ? `<div class="done-time-badge" id="done-time-badge" aria-label="총 걸린 시간 ${esc(formatDuration(flashTimeSec))}">⏱ 총 ${esc(formatDuration(flashTimeSec))}</div>`
     : "";
+  /* 2026-12-23: 완료 회차 배지 — 방금 끝낸 학습의 누적 완료 횟수(완료 1회·2회 …) */
+  const roundView = state.view === "flashdone" ? "flash" : state.view;
+  let doneRoundN = RESUME_MODES[roundView] ? getDoneRounds(state.setId, roundView) : 0;
+  /* 예전(이 업데이트 전)에 이미 100% 완료해 둔 DAY의 완료 타일도 최소 '완료 1회'로 자연스럽게 보여 준다 */
+  if (state.view === "flashdone" && doneRoundN < 1) doneRoundN = 1;
+  const roundBadgeHtml = doneRoundN > 0
+    ? `<div class="done-round-badge" id="done-round-badge" aria-label="완료 ${doneRoundN}회">${icon("check")} ${esc(doneRoundLabel(doneRoundN))}</div>`
+    : "";
+  const doneBadgeRowHtml = (flashTimeHtml || roundBadgeHtml) ? `<div class="done-badge-row" id="done-badge-row">${flashTimeHtml}${roundBadgeHtml}</div>` : "";
   const testRec = isTestSetId(state.setId) && state.lastTestRecordId ? getTestRecordById(state.lastTestRecordId) : null;
   const doneTitle = s && s.dayNum
     ? '<span class="pt-long">능률보카 </span>DAY ' + pad2(s.dayNum)
@@ -7149,7 +7450,7 @@ function renderStudyDone(title, sub, cheer, opts) {
     <div class="done-card">
       <div class="done-title">${esc(title)}</div>
       <div class="quiet" style="font-size:14px;margin:4px 0 12px">${esc(sub)}</div>
-      ${flashTimeHtml}
+      ${doneBadgeRowHtml}
       <div class="done-stamp-row">
         <button type="button" class="done-stamp" id="done-stamp" onclick="playMeow(0.8)" aria-label="${esc(catName(currentCat))} 얼굴 도장 누르면 야옹 소리">
           <span class="done-stamp-burst" aria-hidden="true"></span>
@@ -7169,7 +7470,6 @@ function renderStudyDone(title, sub, cheer, opts) {
           ? `<button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>
              <button type="button" class="btn btn-soft done-reset-btn" id="done-reset-btn" onclick="askFlashReset()" aria-label="이 DAY의 암기학습 진행을 리셋하고 처음부터 다시">${icon("rotate-ccw")} 리셋 · 처음부터 다시</button>`
           : `<button class="btn" onclick="openSet('${esc(sid)}')">돌아가기</button>
-             ${canAgain ? `<button class="btn btn-key" onclick="startStudy('${againView}')">한 번 더 하기</button>` : ""}
              <button class="btn" id="done-home-btn" onclick="goHome()">홈으로 가기</button>`}
       </div>
     </div>`;
@@ -7443,11 +7743,44 @@ function submitSpell(e) {
   render();
   if (ok) speakWord(w);
 }
+/* 2026-12-23: 스펠 정답·오답 피드백 박스 안의 예문(+해석) 한 줄, 옆에 예문 듣기 스피커 버튼 */
+function spellExampleHtml(w) {
+  if (!w || !w.example || !String(w.example).trim()) return "";
+  return `<div class="feedback-ex-line"><span class="feedback-ex">${esc(w.example)}${w.exampleKo ? `<span class="feedback-ex-ko">${esc(w.exampleKo)}</span>` : ""}</span><button type="button" class="word-say feedback-ex-say" id="spell-ex-say" onclick="speakExampleById('${esc(w.id)}')" aria-label="예문 듣기" title="예문 듣기">${icon("volume")}</button></div>`;
+}
+/* '예문 듣고 다음 카드로'(스펠 정답·오답 피드백): 예문 TTS가 끝나면 다음 단어로 넘어간다.
+   speechSynthesis가 없거나 예문이 없으면 바로 넘어가고, 끝 신호가 없으면 예문 길이로 어림한 시간 뒤에 넘어간다. */
+let spellNextWait = null;
+function spellExampleNextBusy(w) {
+  return Boolean(spellNextWait && spellNextWait.w === w && spellNextWait.idx === state.idx && spellNextWait.setId === state.setId);
+}
+function spellNextAfterExample() {
+  const w = state.deck[state.idx];
+  if (!w || state.view !== "spell" || spellExampleNextBusy(w)) return;
+  const setId = state.setId, idx = state.idx;
+  const ex = w.example ? String(w.example).trim() : "";
+  if (!ex || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") { nextSpell(); return; }
+  const pending = { w: w, idx: idx, setId: setId, timer: null };
+  spellNextWait = pending;
+  let finished = false;
+  const finish = function () {
+    if (finished) return;
+    finished = true;
+    if (pending.timer) { try { clearTimeout(pending.timer); } catch (e) {} pending.timer = null; }
+    if (spellNextWait === pending) spellNextWait = null;
+    if (state.view !== "spell" || state.setId !== setId || state.idx !== idx || state.deck[state.idx] !== w) return;
+    nextSpell();
+  };
+  if (!speakExample(w, finish)) { finish(); return; }
+  pending.timer = setTimeout(finish, Math.min(5500, Math.max(1400, ex.length * 75)));
+  render();
+}
 function nextSpell() {
   state.idx++;
   state.spellInput = "";
   state.spellResult = null;
   state.spellHint = false;
+  spellNextWait = null;
   saveResumeProgress();
   render();
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -7874,6 +8207,9 @@ function studyDoneToken() {
 function render() {
   const el = document.getElementById("app");
   /* 완료 화면에 처음 들어갈 때: 완료 차임 → 야옹 + 꾸미기 아이템 1개 수여 (같은 완료 화면을 다시 그릴 때는 또 주지 않는다) */
+  const routeKey = routeKeyNow();
+  const routeChanged = routeKey !== lastRouteKey;
+  lastRouteKey = routeKey;
   const tok = studyDoneToken();
   if (tok && tok !== doneTokenLast) {
     doneTokenLast = tok;
@@ -7883,6 +8219,8 @@ function render() {
     if (state.view === "flash" && !isTestSetId(state.setId)) {
       setFlashTime(state.setId, Math.max(1, Math.round(testElapsedMsNow() / 1000)));
     }
+    /* 완료 회차 +1 (암기학습·오답 암기·스펠·뜻 말하기 등 모든 학습 모드) — 같은 완료 화면을 다시 그릴 때는 이미 위에서 걸러진다 */
+    bumpDoneRound(state.setId, state.view);
     playDoneCelebration();
     const bgBefore = getUnlockedBgs();
     const got = awardDressUpItem();
@@ -7909,6 +8247,8 @@ function render() {
   else if (state.view === "catroom") html = renderCatRoom();
   else if (state.view === "history") html = renderTestHistory();
   el.innerHTML = html;
+  /* 화면(route)이 바뀐 렌더일 때만 맨 위로 — 같은 화면의 잔변화(별표 토글 등)에서는 스크롤을 건드리지 않는다 */
+  if (routeChanged) forceScrollTop();
   if (state.view === "spell" && !state.spellResult) {
     const f = document.getElementById("spell-field");
     if (f) { try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} } }
@@ -7919,6 +8259,7 @@ function render() {
 
 loadThemePrefs();
 watchColorScheme();
+try { if (typeof history !== "undefined" && history) history.scrollRestoration = "manual"; } catch (e) {}
 initTestLinkFromLocation();
 render();
 </script>
