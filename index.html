@@ -570,6 +570,9 @@ html[data-appearance="dark"] .paw-stamp { color: #FF8574; }
 .state-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--faint); margin: 0 4px; }
 .dot-known { background: var(--green); }
 .dot-learning { background: var(--amber); }
+/* 2026-12-24 (8차): 오답노트 단어 맨 앞 ☆ 별표 버튼 — 44×44 터치, 누르면 ★(별표 저장) */
+.wrong-star-btn { margin: 0 -4px 0 -10px; }
+.wrong-star-btn .glyph { width: 21px; height: 21px; }
 
 .study-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .study-actions .btn { min-height: 50px; }
@@ -5443,7 +5446,33 @@ function goHome() {
 }
 /* 홈 '☆단어장' 탭으로 돌아가기: ☆단어장 탭은 homeTab === "custom" */
 function goStarTab() { state.homeTab = "custom"; goHome(); }
-function setHomeTab(t) { state.homeTab = t; render(); }
+/* 2026-12-24 (8차): 홈 탭을 짧은 탭(누적 오답·☆미암기단어)으로 바꿀 때 문서 높이가 줄어 scrollY가 맨 위로
+   끌려 올라가는 문제(scroll clamping)를 막는다. 지금 스크롤 위치가 유지될 만큼만 .folder-sheet의
+   min-height를 최소한으로 잡고, 일별 학습으로 돌아오거나 다른 화면으로 이동하면 0으로 되돌린다. */
+let homeSheetMinH = 0;
+function keepHomeScroll(y) {
+  try {
+    const sheet = document.querySelector(".folder-sheet");
+    if (!sheet) return;
+    const want = y + window.innerHeight;
+    /* 문서가 짧아 화면 높이로 늘어나 있는 경우까지 맞추려고, 부족한 만큼만 계산해 두세 번 보정한다. */
+    for (let i = 0; i < 3; i++) {
+      const need = want - document.documentElement.scrollHeight;
+      if (need <= 0) break;
+      homeSheetMinH = Math.ceil(sheet.getBoundingClientRect().height + need);
+      sheet.style.minHeight = homeSheetMinH + "px";
+    }
+    if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+  } catch (e) {}
+}
+function setHomeTab(t) {
+  if (state.homeTab === t) return;
+  const y = (typeof window !== "undefined" && typeof window.scrollY === "number") ? window.scrollY : 0;
+  state.homeTab = t;
+  homeSheetMinH = 0;   /* 일별 학습(긴 내용)으로 돌아올 때는 자연 높이로 복원 */
+  render();
+  if (y > 0 && state.view === "home" && t !== "voca") keepHomeScroll(y);
+}
 /* '중요' 필터 칩 삭제(2026-12-22): 예전의 starred 필터는 전체(all)로 안전하게 되돌린다 */
 function setFilter(f) { state.filter = (f === "starred" || f === "wrong") ? "unmastered" : f; render(); }
 function onToggleStar(sid, wid) { toggleWordStar(sid, wid); render(); }
@@ -5468,7 +5497,7 @@ function onToggleFlashStar(sid, wid) {
     flashStarToastTimer = 0;
     if (seq !== flashStarToastSeq) return;
     state.starToast = null;
-    if (state.view === "flash") render();
+    if (state.view === "flash" || state.view === "wrong") render();
   }, 1500);
   render();
 }
@@ -5862,7 +5891,7 @@ function renderHome() {
         <button type="button" class="ftab ftab-bw${state.homeTab === "bwrong" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "bwrong"}" data-home-tab="bwrong" onclick="setHomeTab('bwrong')"><span class="ftab-dot" aria-hidden="true"></span>누적 오답${bwTotal ? " (" + bwTotal + ")" : ""}</button>
         <button type="button" class="ftab ftab-cu${state.homeTab === "custom" ? " active" : ""}" role="tab" aria-selected="${state.homeTab === "custom"}" data-home-tab="custom" onclick="setHomeTab('custom')"><span class="ftab-dot" aria-hidden="true"></span>☆미암기단어${starCount ? " (" + starCount + ")" : ""}</button>
       </div>
-      <div class="folder-sheet" role="tabpanel">
+      <div class="folder-sheet" role="tabpanel"${homeSheetMinH > 0 ? ` style="min-height:${homeSheetMinH}px"` : ""}>
 
     ${state.homeTab === "voca" ? `
       <button class="pick-btn" onclick="openPicker()">
@@ -6171,22 +6200,22 @@ function renderWrongView() {
   return top + resumePromptHtml(state.setId) + summary + homeBackHtml() + `
     <div class="card list-card">
       ${items.map(function (it) {
+        /* 2026-12-24 (8차): 오답노트 단어 줄 — DAY xx 라벨 삭제 · 단어 맨 앞 ☆ 별표 버튼(누르면 ★·미암기단어 저장) */
+        const starred = getWordStar(it.setId, it.word.id);
         return `
           <div class="word-row">
+            <button type="button" class="icon-btn plain wrong-star-btn${starred ? " star-on" : ""}" data-wrong-star="1" onclick="onToggleFlashStar('${esc(it.setId)}','${esc(it.word.id)}')" aria-label="${starred ? "미암기단어에서 빼기" : "미암기단어에 담기"}" aria-pressed="${starred ? "true" : "false"}">${icon("star")}</button>
             <div class="word-main" onclick="speakById('${esc(it.word.id)}')">
               <span class="word-front">
                 ${wordHeadHtml(it.word)}
-                <span class="word-tags">
-                  ${wrongBadgesHtml(it.setId, it.word.id)}
-                  <span class="quiet small">${esc(it.setLabel)}</span>
-                </span>
+                <span class="word-tags">${wrongBadgesHtml(it.setId, it.word.id)}</span>
               </span>
               <span class="word-back">${esc(it.word.back)}</span>
             </div>
             <button class="btn btn-solve btn-sm" onclick="markWrongSolved('${esc(it.setId)}','${esc(it.word.id)}')">암기</button>
           </div>`;
       }).join("")}
-    </div>`;
+    </div>${flashStarToastHtml()}`;
 }
 
 /* ---------- 그리기: 오답 학습 (DAY 한 세트 또는 4일 구간의 틀린 단어만) ---------- */
@@ -7047,15 +7076,74 @@ function meaningCandidates(back) {
   if (!out.length) { const f = meaningFinalize(back); if (f) out.push(f); }
   return out;
 }
+/* 2026-12-24 (8차): 한글 뜻 채점 유연화 — 같은 어근에서 나온 대표 어미 변형을 안전하게 인정한다.
+   예) 인쇄하다↔인쇄 · 조심하다↔조심 · 강력한↔강력하다/강력함 · 지루해하는↔지루한 · 정확하게↔정확한
+   - 어미를 뗀 어근이 2글자 이상이고 두 말의 어근이 같을 때만 인정한다.
+   - 어근이 다른 엉뚱한 단어, 1글자 어근(정·강·옆 …)은 여전히 오답.
+   - 형용사·명사 어근만 남긴 말(활동적인→활동, 행복한→행복, 사랑스러운→사랑)도 여전히 오답.
+   어미 묶음(group): "stem"(~하다·~되다·~시키다·~한·~하는·~있는 …) · "jeok"(~적·~적인·~적으로) ·
+                     "seureop"(~스럽다·~스러운) · "adv"(~히·~게·~하게·~으로·~로) · "p"(명사 뒤 조사 ~에·~에서·~의 …)
+   bare=1은 동사 기본형(~하다·~되다·~시키다·~다)이라 명사 어근(인쇄·조심)까지 인정한다는 뜻. */
+const MEANING_FORM_ENDINGS = [
+  ["하게하다", "stem", 1], ["하게하는", "stem", 0], ["하게한", "stem", 0], ["하게할", "stem", 0], ["하게함", "stem", 0],
+  ["해하는", "stem", 0], ["해하다", "stem", 1], ["해한", "stem", 0], ["해할", "stem", 0], ["해함", "stem", 0], ["해하기", "stem", 0], ["해하고", "stem", 0], ["해하면", "stem", 0], ["해했", "stem", 1],
+  ["스러운", "seureop", 0], ["스럽다", "seureop", 0], ["스러워", "seureop", 0], ["스러움", "seureop", 0], ["스럽게", "seureop", 0],
+  ["적이다", "jeok", 0], ["적인", "jeok", 0], ["적으로", "jeok", 0], ["적이", "jeok", 0], ["적", "jeok", 0],
+  ["시키다", "stem", 1], ["시키는", "stem", 0], ["시킨", "stem", 0], ["시킬", "stem", 0], ["시켜", "stem", 1], ["시킴", "stem", 0], ["시켰", "stem", 1], ["시키고", "stem", 0], ["시키면", "stem", 0],
+  ["있다", "stem", 1], ["있는", "stem", 0], ["있게", "stem", 0], ["있어", "stem", 1], ["있음", "stem", 0], ["있고", "stem", 0], ["있으면", "stem", 0], ["있었", "stem", 1],
+  ["없다", "stem", 1], ["없는", "stem", 0], ["없게", "stem", 0], ["없어", "stem", 1], ["없음", "stem", 0], ["없고", "stem", 0], ["없으면", "stem", 0],
+  ["않다", "stem", 1], ["않는", "stem", 0], ["않은", "stem", 0], ["않게", "stem", 0], ["않아", "stem", 1], ["않고", "stem", 0], ["않으면", "stem", 0],
+  ["되다", "stem", 1], ["되는", "stem", 0], ["된다", "stem", 1], ["된", "stem", 0], ["될", "stem", 0], ["됨", "stem", 0], ["돼요", "stem", 1], ["돼", "stem", 1], ["됩니다", "stem", 1], ["되었", "stem", 1], ["되고", "stem", 0], ["되면", "stem", 0], ["되어", "stem", 1], ["돼서", "stem", 0],
+  ["이다", "stem", 1], ["이에요", "stem", 0], ["예요", "stem", 0], ["이며", "stem", 0], ["이고", "stem", 0], ["이란", "stem", 0], ["이라고", "stem", 0], ["인", "stem", 0], ["일", "stem", 0], ["임", "stem", 0],
+  ["하다", "stem", 1], ["하는", "stem", 0], ["한다", "stem", 1], ["한", "stem", 0], ["할", "stem", 0], ["함", "stem", 0], ["하기", "stem", 0], ["해요", "stem", 1], ["합니다", "stem", 1], ["하겠다", "stem", 1], ["하네", "stem", 1], ["하고", "stem", 0], ["하면", "stem", 0], ["해서", "stem", 0], ["해", "stem", 1], ["했", "stem", 1],
+  ["하게", "adv", 0], ["히", "adv", 0], ["게", "adv", 0], ["이", "adv", 0], ["여", "adv", 0], ["아", "adv", 0], ["어", "adv", 0], ["어요", "adv", 0], ["아요", "adv", 0], ["여요", "adv", 0],
+  ["으로", "adv", 0], ["로", "adv", 0],
+  ["에는", "p", 0], ["에서는", "p", 0], ["에게는", "p", 0], ["에게서", "p", 0], ["에서", "p", 0], ["에게", "p", 0], ["부터", "p", 0], ["까지", "p", 0], ["처럼", "p", 0], ["같이", "p", 0], ["마다", "p", 0], ["보다", "p", 0], ["의", "p", 0], ["에", "p", 0],
+  ["다", "stem", 1]
+];
+const MEANING_FORM_ENDINGS_SORTED = MEANING_FORM_ENDINGS.slice().sort(function (a, b) { return b[0].length - a[0].length; });
+function meaningFormInfo(norm) {
+  if (!/[가-힣]/.test(norm)) return null;
+  for (const p of MEANING_FORM_ENDINGS_SORTED) {
+    const suf = p[0];
+    if (norm.length >= suf.length + 2 && norm.slice(-suf.length) === suf) return { root: norm.slice(0, norm.length - suf.length), group: p[1], bare: p[2] === 1 };
+  }
+  return { root: norm, group: "", bare: false };
+}
+function meaningFormMatch(c, h) {
+  const ci = meaningFormInfo(c), hi = meaningFormInfo(h);
+  if (!ci || !hi) return false;
+  if (!ci.group && !hi.group) return false;
+  if (ci.root.length < 2 || hi.root.length < 2) return false;
+  /* 들린 말이 후보의 어근 그대로 (동사 기본형·명사+조사): 인쇄하다↔인쇄, 사이에↔사이.
+     들린 말 끝에 우연히 어미처럼 보이는 음절(좋아의 ~아, 수여의 ~여 …)이 있어도 먼저 어근 자체를 본다. */
+  if (ci.bare && h === ci.root) return true;
+  if (hi.bare && c === hi.root) return true;
+  if (ci.group === "p" && h === ci.root) return true;
+  if (hi.group === "p" && c === hi.root) return true;
+  if (ci.root !== hi.root) return false;
+  if (ci.group && hi.group) {
+    if (ci.group === hi.group) return true;   /* 강력한↔강력하다/강력함, 지루해하는↔지루한, 활동적인↔활동적, 사랑스러운↔사랑스럽다 */
+    if ((ci.group === "adv" && hi.group === "stem") || (ci.group === "stem" && hi.group === "adv")) return true;  /* 정확하게↔정확하다/정확한, 조용히↔조용하다 */
+    return false;   /* 사랑하다↔사랑스러운 처럼 다른 파생 어미끼리는 인정하지 않는다 */
+  }
+  if (!hi.group && ci.bare) return true;
+  if (!ci.group && hi.bare) return true;
+  if (!hi.group && ci.group === "p") return true;
+  if (!ci.group && hi.group === "p") return true;
+  return false;
+}
 /* 들린 말 하나와 후보 뜻 하나를 비교한다.
    - 공백·문장부호·대소문자를 뺀 뜻 전체가 그대로 같으면 정답(정확 일치)
    - 뜻 전체 뒤에 조사·서술격 어미만 붙어 들린 경우도 인정 (“목적” + “이에요”)
-   - 품사가 다른 앞부분만 말한 것(“활동적인”에 “활동”, “사랑하다”에 “사랑”), 부분 문자열, 비슷한 철자는 정답으로 치지 않는다. */
+   - 같은 어근의 대표 어미 변형도 인정(“인쇄하다”→“인쇄”, “강력한”→“강력하다”, “지루해하는”→“지루한”)
+   - 품사가 다른 앞부분만 말한 것(“활동적인”에 “활동”, “행복한”에 “행복”), 부분 문자열, 비슷한 철자는 정답으로 치지 않는다. */
 function meaningMatchOne(cand, heard) {
   const c = meaningNorm(cand), h = meaningNorm(heard);
   if (!c || !h) return null;
   if (c === h) return { exact: true, score: 1, kind: "exact" };
   if (h.length > c.length && h.indexOf(c) === 0 && MEANING_TAIL_OK[h.slice(c.length)]) return { exact: false, score: 0.95, kind: "tail" };
+  if (meaningFormMatch(c, h)) return { exact: false, score: 0.9, kind: "form" };
   return null;
 }
 /* 음성인식 후보(maxAlternatives 5개) 중 어느 것이든 후보 뜻 하나와 맞으면 정답. 가장 잘 맞는 하나를 고른다.
@@ -7426,7 +7514,7 @@ function handleFlashMeaningResult(alts, via) {
     return;
   }
   const b = picked.best;
-  state.flashMeaningResult = { pass: true, error: false, via: how, heard: b.heard, matched: b.matched, exact: b.exact, score: Math.round(b.score * 100) };
+  state.flashMeaningResult = { pass: true, error: false, via: how, heard: b.heard, matched: b.matched, exact: b.exact, kind: b.kind, score: Math.round(b.score * 100) };
   setWordProg(sid, w.id, "known");
   if (s.isWrongMode) clearWrong(sid, w.id);
   state.flipped = true;
@@ -8378,6 +8466,7 @@ function render() {
     recordCompletedTest(tok);
   }
   let html = "";
+  if (routeChanged) homeSheetMinH = 0;   /* 다른 화면으로 이동하면 홈 탭 스크롤 유지용 최소 높이를 지운다 */
   if (state.view === "home") html = renderHome();
   else if (state.view === "wrong") html = renderWrongView();
   else if (state.view === "wrongset") html = renderWrongSetView();
