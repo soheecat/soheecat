@@ -10,13 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FBF4E6">
-<link rel="manifest" href="vocacat4-manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=vocacat4" sizes="any">
-<link rel="icon" type="image/svg+xml" href="vocacat4.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=vocacat4">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=vocacat4">
-<link rel="icon" type="image/png" sizes="192x192" href="vocacat4-192.png">
-<link rel="apple-touch-icon" href="vocacat4-touch.png">
+<link rel="manifest" href="vocacat5-manifest.webmanifest">
+<link rel="icon" href="favicon.ico?v=vocacat5" sizes="any">
+<link rel="icon" type="image/svg+xml" href="vocacat5.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=vocacat5">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=vocacat5">
+<link rel="icon" type="image/png" sizes="192x192" href="vocacat5-192.png">
+<link rel="apple-touch-icon" href="vocacat5-touch.png">
 <meta name="apple-mobile-web-app-title" content="소희보카">
 <meta name="application-name" content="소희보카">
 <style>
@@ -756,7 +756,10 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
    이음매 없이 이어진다. 열린 탭에 맞춰 시트의 바깥쪽 모서리와 테두리 색이 따라 바뀐다.
    탭 글씨 대비는 4테마 × 라이트/다크 모두 4.5:1 이상(6.53~11.0:1). */
 .folder-wrap { margin: 0 0 12px; }
-.folder-tabs { display: flex; align-items: flex-end; gap: 4px; position: relative; z-index: 2; margin-bottom: -1.5px; }
+/* 9차(2026-12-25): 비활성 탭은 시트 상단 테두리 선 위에 정확히 얹혀 선을 가리지 않고(margin-bottom 0),
+   활성 탭만 1px(= 시트 border-top 두께) 내려와 시트 테두리를 덮으며 입구를 연다(margin-bottom -1px · 배경 var(--card)).
+   → 어느 탭이 열려 있어도 시트 상단 외곽 테두리가 좌우 끝까지 끊기지 않고 이어진다. */
+.folder-tabs { display: flex; align-items: flex-end; gap: 4px; position: relative; z-index: 2; margin-bottom: 0; }
 .ftab {
   appearance: none; flex: 1 1 0; min-width: 0; min-height: 44px; padding: 9px 4px;
   border-radius: 14px 14px 0 0; border: 1.5px solid var(--line); border-bottom: none;
@@ -773,7 +776,7 @@ label { display: block; font-size: 13px; font-weight: 700; color: var(--quiet); 
 .ftab-voca .ftab-dot { background: var(--accent); }
 .ftab-bw .ftab-dot { background: var(--ftab-bw-dot); }
 .ftab-cu .ftab-dot { background: var(--ftab-cu-dot); }
-.ftab.active { z-index: 3; min-height: 50px; padding-top: 13px; padding-bottom: 12px; font-weight: 800; background: var(--card); }
+.ftab.active { z-index: 3; min-height: 50px; padding-top: 13px; padding-bottom: 12px; margin-bottom: -1px; font-weight: 800; background: var(--card); }
 .folder-sheet {
   position: relative; z-index: 1; background: var(--card); border: 1.5px solid var(--line);
   border-radius: 18px; padding: 14px 12px 12px; box-shadow: var(--shadow);
@@ -1332,8 +1335,8 @@ html[data-crisp="1"] .bw-preview {
 html[data-crisp="1"] .flash-star-btn { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .flash-star-toast { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .hero-date-badge { border: 2px solid var(--line-crisp); padding: 1px 8px; }
-html[data-crisp="1"] .folder-tabs { margin-bottom: -2px; }
 html[data-crisp="1"] .ftab { border: 2px solid var(--line-crisp); border-bottom: none; }
+html[data-crisp="1"] .ftab.active { margin-bottom: -2px; }
 html[data-crisp="1"] .folder-wrap[data-active-tab] .folder-sheet { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .folder-sheet .pick-btn.history-btn { border: 2px solid var(--line-crisp); }
 html[data-crisp="1"] .catroom-bubble::after { border-right-color: var(--line-crisp); border-bottom-color: var(--line-crisp); }
