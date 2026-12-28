@@ -2038,18 +2038,18 @@ function catPoseStripes(pal, d1, d2, d3) {
   [d1, d2, d3].forEach(function (d) { if (d) out += '<path d="' + d + '" fill="none" stroke="' + pal.stripe + '" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'; });
   return out;
 }
-/* 식빵 굽는 자세 (2026-12-28 개편): 정면 납작 빵 덩어리 + 가운데로 마주 접은 앞발(⊃ ⊂) + 뒤쪽 작은 꼬리 팁 */
+/* 식빵 굽는 자세 (2026-12-28 개편): 슬림하고 아담한 정면 빵 덩어리 + 가운데로 마주 접은 앞발(⊃ ⊂) + 뒤쪽 작은 꼬리 팁 */
 function catPoseLoafSvg(pal, key) {
   return `
-      <path d="M107 114 C119 112 120 101 112 97" fill="none" stroke="${pal.line}" stroke-width="8.2" stroke-linecap="round"/>
-      <path d="M107 114 C119 112 120 101 112 97" fill="none" stroke="${pal.tail}" stroke-width="4.0" stroke-linecap="round"/>
-      <path d="M35 76 C22 92 24 120 44 125 L96 125 C116 120 118 92 105 76 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
-      <ellipse cx="94" cy="100" rx="11" ry="8" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
-      <ellipse cx="44" cy="103" rx="9" ry="7" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
-      ${catPoseStripes(pal, "M36 93 Q44 97 49 103", "M104 93 Q96 97 91 103", "")}
-      <ellipse cx="70" cy="108" rx="18" ry="10" fill="${pal.belly}" opacity=".68"/>
-      <path d="M46 111 L57 111 C67 111 67 125 56 125 L46 125" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M94 111 L83 111 C73 111 73 125 84 125 L94 125" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M105 106 C115 104 116 95 109 91" fill="none" stroke="${pal.line}" stroke-width="8.0" stroke-linecap="round"/>
+      <path d="M105 106 C115 104 116 95 109 91" fill="none" stroke="${pal.tail}" stroke-width="3.8" stroke-linecap="round"/>
+      <path d="M36 77 C26 90 27 110 46 114 L94 114 C113 110 114 90 104 77 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
+      <ellipse cx="93" cy="95" rx="10" ry="7" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="45" cy="97" rx="8.5" ry="6" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M38 90 Q45 93 49 98", "M102 90 Q95 93 91 98", "")}
+      <ellipse cx="70" cy="100" rx="16" ry="8" fill="${pal.belly}" opacity=".68"/>
+      <path d="M47 102 L58 102 C67 102 67 114 57 114 L47 114" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M93 102 L82 102 C73 102 73 114 83 114 L93 114" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/>
       <use href="${catHeadRef(key)}"/>
       ${catPoseFaceSvg(pal, false)}`;
 }
