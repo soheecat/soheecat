@@ -5922,14 +5922,14 @@ function renderHome() {
               const flashDone = flashRounds >= 1;
               const done = st.total > 0 && (st.known === st.total || flashDone);
               /* 7차 긴급 + 12-28 개선: 완전 완료(미암기 오답 0) DAY는 진행 바 아래 하단 중앙 슬롯에
-                 암기학습 완료 회차만큼 발바닥(🐾) 도장(4개까지 나란히, 5회 이상은 🐾×N).
+                 암기학습 완료 회차만큼 발바닥(🐾) 도장(3개까지 나란히, 4회 이상은 🐾×N).
                  미암기 오답이 남으면 같은 하단 중앙 슬롯에 숫자 배지, 둘 다 아니면 빈 슬롯. */
               const cleanDone = done && st.wrong === 0;
               const pawCount = Math.max(1, flashRounds);
               const pawSvg = `<svg class="paw-stamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>`;
-              const footClass = cleanDone && pawCount >= 2 && pawCount <= 4 ? ` paw-multi-${pawCount}` : "";
+              const footClass = cleanDone && pawCount >= 2 && pawCount <= 3 ? ` paw-multi-${pawCount}` : "";
               const footHtml = cleanDone
-                ? (pawCount <= 4
+                ? (pawCount <= 3
                   ? `<span class="day-paw-row" aria-label="암기학습 ${pawCount}회 완료">${pawSvg.repeat(pawCount)}</span>`
                   : `<span class="day-paw-row" aria-label="암기학습 ${pawCount}회 완료">${pawSvg}<span class="paw-x">×${pawCount}</span></span>`)
                 : (st.wrong > 0 ? `<span class="tag tag-red day-wrong-badge" aria-label="미암기 오답 ${st.wrong}개">${st.wrong}</span>` : "");
