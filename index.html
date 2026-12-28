@@ -2038,33 +2038,35 @@ function catPoseStripes(pal, d1, d2, d3) {
   [d1, d2, d3].forEach(function (d) { if (d) out += '<path d="' + d + '" fill="none" stroke="' + pal.stripe + '" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>'; });
   return out;
 }
-/* 식빵 굽는 자세: 앞발을 모으고 납작 엎드린 둥근 식빵 몸통 + 작게 말린 꼬리 */
+/* 식빵 굽는 자세 (2026-12-28 개편): 정면 납작 빵 덩어리 + 가운데로 마주 접은 앞발(⊃ ⊂) + 뒤쪽 작은 꼬리 팁 */
 function catPoseLoafSvg(pal, key) {
   return `
-      <path d="M104 111 C120 111 130 102 125 93 C122 88.5 115.5 89 114.5 94" fill="none" stroke="${pal.line}" stroke-width="8.6" stroke-linecap="round"/>
-      <path d="M104 111 C120 111 130 102 125 93 C122 88.5 115.5 89 114.5 94" fill="none" stroke="${pal.tail}" stroke-width="4.4" stroke-linecap="round"/>
-      <path d="M32 94 C25 105 26 121 44 127 C58 131 82 131 96 127 C114 121 115 105 108 94 C100 87 40 87 32 94 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
-      <ellipse cx="92" cy="111" rx="12" ry="8" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
-      <ellipse cx="44" cy="117" rx="9" ry="6.5" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
-      ${catPoseStripes(pal, "M37 99 Q45 103 49 111", "M103 99 Q95 103 91 111", "")}
-      <ellipse cx="70" cy="114" rx="19" ry="10" fill="${pal.belly}" opacity=".78"/>
-      <rect x="54.3" y="112" width="12" height="15" rx="6" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3"/>
-      <rect x="73.8" y="112" width="12" height="15" rx="6" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.3"/>
+      <path d="M107 114 C119 112 120 101 112 97" fill="none" stroke="${pal.line}" stroke-width="8.2" stroke-linecap="round"/>
+      <path d="M107 114 C119 112 120 101 112 97" fill="none" stroke="${pal.tail}" stroke-width="4.0" stroke-linecap="round"/>
+      <path d="M35 76 C22 92 24 120 44 125 L96 125 C116 120 118 92 105 76 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.9" stroke-linejoin="round"/>
+      <ellipse cx="94" cy="100" rx="11" ry="8" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="44" cy="103" rx="9" ry="7" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M36 93 Q44 97 49 103", "M104 93 Q96 97 91 103", "")}
+      <ellipse cx="70" cy="108" rx="18" ry="10" fill="${pal.belly}" opacity=".68"/>
+      <path d="M46 111 L57 111 C67 111 67 125 56 125 L46 125" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M94 111 L83 111 C73 111 73 125 84 125 L94 125" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
       <use href="${catHeadRef(key)}"/>
       ${catPoseFaceSvg(pal, false)}`;
 }
-/* 꼬리 바짝 세운 자세: 네 다리로 선 몸통 + 머리 옆까지 높이 세워 끝을 말아 올린 긴 꼬리 */
+/* 꼬리 바짝 세운 자세 (2026-12-28 개편): 3/4 옆모습 + 턱 아래 곧게 내려오는 앞다리 + 귀 높이 짧은 물음표(?) 꼬리 */
 function catPoseTailupSvg(pal, key) {
   return `
-      <path d="M94 116 C112 116 125 108 125 90 L125 50 C125 34 118 24 109 25 C101 26 99 35 105 40" fill="none" stroke="${pal.line}" stroke-width="8.2" stroke-linecap="round"/>
-      <path d="M94 116 C112 116 125 108 125 90 L125 50 C125 34 118 24 109 25 C101 26 99 35 105 40" fill="none" stroke="${pal.tail}" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M46 86 L46 116 Q46 126 51 126 Q56 126 56 116 L56 108 L59 108 L59 116 Q59 126 64 126 Q69 126 69 116 L69 108 L71 108 L71 116 Q71 126 76 126 Q81 126 81 116 L81 108 L84 108 L84 116 Q84 126 89 126 Q94 126 94 116 L94 86 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.6" stroke-linejoin="round"/>
-      <ellipse cx="92" cy="99" rx="8" ry="7" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
-      <ellipse cx="49" cy="100" rx="6" ry="6" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
-      ${catPoseStripes(pal, "M47 94 Q53 96 56 100", "M93 94 Q87 96 84 100", "")}
-      <ellipse cx="70" cy="103" rx="15" ry="10" fill="${pal.belly}" opacity=".78"/>
-      <use href="${catHeadRef(key)}"/>
-      ${catPoseFaceSvg(pal, false)}`;
+      <path d="M107 82 C121 71 124 49 115 39 C110 34 104 36 106 42" fill="none" stroke="${pal.line}" stroke-width="8.8" stroke-linecap="round"/>
+      <path d="M107 82 C121 71 124 49 115 39 C110 34 104 36 106 42" fill="none" stroke="${pal.tail}" stroke-width="4.4" stroke-linecap="round"/>
+      <path d="M41 72 L101 72 C115 76 117 95 107 103 L107 118 Q107 126 101 126 Q95 126 95 118 L95 104 L80 104 L80 118 Q80 126 74 126 Q68 126 68 118 L68 104 L53 104 L53 118 Q53 126 47 126 Q41 126 41 118 Z" fill="${pal.fill}" stroke="${pal.line}" stroke-width="3.8" stroke-linejoin="round"/>
+      <ellipse cx="96" cy="89" rx="10" ry="7.5" fill="${pal.patchA}" opacity="${pal.patchOpA}"/>
+      <ellipse cx="52" cy="96" rx="7" ry="6" fill="${pal.patchB}" opacity="${pal.patchOpB}"/>
+      ${catPoseStripes(pal, "M76 74 Q79 81 77 88", "M94 74 Q92 81 95 88", "")}
+      <ellipse cx="76" cy="98" rx="15" ry="6" fill="${pal.belly}" opacity=".62"/>
+      <g transform="translate(-14 0)">
+        <use href="${catHeadRef(key)}"/>
+        ${catPoseFaceSvg(pal, false)}
+      </g>`;
 }
 /* 누운 자세 (쿨쿨): 머리를 살짝 기울여 왼쪽에 두고 몸을 길게 오른쪽으로 늘인 모습 + 잠든 눈 + Z z */
 function catPoseLyingSvg(pal, key) {
