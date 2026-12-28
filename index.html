@@ -10,13 +10,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FBF4E6">
-<link rel="manifest" href="vocacat5-manifest.webmanifest">
-<link rel="icon" href="favicon.ico?v=vocacat5" sizes="any">
-<link rel="icon" type="image/svg+xml" href="vocacat5.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=vocacat5">
-<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=vocacat5">
-<link rel="icon" type="image/png" sizes="192x192" href="vocacat5-192.png">
-<link rel="apple-touch-icon" href="vocacat5-touch.png">
 <meta name="apple-mobile-web-app-title" content="소희보카">
 <meta name="application-name" content="소희보카">
 <style>
@@ -469,7 +462,17 @@ label.btn { cursor: pointer; }
 @media (min-width: 560px) { .day-name { font-size: 13.5px; } .day-count { font-size: 11.5px; } }
 /* 7차 긴급: 진행 바 아래 하단 중앙 슬롯 — 발바닥(🐾) 또는 미암기 숫자 배지가 같은 자리에 앉고,
    둘 다 없으면 빈 슬롯으로 남아 4칸 모두 같은 높이를 유지한다. */
-.day-foot { display: flex; align-items: center; justify-content: center; width: 100%; height: 17px; margin-top: auto; line-height: 0; }
+.day-foot { display: flex; align-items: center; justify-content: center; gap: 1px; width: 100%; height: 17px; margin-top: auto; line-height: 0; white-space: nowrap; }
+.day-paw-row { display: inline-flex; align-items: center; justify-content: center; gap: 1px; }
+.day-foot .paw-stamp { width: 16px; height: 16px; }
+.day-foot .paw-multi-2 .paw-stamp, .day-foot.paw-multi-2 .paw-stamp { width: 14px; height: 14px; }
+.day-foot.paw-multi-3 .paw-stamp { width: 13px; height: 13px; }
+.day-foot.paw-multi-4 .paw-stamp { width: 12px; height: 12px; }
+.day-foot .paw-x { font-size: 10.5px; font-weight: 800; color: #BA2F22; line-height: 1; margin-left: 1px; }
+html[data-appearance="dark"] .day-foot .paw-x { color: #FF8574; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-appearance="cream"]) .day-foot .paw-x { color: #FF8574; }
+}
 .day-wrong-badge { position: static; display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 16px; padding: 0 5px; font-size: 10.5px; font-weight: 800; line-height: 1; }
 @media (max-width: 380px) {
   .day-tile .day-name { font-size: 12.5px; }
@@ -5915,14 +5918,20 @@ function renderHome() {
               const st = dayStats[d.num];
               /* 5차: 암기학습을 1회 이상 완료(완료 회차 >= 1)했거나 24/24 다 외운 DAY는 연한 완료 배경.
                  미암기 오답 0개면 발바닥(🐾) 도장, 1개 이상이면 완료 배경은 그대로 두고 오른쪽 위에 미암기 숫자 배지. */
-              const flashDone = getDoneRounds(d.id, "flash") >= 1;
+              const flashRounds = getDoneRounds(d.id, "flash");
+              const flashDone = flashRounds >= 1;
               const done = st.total > 0 && (st.known === st.total || flashDone);
-              /* 7차 긴급: 완전 완료(미암기 오답 0) DAY는 진행 바 아래 하단 중앙 슬롯에 발바닥(🐾),
-                 미암기 오답이 남으면 같은 하단 중앙 슬롯에 숫자 배지, 둘 다 아니면 빈 슬롯.
-                 .day-top에는 DAY 이름만 두어 좁은 화면에서도 'DAY 09'와 '10' 배지가 겹치지 않는다. */
+              /* 7차 긴급 + 12-28 개선: 완전 완료(미암기 오답 0) DAY는 진행 바 아래 하단 중앙 슬롯에
+                 암기학습 완료 회차만큼 발바닥(🐾) 도장(4개까지 나란히, 5회 이상은 🐾×N).
+                 미암기 오답이 남으면 같은 하단 중앙 슬롯에 숫자 배지, 둘 다 아니면 빈 슬롯. */
               const cleanDone = done && st.wrong === 0;
+              const pawCount = Math.max(1, flashRounds);
+              const pawSvg = `<svg class="paw-stamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>`;
+              const footClass = cleanDone && pawCount >= 2 && pawCount <= 4 ? ` paw-multi-${pawCount}` : "";
               const footHtml = cleanDone
-                ? `<svg class="paw-stamp" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>`
+                ? (pawCount <= 4
+                  ? `<span class="day-paw-row" aria-label="암기학습 ${pawCount}회 완료">${pawSvg.repeat(pawCount)}</span>`
+                  : `<span class="day-paw-row" aria-label="암기학습 ${pawCount}회 완료">${pawSvg}<span class="paw-x">×${pawCount}</span></span>`)
                 : (st.wrong > 0 ? `<span class="tag tag-red day-wrong-badge" aria-label="미암기 오답 ${st.wrong}개">${st.wrong}</span>` : "");
               return `
                 <button class="day-tile ${done ? "done" : ""}${cleanDone ? " day-tile-pawed" : ""}" onclick="openSet('${d.id}')">
@@ -5931,7 +5940,7 @@ function renderHome() {
                   </span>
                   <span class="day-count">${st.total > 0 ? st.known + "/" + st.total + "단어" : "비어 있음"}</span>
                   <span class="bar-track"><span class="bar-fill" style="width:${st.pct}%"></span></span>
-                  <span class="day-foot">${footHtml}</span>
+                  <span class="day-foot${footClass}">${footHtml}</span>
                 </button>`;
             }).join("")}
           </div>
