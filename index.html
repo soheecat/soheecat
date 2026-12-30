@@ -980,10 +980,16 @@ html[data-crisp="1"] .done-time-badge { border-width: 2px; }
 .pick-help { margin: 0 2px 6px; font-size: 14px; line-height: 1.55; }
 .pick-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .pick-day {
+  position: relative; overflow: hidden;
   appearance: none; border: 2px solid var(--line); cursor: pointer; font-family: inherit; min-height: 48px; border-radius: 14px;
   background: var(--card); color: var(--text); font-size: 15px; font-weight: 800;
 }
 .pick-day.selected { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.pick-day-paw {
+  position: absolute; top: 5px; right: 6px; width: 13px; height: 13px;
+  color: #9EB5C5; opacity: 0.62; pointer-events: none; transform: rotate(16deg);
+}
+.pick-day.selected .pick-day-paw { color: var(--on-accent); opacity: 0.42; }
 /* 2026-12-23 (5차): DAY 골라서 테스트 — DAY 미선택이면 테스트 만들기 버튼을 차분한 중립 톤, 선택하면 테마 강조색으로
    선택된 DAY 번호 · 요약 박스(--accent-bg/--accent)와 함께 활성화 */
 .pick-make-btn { background: var(--accent); color: var(--on-accent); }
@@ -7809,7 +7815,11 @@ function renderPicker() {
       <div class="pick-grid">
         ${nums.map(function (n) {
           const on = state.pickDays.has(n);
-          return `<button class="pick-day ${on ? "selected" : ""}" aria-pressed="${on}" aria-label="DAY ${pad2(n)}" onclick="togglePickDay(${n})">${pad2(n)}</button>`;
+          const dId = "day_" + pad2(n);
+          const st = setStats(dId, getDayWords(n));
+          const done = st.total > 0 && (st.known === st.total || getDoneRounds(dId, "flash") >= 1);
+          const pawHtml = done ? `<svg class="pick-day-paw" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-paw"></use></svg>` : "";
+          return `<button class="pick-day ${on ? "selected" : ""}${done ? " is-done" : ""}" aria-pressed="${on}" aria-label="DAY ${pad2(n)}${done ? " (학습 완료)" : ""}" onclick="togglePickDay(${n})">${pawHtml}${pad2(n)}</button>`;
         }).join("")}
       </div>`;
   });
